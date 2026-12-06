@@ -21,7 +21,12 @@ class Report extends Model
         'in_progress' => 'resolved',
     ];
 
-    protected $fillable = ['user_id', 'room_id', 'category_id', 'description', 'photo_path', 'status'];
+    protected $fillable = ['user_id', 'room_id', 'category_id', 'description', 'photo_path', 'status', 'is_demo'];
+
+    protected function casts(): array
+    {
+        return ['is_demo' => 'boolean'];
+    }
 
     public function user()
     {
@@ -91,6 +96,7 @@ class Report extends Model
                 fn ($w) => $w->where('name', 'like', "%{$v}%")->orWhere('nim', 'like', "%{$v}%")
             )))
             ->when($f['building_id'] ?? null, fn ($q, $v) => $q->whereHas('room', fn ($r) => $r->where('building_id', $v)))
+            ->when($f['floor'] ?? null, fn ($q, $v) => $q->whereHas('room', fn ($r) => $r->where('floor', $v)))
             ->when($f['room_id'] ?? null, fn ($q, $v) => $q->where('room_id', $v))
             ->when($f['category_id'] ?? null, fn ($q, $v) => $q->where('category_id', $v))
             ->when($f['from'] ?? null, fn ($q, $v) => $q->whereDate('created_at', '>=', $v))

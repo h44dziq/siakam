@@ -4,16 +4,20 @@
 @section('content')
 <div class="page-head">
     <div>
+        <span class="kicker">Data fasilitas / Ruangan</span>
         <h2 class="page-title">Data ruangan</h2>
         <p class="page-sub">Ruangan terhubung ke gedung dan dipakai pada form laporan. Ruangan yang sudah dipakai tidak bisa dihapus.</p>
     </div>
-    <div class="page-actions">
-        <a class="btn" href="{{ route('admin.gedung.index') }}"><x-icon name="building" :size="16" /> Kelola gedung</a>
-    </div>
 </div>
+
+@include('partials.master-nav')
 
 <form class="filters" method="GET">
     <div class="filter-grid">
+        <div class="field grow">
+            <label for="q">Cari ruangan</label>
+            <input id="q" type="text" name="q" value="{{ $q ?? '' }}" placeholder="Contoh: Ruang 201">
+        </div>
         <div class="field">
             <label for="building_id">Filter gedung</label>
             <select id="building_id" name="building_id" data-auto>
@@ -23,9 +27,18 @@
                 @endforeach
             </select>
         </div>
+        <div class="field">
+            <label for="floor">Filter lantai</label>
+            <select id="floor" name="floor" data-auto>
+                <option value="">Semua lantai</option>
+                @foreach ($floors as $option)
+                    <option value="{{ $option }}" @selected($floor == $option)>Lantai {{ $option }}</option>
+                @endforeach
+            </select>
+        </div>
         <div class="filter-actions">
-            <noscript><button class="btn">Terapkan</button></noscript>
-            @if ($buildingId)<a class="btn btn-ghost" href="{{ route('admin.ruangan.index') }}">Reset</a>@endif
+            <button class="btn">Terapkan</button>
+            @if ($buildingId || $floor || $q)<a class="btn btn-ghost" href="{{ route('admin.ruangan.index') }}">Reset</a>@endif
         </div>
     </div>
 </form>
@@ -44,7 +57,11 @@
         </div>
         <div class="field grow">
             <label for="new-room">Nama ruangan baru</label>
-            <input id="new-room" type="text" name="name" required maxlength="100" placeholder="Contoh: Lab Multimedia">
+            <input id="new-room" type="text" name="name" required maxlength="100" placeholder="Contoh: Ruang 201">
+        </div>
+        <div class="field" style="max-width:110px">
+            <label for="new-floor">Lantai</label>
+            <input id="new-floor" type="number" name="floor" min="1" max="20" required placeholder="2">
         </div>
         <div class="filter-actions">
             <button class="btn btn-primary"><x-icon name="plus" :size="16" /> Tambah ruangan</button>
@@ -66,7 +83,7 @@
             <div class="table-wrap">
                 <table class="table">
                     <thead>
-                        <tr><th>Ruangan dan gedung</th><th>Laporan</th><th></th></tr>
+                        <tr><th>Ruangan, lantai, dan gedung</th><th>Laporan</th><th></th></tr>
                     </thead>
                     <tbody>
                         @foreach ($rooms as $room)
@@ -76,6 +93,7 @@
                                         @csrf
                                         @method('PUT')
                                         <input type="text" name="name" value="{{ $room->name }}" required maxlength="100" aria-label="Nama ruangan">
+                                        <input type="number" name="floor" value="{{ $room->floor }}" min="1" max="20" required aria-label="Lantai" style="width:76px">
                                         <select name="building_id" aria-label="Gedung">
                                             @foreach ($buildings as $building)
                                                 <option value="{{ $building->id }}" @selected($room->building_id === $building->id)>{{ $building->name }}</option>
@@ -87,7 +105,7 @@
                                 <td class="nowrap">{{ $room->reports_count }} laporan</td>
                                 <td class="num">
                                     <form method="POST" action="{{ route('admin.ruangan.destroy', $room) }}"
-                                          data-confirm="Hapus ruangan {{ $room->name }}?">
+                                          data-confirm="Hapus ruangan {{ $room->label() }}?">
                                         @csrf
                                         @method('DELETE')
                                         <button class="btn btn-sm btn-danger">Hapus</button>

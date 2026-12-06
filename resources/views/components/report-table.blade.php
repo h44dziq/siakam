@@ -17,7 +17,7 @@
                     @if ($showReporter)<th class="hide-sm">Pelapor</th>@endif
                     <th>Lokasi</th>
                     <th class="hide-sm">Tanggal</th>
-                    @if ($showAge)<th>Usia</th>@endif
+                    @if ($showAge)<th class="hide-sm">Usia</th>@endif
                     <th>Status</th>
                     <th></th>
                 </tr>
@@ -37,11 +37,11 @@
                         @endif
                         <td>
                             <span class="cell-title">{{ $report->room->name }}</span>
-                            <span class="cell-sub">{{ $report->room->building->name }}</span>
+                            <span class="cell-sub">{{ $report->room->building->name }}@if ($report->room->floor) · Lantai {{ $report->room->floor }}@endif</span>
                         </td>
                         <td class="hide-sm nowrap">{{ $report->created_at->translatedFormat('d M Y') }}</td>
                         @if ($showAge)
-                            <td class="nowrap">{{ $report->daysOpen() }} hari</td>
+                            <td class="hide-sm nowrap">{{ $report->daysOpen() }} hari</td>
                         @endif
                         <td><x-status-badge :status="$report->status" /></td>
                         <td class="num">

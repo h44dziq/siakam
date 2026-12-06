@@ -4,10 +4,13 @@
 @section('content')
 <div class="page-head">
     <div>
+        <span class="kicker">Data fasilitas / Kategori</span>
         <h2 class="page-title">Kategori fasilitas</h2>
         <p class="page-sub">Jenis masalah yang bisa dipilih mahasiswa saat membuat laporan.</p>
     </div>
 </div>
+
+@include('partials.master-nav')
 
 <form class="filters" method="POST" action="{{ route('admin.kategori.store') }}">
     @csrf

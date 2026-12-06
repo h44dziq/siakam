@@ -39,15 +39,15 @@ Route::middleware(['auth', 'role:mahasiswa,admin,pemimpin'])->group(function () 
     Route::get('/foto/{report}', [ReportController::class, 'photo'])->whereNumber('report')->name('foto.show');
 });
 
-// Admin: operasional & penanganan laporan
+// Admin: satu pusat kerja "Laporan" (ringkasan + pengelolaan + rekap)
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/', [Admin\DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/', fn () => redirect()->route('admin.laporan.index'))->name('dashboard');
 
     Route::get('/laporan', [Admin\ReportController::class, 'index'])->name('laporan.index');
     Route::get('/laporan/export', [Admin\ReportController::class, 'export'])->name('laporan.export');
     Route::patch('/laporan/{report}/status', [Admin\ReportController::class, 'updateStatus'])
         ->whereNumber('report')->name('laporan.status');
-    Route::get('/rekapitulasi', [Admin\ReportController::class, 'rekapitulasi'])->name('rekapitulasi');
+    Route::get('/rekapitulasi', fn () => redirect()->route('admin.laporan.index'))->name('rekapitulasi');
 
     Route::get('/gedung', [Admin\MasterDataController::class, 'buildings'])->name('gedung.index');
     Route::post('/gedung', [Admin\MasterDataController::class, 'storeBuilding'])->name('gedung.store');
@@ -70,12 +70,15 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::patch('/pengguna/{user}/toggle', [Admin\UserController::class, 'toggle'])->name('users.toggle');
 });
 
-// Pemimpin: pengawasan, analitik, rekapitulasi (read-only)
+// Pemimpin: satu pusat pengawasan "Monitoring" (ringkasan + analisis + rekap)
 Route::middleware(['auth', 'role:pemimpin'])->prefix('pemimpin')->name('pemimpin.')->group(function () {
-    Route::get('/', [Pemimpin\DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/', fn () => redirect()->route('pemimpin.monitoring'))->name('dashboard');
     Route::get('/monitoring', [Pemimpin\ReportController::class, 'monitoring'])->name('monitoring');
-    Route::get('/analytics', [Pemimpin\AnalyticsController::class, 'index'])->name('analytics');
-    Route::get('/rekapitulasi', [Pemimpin\ReportController::class, 'rekapitulasi'])->name('rekapitulasi');
+    Route::get('/monitoring/export', [Pemimpin\ReportController::class, 'export'])->name('export');
     Route::get('/rekapitulasi/export', [Pemimpin\ReportController::class, 'export'])->name('rekapitulasi.export');
-    Route::get('/insight', [Pemimpin\InsightController::class, 'index'])->name('insight');
+
+    // URL lama tetap hidup agar tautan/bookmark tidak rusak.
+    Route::get('/analytics', fn () => redirect()->route('pemimpin.monitoring', request()->query()))->name('analytics');
+    Route::get('/rekapitulasi', fn () => redirect()->route('pemimpin.monitoring', request()->query()))->name('rekapitulasi');
+    Route::get('/insight', fn () => redirect()->route('pemimpin.monitoring', request()->query()))->name('insight');
 });

@@ -14,18 +14,25 @@ class MasterDataController extends Controller
     public function buildings()
     {
         return view('admin.buildings', [
-            'buildings' => Building::withCount('rooms')->orderBy('name')->get(),
+            'buildings' => Building::withCount(['rooms', 'reports'])->orderBy('name')->get(),
         ]);
     }
 
     public function rooms(Request $request)
     {
+        $f = $request->only(['building_id', 'floor', 'q']);
+
         return view('admin.rooms', [
             'buildings' => Building::orderBy('name')->get(),
+            'floors' => Room::whereNotNull('floor')->distinct()->orderBy('floor')->pluck('floor'),
             'rooms' => Room::with('building')->withCount('reports')
-                ->when($request->building_id, fn ($q, $v) => $q->where('building_id', $v))
-                ->orderBy('name')->get(),
-            'buildingId' => $request->building_id,
+                ->when($f['building_id'] ?? null, fn ($q, $v) => $q->where('building_id', $v))
+                ->when($f['floor'] ?? null, fn ($q, $v) => $q->where('floor', $v))
+                ->when($f['q'] ?? null, fn ($q, $v) => $q->where('name', 'like', "%{$v}%"))
+                ->orderBy('building_id')->orderBy('floor')->orderBy('name')->get(),
+            'buildingId' => $f['building_id'] ?? null,
+            'floor' => $f['floor'] ?? null,
+            'q' => $f['q'] ?? null,
         ]);
     }
 
@@ -60,6 +67,7 @@ class MasterDataController extends Controller
         $data = $request->validate([
             'building_id' => ['required', 'exists:buildings,id'],
             'name' => ['required', 'string', 'max:100'],
+            'floor' => ['required', 'integer', 'between:1,20'],
         ]);
 
         Room::create($data);
@@ -72,6 +80,7 @@ class MasterDataController extends Controller
         $room->update($request->validate([
             'building_id' => ['required', 'exists:buildings,id'],
             'name' => ['required', 'string', 'max:100'],
+            'floor' => ['required', 'integer', 'between:1,20'],
         ]));
 
         return back()->with('ok', 'Ruangan diperbarui.');

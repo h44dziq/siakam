@@ -8,21 +8,13 @@
             ['profil.edit', 'Profil', 'user', ['profil.*']],
         ],
         'pemimpin' => [
-            ['pemimpin.dashboard', 'Executive Dashboard', 'target', ['pemimpin.dashboard']],
-            ['pemimpin.monitoring', 'Monitoring Laporan', 'activity', ['pemimpin.monitoring']],
-            ['pemimpin.analytics', 'Analytics', 'chart', ['pemimpin.analytics']],
-            ['pemimpin.rekapitulasi', 'Rekapitulasi Laporan', 'file', ['pemimpin.rekapitulasi*', 'laporan.show']],
-            ['pemimpin.insight', 'Insight & Evaluasi', 'spark', ['pemimpin.insight']],
+            ['pemimpin.monitoring', 'Monitoring & Analisis', 'chart', ['pemimpin.monitoring', 'laporan.show']],
             ['profil.edit', 'Profil', 'user', ['profil.*']],
         ],
         default => [
-            ['admin.dashboard', 'Dashboard', 'dashboard', ['admin.dashboard']],
-            ['admin.laporan.index', 'Manajemen Laporan', 'inbox', ['admin.laporan.index', 'laporan.show']],
-            ['admin.gedung.index', 'Data Gedung', 'building', ['admin.gedung.*']],
-            ['admin.ruangan.index', 'Data Ruangan', 'door', ['admin.ruangan.*']],
-            ['admin.kategori.index', 'Kategori Fasilitas', 'tag', ['admin.kategori.*']],
-            ['admin.users', 'Manajemen Pengguna', 'users', ['admin.users*']],
-            ['admin.rekapitulasi', 'Rekapitulasi Laporan', 'file', ['admin.rekapitulasi']],
+            ['admin.laporan.index', 'Laporan', 'inbox', ['admin.laporan.*', 'laporan.show']],
+            ['admin.gedung.index', 'Data Fasilitas', 'building', ['admin.gedung.*', 'admin.ruangan.*', 'admin.kategori.*']],
+            ['admin.users', 'Pengguna', 'users', ['admin.users*']],
             ['profil.edit', 'Profil', 'user', ['profil.*']],
         ],
     };
@@ -31,87 +23,106 @@
 <html lang="id">
 <head>
 @include('layouts.head')
+<script>
+    // Terapkan preferensi sidebar sebelum paint agar tidak berkedip.
+    (function () {
+        try {
+            var saved = localStorage.getItem('siakam.sidebar');
+            var compact = saved ? saved === 'compact' : window.matchMedia('(max-width: 1180px)').matches;
+            if (compact) document.documentElement.classList.add('side-compact');
+        } catch (e) {}
+    })();
+</script>
 </head>
 <body>
+<a class="skip-link" href="#main">Lewati ke konten utama</a>
 <div class="app" data-app>
-    <div class="nav-overlay" data-nav-close></div>
+    <div class="sidebar-scrim" data-nav-close></div>
 
-    <aside class="sidebar" aria-label="Navigasi utama">
-        <a class="brand" href="{{ route($u->homeRoute()) }}">
-            <span class="brand-mark">S</span>
-            <span class="brand-text"><b>siakam</b><small>Sistem Pelaporan Fasilitas</small></span>
-        </a>
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
+        <div class="sidebar-head">
+            <a class="brand" href="{{ route($u->homeRoute()) }}" aria-label="SIAKAM, FIK UPN Veteran Jakarta">
+                <span class="brand-seal">
+                    <img src="{{ asset('images/logo-upn.png') }}" alt="" width="40" height="40">
+                </span>
+                <span class="brand-text"><b>SIAKAM</b><small>FIK UPN Veteran Jakarta</small></span>
+            </a>
+            <button class="sidebar-close" type="button" data-nav-close aria-label="Tutup menu navigasi">
+                <x-icon name="x" :size="18" />
+            </button>
+        </div>
 
-        <nav class="nav">
-            <span class="nav-label">{{ $u->roleLabel() }}</span>
+        <nav class="side-nav">
             @foreach ($nav as [$route, $label, $icon, $patterns])
-                <a class="nav-item {{ request()->routeIs(...$patterns) ? 'on' : '' }}" href="{{ route($route) }}"
+                <a class="side-link {{ request()->routeIs(...$patterns) ? 'on' : '' }}" href="{{ route($route) }}"
+                   title="{{ $label }}"
                    @if (request()->routeIs(...$patterns)) aria-current="page" @endif>
-                    <span class="nav-icon"><x-icon :name="$icon" :size="18" /></span>
-                    <span>{{ $label }}</span>
+                    <span class="side-icon"><x-icon :name="$icon" :size="18" /></span>
+                    <span class="side-label">{{ $label }}</span>
                 </a>
             @endforeach
         </nav>
 
-        <div class="sidebar-foot">
-            <div class="user-chip">
-                <span class="avatar">{{ $u->initials() }}</span>
-                <div class="user-meta">
-                    <b>{{ $u->name }}</b>
-                    <span>{{ $u->roleLabel() }}</span>
-                </div>
-            </div>
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button class="btn btn-ghost btn-block btn-sm" type="submit">
-                    <x-icon name="logout" :size="16" /> Keluar
-                </button>
-            </form>
-        </div>
+        <button class="side-collapse" type="button" data-side-collapse aria-controls="sidebar"
+                aria-expanded="true" aria-label="Ciutkan sidebar">
+            <span class="side-collapse-arrow"><x-icon name="chevron-left" :size="15" /></span>
+        </button>
     </aside>
 
-    <div class="main">
+    <div class="shell">
         <header class="topbar">
-            <div class="topbar-left">
-                <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Buka menu navigasi">
+            <div class="topbar-inner">
+                <button class="nav-toggle" type="button" data-nav-toggle aria-controls="sidebar" aria-expanded="false" aria-label="Buka menu navigasi">
                     <x-icon name="menu" :size="19" />
                 </button>
-                <div>
-                    <div class="crumb">
-                        <a href="{{ route($u->homeRoute()) }}">{{ $u->roleLabel() }}</a>
-                        <x-icon name="chevron-right" :size="11" />
-                        <span>@yield('title', 'Dashboard')</span>
-                    </div>
-                    <div class="topbar-title">@yield('title', 'Dashboard')</div>
-                </div>
-            </div>
-            <div class="topbar-right">
-                <span class="topbar-date"><x-icon name="calendar" :size="15" />{{ now()->translatedFormat('d M Y') }}</span>
-                <div class="user-chip">
-                    <span class="avatar">{{ $u->initials() }}</span>
-                    <div class="user-meta">
-                        <b>{{ $u->name }}</b>
-                        <span>{{ $u->roleLabel() }}</span>
+                <span class="topbar-context"><x-icon name="map-pin" :size="13" /> FIK UPN Veteran Jakarta</span>
+                <div class="topbar-meta">
+                    <span class="topbar-date"><x-icon name="calendar" :size="13" />{{ now()->translatedFormat('d M Y') }}</span>
+                    <div class="account" data-account>
+                        <button class="account-btn" type="button" data-account-toggle
+                                aria-expanded="false" aria-haspopup="true" aria-controls="account-menu">
+                            <span class="account-meta">
+                                <b>{{ $u->name }}</b>
+                                <span>{{ $u->roleLabel() }}</span>
+                            </span>
+                            <span class="avatar">{{ $u->initials() }}</span>
+                            <span class="account-chevron"><x-icon name="chevron-down" :size="14" /></span>
+                        </button>
+                        <div class="account-menu" id="account-menu" hidden>
+                            <a class="account-item" href="{{ route('profil.edit') }}">
+                                <x-icon name="user" :size="16" /> Profil
+                            </a>
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button class="account-item" type="submit">
+                                    <x-icon name="logout" :size="16" /> Keluar
+                                </button>
+                            </form>
+                        </div>
                     </div>
                 </div>
             </div>
         </header>
 
-        <main class="page" id="main">
-            @if (session('ok'))
-                <div class="alert alert-ok" role="status">{{ session('ok') }}</div>
-            @endif
-            @if ($errors->any())
-                <div class="alert alert-err" role="alert">
-                    <ul>
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
-            @yield('content')
-        </main>
+        <div class="main">
+            <main class="page" id="main">
+                @if (session('ok'))
+                    <div class="alert alert-ok" role="status">{{ session('ok') }}</div>
+                @endif
+                @if ($errors->any())
+                    <div class="alert alert-err" role="alert">
+                        <ul>
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+                @yield('content')
+            </main>
+
+            @include('partials.footer', ['compact' => true])
+        </div>
     </div>
 </div>
 </body>

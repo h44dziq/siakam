@@ -34,6 +34,7 @@ class AdminCrudTest extends TestCase
         $this->actingAs($admin)->post(route('admin.ruangan.store'), [
             'building_id' => $building->id,
             'name' => 'Lab Jaringan',
+            'floor' => 2,
         ])->assertSessionHasNoErrors();
         $room = $building->rooms()->firstOrFail();
         $this->assertSame('Lab Jaringan', $room->name);
@@ -41,8 +42,10 @@ class AdminCrudTest extends TestCase
         $this->actingAs($admin)->put(route('admin.ruangan.update', $room), [
             'building_id' => $building->id,
             'name' => 'Lab Jaringan 2',
+            'floor' => 3,
         ])->assertSessionHasNoErrors();
         $this->assertSame('Lab Jaringan 2', $room->fresh()->name);
+        $this->assertSame(3, $room->fresh()->floor);
 
         $this->actingAs($admin)->post(route('admin.kategori.store'), ['name' => 'Kebocoran'])
             ->assertSessionHasNoErrors();

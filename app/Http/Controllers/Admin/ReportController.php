@@ -14,32 +14,30 @@ use Illuminate\Validation\Rule;
 
 class ReportController extends Controller
 {
-    private const FILTERS = ['q', 'status', 'from', 'to', 'month', 'year', 'building_id', 'room_id', 'category_id'];
+    private const FILTERS = ['q', 'status', 'sort', 'from', 'to', 'month', 'year', 'building_id', 'floor', 'room_id', 'category_id'];
 
+    /** Satu halaman untuk ringkasan, pencarian, pengelolaan, dan rekap laporan. */
     public function index(Request $request)
     {
         $f = $request->only(self::FILTERS);
 
-        $reports = Report::with(['room.building', 'category', 'user'])
-            ->filter($f)
-            ->latest()->paginate(15)->withQueryString();
-
-        return view('admin.reports', $this->filterData() + compact('reports', 'f'));
-    }
-
-    public function rekapitulasi(Request $request)
-    {
-        $f = $request->only(self::FILTERS);
-        $base = Report::query()->filter(array_intersect_key($f, array_flip(
-            ['month', 'year', 'building_id', 'room_id', 'category_id']
-        )));
+        // Ringkasan mengikuti semua filter kecuali status, agar jumlah per status konsisten.
+        $summaryFilters = array_intersect_key($f, array_flip(
+            ['q', 'sort', 'from', 'to', 'month', 'year', 'building_id', 'floor', 'room_id', 'category_id']
+        ));
+        $base = Report::query()->filter($summaryFilters);
 
         $stats = ReportStats::statuses($base);
-        $reports = (clone $base)->filter(['status' => $f['status'] ?? null])
-            ->with(['room.building', 'category', 'user'])
-            ->latest()->paginate(15)->withQueryString();
+        $completion = $stats['total'] ? (int) round($stats['resolved'] / $stats['total'] * 100) : 0;
 
-        return view('admin.rekapitulasi', $this->filterData() + compact('reports', 'f', 'stats'));
+        $reports = (clone $base)->filter(['status' => $f['status'] ?? null])
+            ->when(($f['sort'] ?? 'latest') === 'oldest', fn ($q) => $q->oldest(), fn ($q) => $q->latest())
+            ->with(['room.building', 'category', 'user'])
+            ->paginate(15)->withQueryString();
+
+        return view('admin.reports', $this->filterData() + compact(
+            'reports', 'f', 'stats', 'completion', 'summaryFilters'
+        ));
     }
 
     public function export(Request $request)
@@ -59,12 +57,13 @@ class ReportController extends Controller
         return back()->with('ok', 'Status diperbarui menjadi '.$report->fresh()->label().'.');
     }
 
-    /** Data pendukung filter yang dipakai halaman daftar & rekapitulasi. */
+    /** Data pendukung filter yang dipakai halaman laporan. */
     private function filterData(): array
     {
         return [
-            'buildings' => Building::orderBy('name')->get(),
-            'rooms' => Room::with('building')->orderBy('name')->get(),
+            'buildings' => Building::selectable()->orderBy('name')->get(),
+            'floors' => Room::inOfficialBuildings()->whereNotNull('floor')->distinct()->orderBy('floor')->pluck('floor'),
+            'rooms' => Room::inOfficialBuildings()->with('building')->whereNotNull('floor')->orderBy('name')->get(),
             'categories' => Category::orderBy('name')->get(),
         ];
     }

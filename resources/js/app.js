@@ -1,13 +1,110 @@
 // SIAKAM — interaksi UI ringan tanpa framework.
 
-// Sidebar mobile
+// Navigasi sidebar: drawer di layar kecil, rail di tablet, tetap di desktop.
 const app = document.querySelector('[data-app]');
+const navIsOpen = () => Boolean(app?.classList.contains('nav-open'));
+const setNav = (open) => {
+    app?.classList.toggle('nav-open', open);
+    document.body.classList.toggle('nav-lock', open);
+    document.querySelectorAll('[data-nav-toggle]').forEach((btn) =>
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false')
+    );
+};
 document.querySelectorAll('[data-nav-toggle]').forEach((btn) =>
-    btn.addEventListener('click', () => app?.classList.toggle('nav-open'))
+    btn.addEventListener('click', () => setNav(!navIsOpen()))
 );
 document.querySelectorAll('[data-nav-close]').forEach((el) =>
-    el.addEventListener('click', () => app?.classList.remove('nav-open'))
+    el.addEventListener('click', () => setNav(false))
 );
+
+// Ciutkan/lebarkan sidebar (desktop & tablet). Preferensi disimpan di localStorage.
+const sideToggle = document.querySelector('[data-side-collapse]');
+const syncSideToggle = () => {
+    if (!sideToggle) return;
+    const compact = document.documentElement.classList.contains('side-compact');
+    sideToggle.setAttribute('aria-expanded', compact ? 'false' : 'true');
+    sideToggle.setAttribute('aria-label', compact ? 'Lebarkan sidebar' : 'Ciutkan sidebar');
+};
+sideToggle?.addEventListener('click', () => {
+    const compact = document.documentElement.classList.toggle('side-compact');
+    try {
+        localStorage.setItem('siakam.sidebar', compact ? 'compact' : 'open');
+    } catch (e) {}
+    syncSideToggle();
+});
+syncSideToggle();
+
+// Toggle klik untuk kolom password halaman registrasi. Nilai input tidak diubah.
+document.querySelectorAll('[data-password-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+        const input = document.getElementById(btn.dataset.passwordToggle);
+        if (!input) return;
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+        btn.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
+    });
+});
+
+// Password "tahan untuk melihat" pada halaman login. Nilai input tidak diubah.
+document.querySelectorAll('[data-password-hold]').forEach((btn) => {
+    const input = document.getElementById(btn.dataset.passwordHold);
+    if (!input) return;
+    const idleLabel = btn.getAttribute('aria-label');
+    const show = () => {
+        if (input.type === 'text') return;
+        input.type = 'text';
+        btn.setAttribute('aria-pressed', 'true');
+        btn.setAttribute('aria-label', 'Password terlihat, lepaskan untuk menyembunyikan');
+    };
+    const hide = () => {
+        if (input.type === 'password') return;
+        input.type = 'password';
+        btn.setAttribute('aria-pressed', 'false');
+        btn.setAttribute('aria-label', idleLabel);
+    };
+    btn.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        show();
+    });
+    ['pointerup', 'pointercancel', 'pointerleave', 'lostpointercapture'].forEach((ev) =>
+        btn.addEventListener(ev, hide)
+    );
+    btn.addEventListener('keydown', (e) => {
+        if (e.key !== ' ' && e.key !== 'Enter') return;
+        e.preventDefault();
+        show();
+    });
+    btn.addEventListener('keyup', (e) => {
+        if (e.key !== ' ' && e.key !== 'Enter') return;
+        e.preventDefault();
+        hide();
+    });
+    btn.addEventListener('blur', hide);
+    window.addEventListener('blur', hide);
+    document.addEventListener('visibilitychange', () => document.hidden && hide());
+});
+
+// Dropdown akun pada header.
+const account = document.querySelector('[data-account]');
+const accountBtn = account?.querySelector('[data-account-toggle]');
+const accountMenu = account?.querySelector('.account-menu');
+const setAccount = (open) => {
+    accountBtn?.setAttribute('aria-expanded', open ? 'true' : 'false');
+    accountMenu?.toggleAttribute('hidden', !open);
+};
+accountBtn?.addEventListener('click', () => {
+    setAccount(accountBtn.getAttribute('aria-expanded') !== 'true');
+});
+document.addEventListener('click', (e) => {
+    if (account && !account.contains(e.target)) setAccount(false);
+});
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && accountBtn?.getAttribute('aria-expanded') === 'true') {
+        setAccount(false);
+        accountBtn.focus();
+    }
+});
 
 // Dialog (modal)
 document.querySelectorAll('[data-open]').forEach((btn) =>
@@ -50,9 +147,10 @@ if (building && room) {
     const fill = () => {
         const keep = room.dataset.selected;
         room.innerHTML = '<option value="">' + (building.value ? 'Pilih ruangan' : 'Pilih gedung dulu') + '</option>';
-        (rooms[building.value] || []).forEach((r) =>
-            room.add(new Option(r.name, r.id, false, String(r.id) === String(keep)))
-        );
+        (rooms[building.value] || []).forEach((r) => {
+            const label = r.floor ? `Lantai ${r.floor} · ${r.name}` : r.name;
+            room.add(new Option(label, r.id, false, String(r.id) === String(keep)));
+        });
         room.disabled = !building.value;
     };
     building.addEventListener('change', () => {
@@ -87,4 +185,40 @@ document.querySelectorAll('form[data-confirm]').forEach((form) =>
 // Filter yang langsung menerapkan pilihan
 document.querySelectorAll('[data-auto]').forEach((el) =>
     el.addEventListener('change', () => el.closest('form')?.submit())
+);
+
+// Anchor aktif mengikuti posisi scroll (halaman Monitoring).
+const spy = document.querySelector('[data-spy]');
+if (spy) {
+    const links = [...spy.querySelectorAll('a[href^="#"]')];
+    const targets = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const sync = () => {
+        let current = links[0];
+        targets.forEach((target, i) => {
+            if (target.getBoundingClientRect().top <= 140) current = links[i];
+        });
+        links.forEach((link) => link.classList.toggle('on', link === current));
+    };
+    sync();
+    window.addEventListener('scroll', sync, { passive: true });
+}
+
+// Tutup navigasi setelah memilih menu, menekan Escape, atau melebarkan layar.
+document.querySelectorAll('.side-nav a').forEach((link) =>
+    link.addEventListener('click', () => setNav(false))
+);
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setNav(false);
+});
+window.addEventListener('resize', () => {
+    if (window.innerWidth > 860) setNav(false);
+}, { passive: true });
+
+// Cegah klik ganda: nonaktifkan tombol setelah form dikirim.
+document.querySelectorAll('form').forEach((form) =>
+    form.addEventListener('submit', (e) => {
+        if (e.defaultPrevented) return;
+        const btn = form.querySelector('button[type="submit"], button:not([type])');
+        if (btn) setTimeout(() => { btn.disabled = true; btn.classList.add('is-disabled'); }, 0);
+    })
 );

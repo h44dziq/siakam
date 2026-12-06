@@ -4,12 +4,13 @@
 @section('content')
 <div class="page-head">
     <div>
+        <span class="kicker">Beranda / Riwayat</span>
         <h2 class="page-title">Riwayat laporan</h2>
         <p class="page-sub">Semua laporan yang pernah Anda kirim beserta status penanganannya.</p>
     </div>
     <div class="page-actions">
         <a class="btn btn-primary" href="{{ route('mahasiswa.laporan.create') }}">
-            <x-icon name="plus" :size="16" /> Buat Laporan
+            <x-icon name="plus" :size="15" /> Buat laporan
         </a>
     </div>
 </div>
@@ -32,42 +33,44 @@
     </div>
 </form>
 
+<div class="toolbar">
+    <div class="toolbar-line">
+        <strong style="font-size:13px">{{ $reports->total() }} laporan</strong>
+        <span class="muted small">{{ $status ? 'dengan status '.\App\Models\Report::LABELS[$status] : 'semua status' }}</span>
+    </div>
+    <span class="data-note"><i></i> Riwayat pribadi</span>
+</div>
+
 <div class="card">
     <div class="card-body">
         @if ($reports->isEmpty())
-            <x-empty-state title="Tidak ada laporan" text="Belum ada laporan dengan status ini." icon="list" />
+            <x-empty-state title="Tidak ada laporan" text="Belum ada laporan dengan status ini." icon="list">
+                <a class="btn btn-soft btn-sm" href="{{ route('mahasiswa.laporan.create') }}">Buat laporan</a>
+            </x-empty-state>
         @else
-            <div class="table-wrap">
-                <table class="table">
-                    <thead>
-                        <tr>
-                            <th>Laporan</th>
-                            <th class="hide-sm">Lokasi</th>
-                            <th class="hide-sm">Tanggal</th>
-                            <th>Status</th>
-                            <th></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($reports as $report)
-                            <tr>
-                                <td>
-                                    <span class="cell-title">{{ $report->category->name }}</span>
-                                    <span class="cell-sub">#{{ $report->id }} · {{ \Illuminate\Support\Str::limit($report->description, 48) }}</span>
-                                </td>
-                                <td class="hide-sm">
-                                    <span class="cell-title">{{ $report->room->name }}</span>
-                                    <span class="cell-sub">{{ $report->room->building->name }}</span>
-                                </td>
-                                <td class="hide-sm nowrap">{{ $report->created_at->translatedFormat('d M Y') }}</td>
-                                <td><x-status-badge :status="$report->status" /></td>
-                                <td class="num">
-                                    <a class="btn btn-sm" href="{{ route('laporan.show', $report) }}">Detail</a>
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+            <div class="report-cards">
+                @foreach ($reports as $report)
+                    <a class="report-card" href="{{ route('laporan.show', $report) }}">
+                        <div class="report-card-main">
+                            <div class="report-card-title">
+                                {{ $report->category->name }}
+                                <span class="id-pill">#{{ $report->id }}</span>
+                                <x-status-badge :status="$report->status" />
+                            </div>
+                            <div class="report-card-meta">
+                                {{ $report->room->label() }} · {{ $report->room->building->name }}
+                                · {{ $report->created_at->translatedFormat('d M Y') }}
+                            </div>
+                            <div class="report-card-meta" style="margin-top:5px;color:var(--ink-2)">
+                                {{ \Illuminate\Support\Str::limit($report->description, 90) }}
+                            </div>
+                        </div>
+                        <div class="report-card-side">
+                            <span class="when">{{ $report->daysOpen() }} hari</span>
+                            <x-icon name="chevron-right" :size="14" />
+                        </div>
+                    </a>
+                @endforeach
             </div>
             {{ $reports->links() }}
         @endif

@@ -92,7 +92,7 @@ class ReportStats
             ->groupBy('room_id')->orderByDesc('total')->limit($limit)
             ->with('room.building')->get()
             ->map(fn (Report $r) => [
-                'label' => $r->room?->name ?? '-',
+                'label' => $r->room?->label() ?? '-',
                 'meta' => $r->room?->building?->name ?? '-',
                 'value' => (int) $r->total,
             ])->all();

@@ -1,11 +1,11 @@
 # SIAKAM
 
 Sistem pelaporan fasilitas FIK (Laravel + Blade, tanpa Breeze/Livewire/React).
-Zip ini berisi file yang ditimpa ke proyek Laravel 11 atau 12 yang baru.
+Zip ini berisi file yang ditimpa ke proyek Laravel 13 yang baru.
 
 ## Pasang
 
-Butuh PHP 8.2+, Composer, Node.js.
+Butuh PHP 8.3+, Composer, Node.js.
 
 ```bash
 composer create-project laravel/laravel siakam
@@ -47,14 +47,18 @@ Akun berikut dibuat oleh `database/seeders/DatabaseSeeder.php` dan **hanya untuk
 
 Jalankan `php artisan migrate --seed` untuk membuatnya.
 
-## Yang sudah ada (sesuai PRD)
+## Yang sudah ada
 
 - Login semua role, register mahasiswa (email kampus divalidasi di server, email tidak bisa diubah), redirect per role, akun nonaktif ditolak
-- Mahasiswa: buat laporan (gedung, ruangan, kategori, deskripsi, foto), riwayat, detail + riwayat penanganan
-- OB: daftar laporan dengan filter status/gedung, ubah status + catatan
-- Admin: ringkasan (kartu, top 3 ruangan, laporan per kategori, filter bulan/tahun), semua laporan (cari nama/NIM, status, tanggal), ekspor CSV
-- Data master: CRUD gedung, ruangan, kategori (data yang sudah dipakai laporan tidak bisa dihapus)
-- Manajemen pengguna: tab Mahasiswa (aktif/nonaktif saja), OB (tambah, ubah, reset password, aktif/nonaktif), Admin (hanya Superadmin)
+- Mahasiswa: beranda pribadi, buat laporan (gedung, ruangan, kategori, deskripsi, foto), riwayat, detail + riwayat penanganan
+- Admin: satu halaman `/admin/laporan` untuk ringkasan, pencarian/filter, verifikasi, perubahan status, dan ekspor CSV
+- Pemimpin: satu halaman `/pemimpin/monitoring` untuk ringkasan, tren, temuan, peringkat, rekapitulasi, dan ekspor CSV
+- Data master: CRUD gedung, ruangan (dengan lantai), kategori (data yang sudah dipakai laporan tidak bisa dihapus)
+- Lokasi resmi: Gedung Dewi Sartika (22 ruangan, `Ruang 201`–`404`) dan Gedung Ki Hajar Dewantara (21 ruangan, `FIKLAB 201`–`404`); tidak memakai nama VICLAB
+- Data demo: 120 laporan tersebar di kedua gedung dengan 10 kategori dan tiga status; filter gedung/lantai/ruangan tersedia di halaman admin dan pemimpin
+- Manajemen pengguna: mahasiswa, admin, dan pemimpin (tambah, ubah, reset password, aktif/nonaktif)
 - Status hanya maju: Dilaporkan, Diproses, Selesai. Semua perubahan tercatat di `report_status_histories`
 - Foto disimpan di disk private dan hanya bisa dibuka lewat route `/foto/{id}` setelah login
+
+Dokumentasi teknis ada di `docs/`: konteks proyek, keputusan desain, peta fitur, dan progres implementasi.
 

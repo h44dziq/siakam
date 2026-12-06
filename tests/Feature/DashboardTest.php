@@ -45,47 +45,142 @@ class DashboardTest extends TestCase
         $this->actingAs($user)->get(route('profil.edit'))->assertOk();
     }
 
-    public function test_admin_pages_render(): void
+    public function test_admin_has_one_report_workspace_and_legacy_url_redirects(): void
     {
         $this->seedReports();
         $admin = User::factory()->create(['role' => 'admin']);
 
-        foreach ([
-            'admin.dashboard', 'admin.laporan.index', 'admin.rekapitulasi',
-            'admin.gedung.index', 'admin.ruangan.index', 'admin.kategori.index', 'admin.users',
-        ] as $route) {
+        $this->actingAs($admin)->get(route('admin.dashboard'))
+            ->assertRedirect(route('admin.laporan.index'));
+        $this->actingAs($admin)->get(route('admin.rekapitulasi'))
+            ->assertRedirect(route('admin.laporan.index'));
+
+        $this->actingAs($admin)->get(route('admin.laporan.index'))
+            ->assertOk()
+            ->assertSee('Laporan fasilitas')
+            ->assertSee('3');
+
+        $this->actingAs($admin)->get(route('admin.laporan.index', ['status' => 'resolved']))
+            ->assertOk()
+            ->assertSee('Selesai');
+
+        foreach (['admin.gedung.index', 'admin.ruangan.index', 'admin.kategori.index', 'admin.users'] as $route) {
             $this->actingAs($admin)->get(route($route))->assertOk();
         }
-
-        $this->actingAs($admin)->get(route('admin.laporan.index', ['status' => 'resolved']))->assertOk();
-        $this->actingAs($admin)->get(route('admin.rekapitulasi', ['month' => now()->month, 'year' => now()->year]))->assertOk();
     }
 
-    public function test_pemimpin_pages_render_with_real_statistics(): void
+    public function test_pemimpin_monitoring_merges_summary_analysis_and_recap(): void
     {
         $this->seedReports();
         $pemimpin = User::factory()->create(['role' => 'pemimpin']);
 
-        foreach ([
-            'pemimpin.dashboard', 'pemimpin.monitoring', 'pemimpin.analytics',
-            'pemimpin.rekapitulasi', 'pemimpin.insight',
-        ] as $route) {
-            $this->actingAs($pemimpin)->get(route($route))->assertOk();
+        $this->actingAs($pemimpin)->get(route('pemimpin.dashboard'))
+            ->assertRedirect(route('pemimpin.monitoring'));
+
+        $this->actingAs($pemimpin)->get(route('pemimpin.monitoring'))
+            ->assertOk()
+            ->assertSee('Monitoring fasilitas')
+            ->assertSee('Ringkasan kondisi')
+            ->assertSee('Analisis &amp; temuan', false)
+            ->assertSee('Rekapitulasi laporan')
+            ->assertSee('Gedung A')
+            ->assertSee('3');
+
+        foreach (['pemimpin.analytics', 'pemimpin.rekapitulasi', 'pemimpin.insight'] as $route) {
+            $this->actingAs($pemimpin)->get(route($route))
+                ->assertRedirect(route('pemimpin.monitoring'));
         }
 
         $this->actingAs($pemimpin)
-            ->get(route('pemimpin.dashboard'))
-            ->assertSee('Total laporan')
-            ->assertSee('1');
+            ->get(route('pemimpin.monitoring', ['year' => now()->year, 'status' => 'resolved']))
+            ->assertOk();
+    }
+
+    public function test_sidebar_navigation_matches_each_role(): void
+    {
+        $cases = [
+            'mahasiswa' => ['mahasiswa.dashboard', ['Dashboard', 'Buat Laporan', 'Riwayat Laporan', 'Profil']],
+            'admin' => ['admin.laporan.index', ['Laporan', 'Data Fasilitas', 'Pengguna', 'Profil']],
+            'pemimpin' => ['pemimpin.monitoring', ['Monitoring & Analisis', 'Profil']],
+        ];
+
+        foreach ($cases as $role => [$home, $labels]) {
+            $user = User::factory()->create(['role' => $role, 'name' => 'Pengguna '.$role]);
+
+            $response = $this->actingAs($user)->get(route($home));
+
+            $response->assertOk()
+                ->assertSee('class="sidebar"', false)
+                ->assertSee('aria-label="Navigasi utama"', false)
+                ->assertDontSee('masthead', false)
+                ->assertSee('Keluar')
+                ->assertSee($user->name)
+                ->assertSee($user->roleLabel());
+
+            foreach ($labels as $label) {
+                $response->assertSee($label);
+            }
+        }
+    }
+
+    public function test_invalid_status_filter_does_not_break_student_history(): void
+    {
+        $this->seedReports();
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->get(route('mahasiswa.riwayat', ['status' => 'bogus']))
+            ->assertOk();
+    }
+
+    public function test_monitoring_year_filter_ids_are_unique(): void
+    {
+        $this->seedReports();
+        $pemimpin = User::factory()->create(['role' => 'pemimpin']);
+
+        $html = $this->actingAs($pemimpin)
+            ->get(route('pemimpin.monitoring'))
+            ->assertOk()
+            ->getContent();
+
+        $this->assertSame(1, substr_count($html, 'id="year"'));
+    }
+
+    public function test_institutional_footer_is_present_on_public_and_internal_pages(): void
+    {
+        $this->seedReports();
+        $user = User::factory()->create();
+
+        foreach ([
+            $this->get(route('login')),
+            $this->actingAs($user)->get(route('mahasiswa.dashboard')),
+        ] as $response) {
+            $response->assertOk()
+                ->assertSee('Fakultas Ilmu Komputer')
+                ->assertSee('Jl. RS. Fatmawati')
+                ->assertSee('fik@upnvj.ac.id')
+                ->assertSee('+62 851-8455-4123')
+                ->assertSee('instagram.com/fikupnvj')
+                ->assertSee('youtube.com/@fikupnvj')
+                ->assertSee('images/logo-upn.png', false);
+        }
     }
 
     public function test_reports_can_be_exported_as_csv(): void
     {
         $this->seedReports();
+        Report::first()->update(['description' => '=2+2']);
         $admin = User::factory()->create(['role' => 'admin']);
+        $pemimpin = User::factory()->create(['role' => 'pemimpin']);
 
-        $response = $this->actingAs($admin)->get(route('admin.laporan.export'));
-        $response->assertOk();
-        $this->assertStringContainsString('text/csv', $response->headers->get('content-type'));
+        foreach ([
+            route('admin.laporan.export'),
+            route('pemimpin.export'),
+        ] as $url) {
+            $response = $this->actingAs($url === route('pemimpin.export') ? $pemimpin : $admin)->get($url);
+            $response->assertOk();
+            $this->assertStringContainsString('text/csv', $response->headers->get('content-type'));
+            $this->assertStringContainsString("'=2+2", $response->streamedContent());
+        }
     }
 }

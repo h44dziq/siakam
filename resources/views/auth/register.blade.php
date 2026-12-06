@@ -2,6 +2,7 @@
 @section('title', 'Daftar')
 
 @section('content')
+<span class="kicker">Pendaftaran mahasiswa</span>
 <h2>Daftar sebagai mahasiswa</h2>
 <p>Gunakan email kampus. Email tidak bisa diubah setelah akun dibuat.</p>
 
@@ -28,12 +29,26 @@
     </div>
     <div class="field">
         <label for="password">Password</label>
-        <input id="password" type="password" name="password" required autocomplete="new-password">
+        <div class="pw-field">
+            <input id="password" type="password" name="password" required autocomplete="new-password">
+            <button class="pw-toggle" type="button" data-password-toggle="password"
+                    aria-controls="password" aria-pressed="false" aria-label="Tampilkan password">
+                <span class="pw-eye"><x-icon name="eye" :size="18" /></span>
+                <span class="pw-eye-off"><x-icon name="eye-off" :size="18" /></span>
+            </button>
+        </div>
         <span class="field-hint">Minimal 8 karakter.</span>
     </div>
     <div class="field">
         <label for="password_confirmation">Ulangi password</label>
-        <input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password">
+        <div class="pw-field">
+            <input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password">
+            <button class="pw-toggle" type="button" data-password-toggle="password_confirmation"
+                    aria-controls="password_confirmation" aria-pressed="false" aria-label="Tampilkan password">
+                <span class="pw-eye"><x-icon name="eye" :size="18" /></span>
+                <span class="pw-eye-off"><x-icon name="eye-off" :size="18" /></span>
+            </button>
+        </div>
     </div>
     <button class="btn btn-primary btn-block">Buat akun</button>
 </form>

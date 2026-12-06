@@ -32,7 +32,7 @@
                     $line = $points->map(fn ($p, $i) => ($i === 0 ? 'M' : 'L').round($p[0], 1).' '.round($p[1], 1))->implode(' ');
                     $area = $line.' L'.round($xAt(count($labels) - 1), 1).' '.($padT + $innerH)
                         .' L'.round($xAt(0), 1).' '.($padT + $innerH).' Z';
-                    $color = $s['color'] ?? '#14b8a6';
+                    $color = $s['color'] ?? '#a87a22';
                 @endphp
                 <path d="{{ $area }}" fill="{{ $color }}" class="chart-area" />
                 <path d="{{ $line }}" fill="none" stroke="{{ $color }}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -49,7 +49,7 @@
 
     <div class="chart-legend">
         @foreach ($series as $s)
-            <span><i style="background: {{ $s['color'] ?? '#14b8a6' }}"></i>{{ $s['name'] ?? '' }}</span>
+            <span><i style="background: {{ $s['color'] ?? '#a87a22' }}"></i>{{ $s['name'] ?? '' }}</span>
         @endforeach
     </div>
 </div>

@@ -4,13 +4,13 @@
 @section('content')
 <div class="page-head">
     <div>
+        <span class="kicker">Data fasilitas / Gedung</span>
         <h2 class="page-title">Data gedung</h2>
         <p class="page-sub">Gedung yang tersedia pada form laporan mahasiswa. Gedung yang sudah dipakai tidak bisa dihapus.</p>
     </div>
-    <div class="page-actions">
-        <a class="btn" href="{{ route('admin.ruangan.index') }}"><x-icon name="door" :size="16" /> Kelola ruangan</a>
-    </div>
 </div>
+
+@include('partials.master-nav')
 
 <form class="filters" method="POST" action="{{ route('admin.gedung.store') }}">
     @csrf
@@ -39,7 +39,7 @@
             <div class="table-wrap">
                 <table class="table">
                     <thead>
-                        <tr><th>Nama gedung</th><th>Ruangan</th><th></th></tr>
+                        <tr><th>Nama gedung</th><th>Ruangan</th><th>Laporan</th><th></th></tr>
                     </thead>
                     <tbody>
                         @foreach ($buildings as $building)
@@ -55,6 +55,11 @@
                                 <td class="nowrap">
                                     <a class="link" href="{{ route('admin.ruangan.index', ['building_id' => $building->id]) }}">
                                         {{ $building->rooms_count }} ruangan
+                                    </a>
+                                </td>
+                                <td class="nowrap">
+                                    <a class="link" href="{{ route('admin.laporan.index', ['building_id' => $building->id]) }}">
+                                        {{ $building->reports_count }} laporan
                                     </a>
                                 </td>
                                 <td class="num">

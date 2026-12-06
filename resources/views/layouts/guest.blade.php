@@ -7,8 +7,10 @@
 <div class="auth">
     <section class="auth-visual">
         <a class="auth-brand" href="{{ route('login') }}">
-            <span class="brand-mark">S</span>
-            <span class="brand-text"><b>siakam</b><small>Sistem Pelaporan Fasilitas</small></span>
+            <span class="brand-seal">
+                <img src="{{ asset('images/logo-upn.png') }}" alt="" width="36" height="36">
+            </span>
+            <span class="brand-text"><b>SIAKAM</b><small>FIK UPN Veteran Jakarta</small></span>
         </a>
 
         <div class="auth-copy">
@@ -32,7 +34,6 @@
             </ol>
         </div>
 
-        <p class="auth-foot">© {{ now()->year }} SIAKAM · Universitas Pembangunan Nasional Veteran Jakarta</p>
     </section>
 
     <section class="auth-form">
@@ -41,5 +42,7 @@
         </div>
     </section>
 </div>
+
+@include('partials.footer')
 </body>
 </html>

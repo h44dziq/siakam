@@ -6,6 +6,7 @@
 
 <div class="page-head">
     <div>
+        <span class="kicker">Akun / Profil</span>
         <h2 class="page-title">Profil pengguna</h2>
         <p class="page-sub">Kelola nama tampilan dan password akun Anda.</p>
     </div>

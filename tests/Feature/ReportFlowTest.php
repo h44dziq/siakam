@@ -5,9 +5,9 @@ namespace Tests\Feature;
 use App\Models\Building;
 use App\Models\Category;
 use App\Models\Report;
-use App\Models\Room;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -48,7 +48,7 @@ class ReportFlowTest extends TestCase
             'room_id' => $room->id,
             'category_id' => $category->id,
             'description' => 'Lampu di koridor mati sejak kemarin.',
-            'photo' => \Illuminate\Http\UploadedFile::fake()->create('bukti.jpg', 120, 'image/jpeg'),
+            'photo' => UploadedFile::fake()->create('bukti.jpg', 120, 'image/jpeg'),
         ]);
 
         $report = Report::first();

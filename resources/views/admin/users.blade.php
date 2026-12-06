@@ -9,6 +9,7 @@
 
 <div class="page-head">
     <div>
+        <span class="kicker">Operasional / Pengguna</span>
         <h2 class="page-title">Manajemen pengguna</h2>
         <p class="page-sub">Akun tidak dihapus, hanya dinonaktifkan, agar riwayat laporan tetap utuh.</p>
     </div>

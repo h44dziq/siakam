@@ -41,7 +41,7 @@
                 @endphp
                 <rect x="{{ round($startX + $s * ($barW + $gap), 1) }}" y="{{ round($top, 1) }}"
                       width="{{ round($barW, 1) }}" height="{{ round($barH, 1) }}" rx="3"
-                      fill="{{ $set['color'] ?? '#14b8a6' }}" />
+                      fill="{{ $set['color'] ?? '#a87a22' }}" />
             @endforeach
             <text x="{{ $padL + $i * $groupW + $groupW / 2 }}" y="{{ $h - 8 }}" class="chart-axis" text-anchor="middle">{{ $label }}</text>
         @endforeach
@@ -49,7 +49,7 @@
 
     <div class="chart-legend">
         @foreach ($series as $s)
-            <span><i style="background: {{ $s['color'] ?? '#14b8a6' }}"></i>{{ $s['name'] ?? '' }}</span>
+            <span><i style="background: {{ $s['color'] ?? '#a87a22' }}"></i>{{ $s['name'] ?? '' }}</span>
         @endforeach
     </div>
 </div>

@@ -27,22 +27,26 @@ class ReportController extends Controller
 
     public function history(Request $request)
     {
+        $status = in_array($request->status, array_keys(Report::LABELS), true) ? $request->status : null;
+
         $reports = Report::with(['room.building', 'category'])
             ->where('user_id', $request->user()->id)
-            ->when($request->status, fn ($q, $v) => $q->where('status', $v))
+            ->when($status, fn ($q, $v) => $q->where('status', $v))
             ->latest()->paginate(10)->withQueryString();
 
         return view('mahasiswa.riwayat', [
             'reports' => $reports,
-            'status' => $request->status,
+            'status' => $status,
         ]);
     }
 
     public function create()
     {
-        $buildings = Building::with('rooms')->orderBy('name')->get();
+        $buildings = Building::selectable()
+            ->with(['rooms' => fn ($query) => $query->whereNotNull('floor')])
+            ->orderBy('name')->get();
         $roomsByBuilding = $buildings->mapWithKeys(fn ($b) => [
-            $b->id => $b->rooms->map(fn ($r) => ['id' => $r->id, 'name' => $r->name])->values(),
+            $b->id => $b->rooms->map(fn ($r) => ['id' => $r->id, 'name' => $r->name, 'floor' => $r->floor])->values(),
         ]);
 
         return view('reports.create', [

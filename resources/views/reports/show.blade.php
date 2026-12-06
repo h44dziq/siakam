@@ -16,7 +16,8 @@
 <div class="page-head">
     <div>
         <a class="link" href="{{ $back }}">← Kembali ke daftar</a>
-        <h2 class="page-title" style="margin-top:8px">{{ $report->category->name }}</h2>
+        <span class="kicker" style="display:block;margin-top:8px">Laporan / #{{ $report->id }}</span>
+        <h2 class="page-title" style="margin-top:4px">{{ $report->category->name }}</h2>
         <p class="page-sub">
             Laporan <span class="id-pill">#{{ $report->id }}</span> · dikirim {{ $report->created_at->translatedFormat('d F Y, H:i') }}
         </p>
@@ -36,7 +37,7 @@
             <div class="card-body">
                 <dl class="facts">
                     <div><dt>Gedung</dt><dd>{{ $report->room->building->name }}</dd></div>
-                    <div><dt>Ruangan</dt><dd>{{ $report->room->name }}</dd></div>
+                    <div><dt>Ruangan</dt><dd>{{ $report->room->label() }}</dd></div>
                     <div>
                         <dt>Pelapor</dt>
                         <dd>{{ $report->user->name }}@if ($report->user->nim) <span class="muted small">({{ $report->user->nim }})</span>@endif</dd>

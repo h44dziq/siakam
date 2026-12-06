@@ -21,8 +21,8 @@ class RoleAccessTest extends TestCase
     {
         $cases = [
             'mahasiswa' => 'mahasiswa.dashboard',
-            'admin' => 'admin.dashboard',
-            'pemimpin' => 'pemimpin.dashboard',
+            'admin' => 'admin.laporan.index',
+            'pemimpin' => 'pemimpin.monitoring',
         ];
 
         foreach ($cases as $role => $route) {
