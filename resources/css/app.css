@@ -179,15 +179,24 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -.015em; }
 
 .brand { display: flex; align-items: center; gap: 12px; color: var(--on-dark); flex: 0 0 auto; }
 .brand:hover { color: var(--on-dark); }
+
 .brand-seal {
-    width: 40px; height: 40px; flex: 0 0 40px; display: grid; place-items: center;
-    background: var(--on-dark); padding: 4px;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    padding: 0;
+    border: none;
 }
-.brand-seal img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.brand-mark {
-    width: 34px; height: 34px; flex: 0 0 34px; display: grid; place-items: center;
-    background: var(--accent); color: var(--on-dark);
-    font-family: var(--mono); font-weight: 600; font-size: 17px;
+
+.brand-seal img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: transparent;
 }
 .brand-text { display: flex; flex-direction: column; line-height: 1.1; min-width: 0; }
 .brand-text b {
@@ -871,9 +880,14 @@ dialog .form-actions { margin-top: 6px; }
 }
 .footer-identity { display: flex; align-items: flex-start; gap: 15px; }
 .footer-seal {
-    flex: 0 0 50px; width: 50px; height: 50px;
-    display: grid; place-items: center;
-    background: #fff; padding: 3px;
+    width: 50px;
+    height: 50px;
+    flex: 0 0 50px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    padding: 0;
+    border: 0;
 }
 .footer-seal img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .footer-kicker {
