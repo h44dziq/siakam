@@ -13,7 +13,7 @@
     </div>
 </div>
 
-<div class="split">
+<div class="split split-side">
     <form class="card" method="POST" action="{{ route('mahasiswa.laporan.store') }}" enctype="multipart/form-data">
         @csrf
         <div class="card-head">
@@ -76,34 +76,23 @@
     <div class="stack">
         <div class="card">
             <div class="card-head"><h3 class="card-title">Agar cepat ditangani</h3></div>
-            <div class="card-body">
-                <div class="timeline">
-                    <div class="timeline-item is-info">
-                        <span class="timeline-dot"></span>
-                        <div class="timeline-body">
-                            <b>Pilih lokasi yang tepat</b>
-                            <div class="timeline-meta">Gedung dan ruangan menentukan petugas yang datang.</div>
-                        </div>
-                    </div>
-                    <div class="timeline-item is-warn">
-                        <span class="timeline-dot"></span>
-                        <div class="timeline-body">
-                            <b>Jelaskan masalahnya</b>
-                            <div class="timeline-meta">Sebutkan objek yang rusak dan sejak kapan.</div>
-                        </div>
-                    </div>
-                    <div class="timeline-item is-success">
-                        <span class="timeline-dot"></span>
-                        <div class="timeline-body">
-                            <b>Lampirkan foto</b>
-                            <div class="timeline-meta">Foto mempercepat verifikasi laporan Anda.</div>
-                        </div>
-                    </div>
+            <div class="flow-steps">
+                <div class="flow-step">
+                    <span class="flow-num is-accent">1</span>
+                    <div><b>Pilih lokasi yang tepat</b><p>Gedung dan ruangan menentukan petugas yang datang.</p></div>
+                </div>
+                <div class="flow-step">
+                    <span class="flow-num is-accent">2</span>
+                    <div><b>Jelaskan masalahnya</b><p>Sebutkan objek yang rusak dan sejak kapan.</p></div>
+                </div>
+                <div class="flow-step">
+                    <span class="flow-num is-accent">3</span>
+                    <div><b>Lampirkan foto</b><p>Foto mempercepat verifikasi laporan Anda.</p></div>
                 </div>
             </div>
         </div>
 
-        <div class="card">
+        <div class="card card-soft">
             <div class="card-head"><h3 class="card-title">Setelah dikirim</h3></div>
             <div class="card-body">
                 <p class="muted small">Laporan masuk ke admin dengan status <b>Dilaporkan</b>. Anda dapat memantau perubahan status dan catatan penanganan pada halaman detail laporan.</p>

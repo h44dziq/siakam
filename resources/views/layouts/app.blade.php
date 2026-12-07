@@ -23,6 +23,9 @@
 <html lang="id">
 <head>
 @include('layouts.head')
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
     // Terapkan preferensi sidebar sebelum paint agar tidak berkedip.
     (function () {
@@ -63,6 +66,29 @@
             @endforeach
         </nav>
 
+        <div class="account" data-account>
+            <button class="account-btn" type="button" data-account-toggle
+                    aria-expanded="false" aria-haspopup="true" aria-controls="account-menu">
+                <span class="avatar">{{ $u->initials() }}</span>
+                <span class="account-meta">
+                    <b>{{ $u->name }}</b>
+                    <span>{{ $u->roleLabel() }}</span>
+                </span>
+                <span class="account-chevron"><x-icon name="chevron-down" :size="14" /></span>
+            </button>
+            <div class="account-menu" id="account-menu" hidden>
+                <a class="account-item" href="{{ route('profil.edit') }}">
+                    <x-icon name="user" :size="16" /> Profil
+                </a>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button class="account-item" type="submit">
+                        <x-icon name="logout" :size="16" /> Keluar
+                    </button>
+                </form>
+            </div>
+        </div>
+
         <button class="side-collapse" type="button" data-side-collapse aria-controls="sidebar"
                 aria-expanded="true" aria-label="Ciutkan sidebar">
             <span class="side-collapse-arrow"><x-icon name="chevron-left" :size="15" /></span>
@@ -78,28 +104,6 @@
                 <span class="topbar-context"><x-icon name="map-pin" :size="13" /> FIK UPN Veteran Jakarta</span>
                 <div class="topbar-meta">
                     <span class="topbar-date"><x-icon name="calendar" :size="13" />{{ now()->translatedFormat('d M Y') }}</span>
-                    <div class="account" data-account>
-                        <button class="account-btn" type="button" data-account-toggle
-                                aria-expanded="false" aria-haspopup="true" aria-controls="account-menu">
-                            <span class="account-meta">
-                                <b>{{ $u->name }}</b>
-                                <span>{{ $u->roleLabel() }}</span>
-                            </span>
-                            <span class="avatar">{{ $u->initials() }}</span>
-                            <span class="account-chevron"><x-icon name="chevron-down" :size="14" /></span>
-                        </button>
-                        <div class="account-menu" id="account-menu" hidden>
-                            <a class="account-item" href="{{ route('profil.edit') }}">
-                                <x-icon name="user" :size="16" /> Profil
-                            </a>
-                            <form method="POST" action="{{ route('logout') }}">
-                                @csrf
-                                <button class="account-item" type="submit">
-                                    <x-icon name="logout" :size="16" /> Keluar
-                                </button>
-                            </form>
-                        </div>
-                    </div>
                 </div>
             </div>
         </header>
@@ -121,7 +125,7 @@
                 @yield('content')
             </main>
 
-            @include('partials.footer', ['compact' => true])
+            <p class="app-foot">© {{ now()->year }} SIAKAM · FIK UPN “Veteran” Jakarta · Kampus Pondok Labu, Jakarta Selatan</p>
         </div>
     </div>
 </div>

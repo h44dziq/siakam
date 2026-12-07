@@ -42,38 +42,33 @@
 </div>
 
 <div class="card">
-    <div class="card-body">
-        @if ($reports->isEmpty())
-            <x-empty-state title="Tidak ada laporan" text="Belum ada laporan dengan status ini." icon="list">
-                <a class="btn btn-soft btn-sm" href="{{ route('mahasiswa.laporan.create') }}">Buat laporan</a>
-            </x-empty-state>
-        @else
-            <div class="report-cards">
-                @foreach ($reports as $report)
-                    <a class="report-card" href="{{ route('laporan.show', $report) }}">
-                        <div class="report-card-main">
-                            <div class="report-card-title">
-                                {{ $report->category->name }}
-                                <span class="id-pill">#{{ $report->id }}</span>
-                                <x-status-badge :status="$report->status" />
-                            </div>
-                            <div class="report-card-meta">
-                                {{ $report->room->label() }} · {{ $report->room->building->name }}
-                                · {{ $report->created_at->translatedFormat('d M Y') }}
-                            </div>
-                            <div class="report-card-meta" style="margin-top:5px;color:var(--ink-2)">
-                                {{ \Illuminate\Support\Str::limit($report->description, 90) }}
-                            </div>
+    @if ($reports->isEmpty())
+        <x-empty-state title="Tidak ada laporan" text="Belum ada laporan dengan status ini." icon="list">
+            <a class="btn btn-soft btn-sm" href="{{ route('mahasiswa.laporan.create') }}">Buat laporan</a>
+        </x-empty-state>
+    @else
+        <div class="report-cards">
+            @foreach ($reports as $report)
+                <a class="report-card" href="{{ route('laporan.show', $report) }}">
+                    <div class="report-card-main">
+                        <div class="report-card-title">{{ $report->category->name }}</div>
+                        <div class="report-card-meta">
+                            #{{ $report->id }} · {{ $report->room->label() }} · {{ $report->room->building->name }}
+                            · {{ $report->created_at->translatedFormat('d M Y') }}
                         </div>
-                        <div class="report-card-side">
-                            <span class="when">{{ $report->daysOpen() }} hari</span>
-                            <x-icon name="chevron-right" :size="14" />
+                        <div class="report-card-meta" style="margin-top:5px;color:var(--ink-2)">
+                            {{ \Illuminate\Support\Str::limit($report->description, 90) }}
                         </div>
-                    </a>
-                @endforeach
-            </div>
-            {{ $reports->links() }}
-        @endif
-    </div>
+                    </div>
+                    <div class="report-card-side">
+                        <span class="when">{{ $report->daysOpen() }} hari</span>
+                        <x-status-badge :status="$report->status" />
+                        <x-icon name="chevron-right" :size="14" />
+                    </div>
+                </a>
+            @endforeach
+        </div>
+        {{ $reports->links() }}
+    @endif
 </div>
 @endsection

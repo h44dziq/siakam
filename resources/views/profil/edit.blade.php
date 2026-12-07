@@ -12,7 +12,7 @@
     </div>
 </div>
 
-<div class="split">
+<div class="split split-side">
     <form class="card" method="POST" action="{{ route('profil.update') }}">
         @csrf
         @method('PUT')
@@ -33,7 +33,7 @@
                     <input id="email" type="email" value="{{ $u->email }}" disabled>
                 </div>
                 <div class="field full">
-                    <h3 class="card-title" style="margin-bottom:2px">Ganti password</h3>
+                    <h3 class="card-title" style="margin-top:8px;margin-bottom:2px">Ganti password</h3>
                     <span class="field-hint">Kosongkan jika tidak ingin mengganti password.</span>
                 </div>
                 <div class="field full">
@@ -57,27 +57,25 @@
 
     <div class="stack">
         <div class="card">
-            <div class="card-body">
-                <div class="meta-row" style="align-items:center">
-                    <span class="avatar lg">{{ $u->initials() }}</span>
-                    <div>
-                        <div class="cell-title" style="font-size:16px">{{ $u->name }}</div>
-                        <div class="cell-sub">{{ $u->email }}</div>
-                        <div style="margin-top:8px"><span class="badge badge-info"><i class="dot"></i>{{ $u->roleLabel() }}</span></div>
-                    </div>
+            <div class="meta-row" style="align-items:center">
+                <span class="avatar lg">{{ $u->initials() }}</span>
+                <div>
+                    <div class="cell-title" style="font-size:16px">{{ $u->name }}</div>
+                    <div class="cell-sub">{{ $u->email }}</div>
+                    <div style="margin-top:8px"><span class="badge badge-info"><i class="dot"></i>{{ $u->roleLabel() }}</span></div>
                 </div>
-                <div class="divider"></div>
-                <dl class="facts" style="grid-template-columns: minmax(0, 1fr)">
-                    @if ($u->nim)
-                        <div><dt>NIM</dt><dd>{{ $u->nim }}</dd></div>
-                    @endif
-                    <div><dt>Status akun</dt><dd>{{ $u->is_active ? 'Aktif' : 'Nonaktif' }}</dd></div>
-                    <div><dt>Bergabung</dt><dd>{{ $u->created_at->locale('id')->translatedFormat('d F Y') }}</dd></div>
-                </dl>
             </div>
+            <div class="divider"></div>
+            <dl class="facts" style="grid-template-columns: minmax(0, 1fr)">
+                @if ($u->nim)
+                    <div><dt>NIM</dt><dd>{{ $u->nim }}</dd></div>
+                @endif
+                <div><dt>Status akun</dt><dd>{{ $u->is_active ? 'Aktif' : 'Nonaktif' }}</dd></div>
+                <div><dt>Bergabung</dt><dd>{{ $u->created_at->locale('id')->translatedFormat('d F Y') }}</dd></div>
+            </dl>
         </div>
 
-        <div class="card">
+        <div class="card card-soft">
             <div class="card-head"><h3 class="card-title">Keamanan akun</h3></div>
             <div class="card-body">
                 <p class="muted small">Gunakan password minimal 8 karakter dan jangan bagikan akun Anda. Perubahan password akan langsung berlaku pada sesi berikutnya.</p>
