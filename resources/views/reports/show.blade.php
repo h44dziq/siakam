@@ -6,7 +6,7 @@
     $u = auth()->user();
     $back = match ($u->role) {
         'mahasiswa' => route('mahasiswa.riwayat'),
-        'pemimpin' => route('pemimpin.monitoring'),
+        'pemimpin' => route('pemimpin.rekapitulasi'),
         default => route('admin.laporan.index'),
     };
     $next = $report->nextStatus();
@@ -16,8 +16,8 @@
 <div class="page-head">
     <div>
         <a class="link" href="{{ $back }}">← Kembali ke daftar</a>
-        <span class="kicker" style="display:block;margin-top:8px">Laporan / #{{ $report->id }}</span>
-        <h2 class="page-title" style="margin-top:4px">{{ $report->category->name }}</h2>
+        <span class="kicker kicker-block">Laporan / #{{ $report->id }}</span>
+        <h2 class="page-title mt-4">{{ $report->category->name }}</h2>
         <p class="page-sub">
             Laporan <span class="id-pill">#{{ $report->id }}</span> · dikirim {{ $report->created_at->translatedFormat('d F Y, H:i') }}
         </p>

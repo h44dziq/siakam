@@ -1,64 +1,56 @@
 # SIAKAM
 
-Sistem pelaporan fasilitas FIK (Laravel + Blade, tanpa Breeze/Livewire/React).
-Zip ini berisi file yang ditimpa ke proyek Laravel 13 yang baru.
+Sistem Informasi Pelaporan Fasilitas Kampus (FIK UPN Veteran Jakarta).
+Dibangun dengan Laravel + Blade, tanpa Breeze, Livewire, atau React.
+
+## Stack
+
+- PHP 8.3+, Laravel 13, MySQL
+- Vite untuk CSS/JS
+- Blade components untuk tabel, badge, chart, dan form
 
 ## Pasang
 
-Butuh PHP 8.3+, Composer, Node.js.
-
 ```bash
-composer create-project laravel/laravel siakam
-cd siakam
+composer install
+cp .env.example .env
+php artisan key:generate
 ```
 
-1. Ekstrak isi zip ini ke dalam folder `siakam` (timpa file yang ada: `bootstrap/app.php`, `routes/web.php`, `app/Models/User.php`, `resources/css/app.css`, `resources/js/app.js`, `database/seeders/DatabaseSeeder.php`).
-2. Tambahkan ke `.env`:
-
-```
-APP_NAME=SIAKAM
-APP_LOCALE=id
-APP_TIMEZONE=Asia/Jakarta
-CAMPUS_EMAIL_DOMAIN=mahasiswa.upnvj.ac.id
-```
-
-3. Jalankan:
+Atur koneksi database di `.env`, lalu:
 
 ```bash
 php artisan migrate --seed
 npm install
-npm run dev          # terminal 1
-php artisan serve    # terminal 2
+npm run build
+php artisan serve
 ```
 
-Buka http://127.0.0.1:8000. Database bawaan Laravel adalah SQLite, jadi tidak perlu setup DB.
-Kalau mau MySQL/PostgreSQL, ubah bagian DB di `.env` sebelum `migrate`.
+Untuk pengembangan frontend, jalankan `npm run dev` di terminal terpisah.
 
-## Akun Demo (Development & Testing)
+## Peran dan halaman
 
-Akun berikut dibuat oleh `database/seeders/DatabaseSeeder.php` dan **hanya untuk pengembangan serta pengujian lokal**. Jangan dipakai di produksi, jangan tampilkan kredensialnya di halaman publik, dan ganti atau hapus akun ini sebelum aplikasi dipakai sungguhan.
+- **Mahasiswa**: dashboard pribadi, buat laporan (gedung, ruangan, kategori, deskripsi, foto), riwayat, detail laporan.
+- **Admin**: `/admin/laporan` untuk ringkasan, pencarian, filter, verifikasi, perubahan status, dan ekspor CSV; CRUD gedung, ruangan, kategori, serta manajemen pengguna.
+- **Pemimpin**: `/pemimpin` (executive dashboard), `/pemimpin/rekapitulasi` (rincian dan ekspor), dan profil.
 
-| Role | Email | Password |
+Semua peran memakai `/profil` untuk mengubah data akun dan password.
+
+## Akun demo
+
+Dibuat oleh `database/seeders/DatabaseSeeder.php`, hanya untuk pengembangan lokal.
+
+| Peran | Email | Password |
 |---|---|---|
 | Pemimpin | pemimpin@siakam.test | password |
 | Admin | admin@siakam.test | password |
 | Mahasiswa | 2310512001@mahasiswa.upnvj.ac.id | password |
 | Mahasiswa | 2310512002@mahasiswa.upnvj.ac.id | password |
+| Mahasiswa | 2310512003@mahasiswa.upnvj.ac.id | password |
 
-Jalankan `php artisan migrate --seed` untuk membuatnya.
+## Catatan teknis
 
-## Yang sudah ada
-
-- Login semua role, register mahasiswa (email kampus divalidasi di server, email tidak bisa diubah), redirect per role, akun nonaktif ditolak
-- Mahasiswa: beranda pribadi, buat laporan (gedung, ruangan, kategori, deskripsi, foto), riwayat, detail + riwayat penanganan
-- Admin: satu halaman `/admin/laporan` untuk ringkasan, pencarian/filter, verifikasi, perubahan status, dan ekspor CSV
-- Pemimpin: satu halaman `/pemimpin/monitoring` untuk ringkasan, tren, temuan, peringkat, rekapitulasi, dan ekspor CSV
-- Data master: CRUD gedung, ruangan (dengan lantai), kategori (data yang sudah dipakai laporan tidak bisa dihapus)
-- Lokasi resmi: Gedung Dewi Sartika (22 ruangan, `Ruang 201`–`404`) dan Gedung Ki Hajar Dewantara (21 ruangan, `FIKLAB 201`–`404`); tidak memakai nama VICLAB
-- Data demo: 120 laporan tersebar di kedua gedung dengan 10 kategori dan tiga status; filter gedung/lantai/ruangan tersedia di halaman admin dan pemimpin
-- Manajemen pengguna: mahasiswa, admin, dan pemimpin (tambah, ubah, reset password, aktif/nonaktif)
-- Status hanya maju: Dilaporkan, Diproses, Selesai. Semua perubahan tercatat di `report_status_histories`
-- Foto disimpan di disk private dan hanya bisa dibuka lewat route `/foto/{id}` setelah login
-
-Dokumentasi teknis ada di `docs/`: konteks proyek, keputusan desain, peta fitur, dan progres implementasi.
-
+- Status laporan hanya maju: Dilaporkan → Diproses → Selesai. Setiap perubahan dicatat di `report_status_histories`.
+- Foto bukti disimpan di disk privat dan hanya dapat dibuka lewat `/foto/{id}` setelah login.
+- Lokasi resmi: Gedung Dewi Sartika (Ruang 201–404) dan Gedung Ki Hajar Dewantara (FIKLAB 201–404).
+- Filter gedung, lantai, dan ruangan tersedia di halaman admin dan pemimpin.

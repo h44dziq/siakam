@@ -70,15 +70,16 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::patch('/pengguna/{user}/toggle', [Admin\UserController::class, 'toggle'])->name('users.toggle');
 });
 
-// Pemimpin: satu pusat pengawasan "Monitoring" (ringkasan + analisis + rekap)
+// Pemimpin: Dashboard eksekutif + Rekapitulasi rinci
 Route::middleware(['auth', 'role:pemimpin'])->prefix('pemimpin')->name('pemimpin.')->group(function () {
-    Route::get('/', fn () => redirect()->route('pemimpin.monitoring'))->name('dashboard');
-    Route::get('/monitoring', [Pemimpin\ReportController::class, 'monitoring'])->name('monitoring');
-    Route::get('/monitoring/export', [Pemimpin\ReportController::class, 'export'])->name('export');
+    Route::get('/', fn () => redirect()->route('pemimpin.dashboard'))->name('home');
+    Route::get('/dashboard', [Pemimpin\ReportController::class, 'dashboard'])->name('dashboard');
+    Route::get('/rekapitulasi', [Pemimpin\ReportController::class, 'rekapitulasi'])->name('rekapitulasi');
+    Route::get('/export', [Pemimpin\ReportController::class, 'export'])->name('export');
     Route::get('/rekapitulasi/export', [Pemimpin\ReportController::class, 'export'])->name('rekapitulasi.export');
 
     // URL lama tetap hidup agar tautan/bookmark tidak rusak.
-    Route::get('/analytics', fn () => redirect()->route('pemimpin.monitoring', request()->query()))->name('analytics');
-    Route::get('/rekapitulasi', fn () => redirect()->route('pemimpin.monitoring', request()->query()))->name('rekapitulasi');
-    Route::get('/insight', fn () => redirect()->route('pemimpin.monitoring', request()->query()))->name('insight');
+    Route::get('/monitoring', fn () => redirect()->route('pemimpin.dashboard', request()->query()))->name('monitoring');
+    Route::get('/analytics', fn () => redirect()->route('pemimpin.dashboard', request()->query()))->name('analytics');
+    Route::get('/insight', fn () => redirect()->route('pemimpin.dashboard', request()->query()))->name('insight');
 });

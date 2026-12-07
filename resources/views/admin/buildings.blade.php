@@ -4,7 +4,6 @@
 @section('content')
 <div class="page-head">
     <div>
-        <span class="kicker">Data fasilitas / Gedung</span>
         <h2 class="page-title">Data gedung</h2>
         <p class="page-sub">Gedung yang tersedia pada form laporan mahasiswa. Gedung yang sudah dipakai tidak bisa dihapus.</p>
     </div>

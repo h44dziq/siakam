@@ -42,7 +42,7 @@ class User extends Authenticatable
     {
         return match ($this->role) {
             'mahasiswa' => 'mahasiswa.dashboard',
-            'pemimpin' => 'pemimpin.monitoring',
+            'pemimpin' => 'pemimpin.dashboard',
             default => 'admin.laporan.index',
         };
     }

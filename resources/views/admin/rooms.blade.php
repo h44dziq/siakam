@@ -4,7 +4,6 @@
 @section('content')
 <div class="page-head">
     <div>
-        <span class="kicker">Data fasilitas / Ruangan</span>
         <h2 class="page-title">Data ruangan</h2>
         <p class="page-sub">Ruangan terhubung ke gedung dan dipakai pada form laporan. Ruangan yang sudah dipakai tidak bisa dihapus.</p>
     </div>
@@ -59,7 +58,7 @@
             <label for="new-room">Nama ruangan baru</label>
             <input id="new-room" type="text" name="name" required maxlength="100" placeholder="Contoh: Ruang 201">
         </div>
-        <div class="field" style="max-width:110px">
+        <div class="field field-narrow">
             <label for="new-floor">Lantai</label>
             <input id="new-floor" type="number" name="floor" min="1" max="20" required placeholder="2">
         </div>
@@ -93,7 +92,7 @@
                                         @csrf
                                         @method('PUT')
                                         <input type="text" name="name" value="{{ $room->name }}" required maxlength="100" aria-label="Nama ruangan">
-                                        <input type="number" name="floor" value="{{ $room->floor }}" min="1" max="20" required aria-label="Lantai" style="width:76px">
+                                        <input type="number" name="floor" value="{{ $room->floor }}" min="1" max="20" required aria-label="Lantai" class="input-short">
                                         <select name="building_id" aria-label="Gedung">
                                             @foreach ($buildings as $building)
                                                 <option value="{{ $building->id }}" @selected($room->building_id === $building->id)>{{ $building->name }}</option>

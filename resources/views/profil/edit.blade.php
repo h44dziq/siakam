@@ -6,7 +6,6 @@
 
 <div class="page-head">
     <div>
-        <span class="kicker">Akun / Profil</span>
         <h2 class="page-title">Profil pengguna</h2>
         <p class="page-sub">Kelola nama tampilan dan password akun Anda.</p>
     </div>
@@ -33,7 +32,7 @@
                     <input id="email" type="email" value="{{ $u->email }}" disabled>
                 </div>
                 <div class="field full">
-                    <h3 class="card-title" style="margin-top:8px;margin-bottom:2px">Ganti password</h3>
+                    <h3 class="card-title mt-8 mb-2">Ganti password</h3>
                     <span class="field-hint">Kosongkan jika tidak ingin mengganti password.</span>
                 </div>
                 <div class="field full">
@@ -57,16 +56,16 @@
 
     <div class="stack">
         <div class="card">
-            <div class="meta-row" style="align-items:center">
+            <div class="meta-row">
                 <span class="avatar lg">{{ $u->initials() }}</span>
                 <div>
-                    <div class="cell-title" style="font-size:16px">{{ $u->name }}</div>
+                    <div class="cell-title text-16">{{ $u->name }}</div>
                     <div class="cell-sub">{{ $u->email }}</div>
-                    <div style="margin-top:8px"><span class="badge badge-info"><i class="dot"></i>{{ $u->roleLabel() }}</span></div>
+                    <div class="mt-8"><span class="badge badge-info"><i class="dot"></i>{{ $u->roleLabel() }}</span></div>
                 </div>
             </div>
             <div class="divider"></div>
-            <dl class="facts" style="grid-template-columns: minmax(0, 1fr)">
+            <dl class="facts cols-1">
                 @if ($u->nim)
                     <div><dt>NIM</dt><dd>{{ $u->nim }}</dd></div>
                 @endif

@@ -301,7 +301,7 @@ class LocationMasterDataTest extends TestCase
             ->assertOk()
             ->assertViewHas('reports', fn ($reports) => $reports->total() === $expected);
 
-        $this->actingAs($pemimpin)->get(route('pemimpin.monitoring', ['floor' => 2]))
+        $this->actingAs($pemimpin)->get(route('pemimpin.rekapitulasi', ['floor' => 2]))
             ->assertOk()
             ->assertViewHas('reports', fn ($reports) => $reports->total() === $expected);
     }

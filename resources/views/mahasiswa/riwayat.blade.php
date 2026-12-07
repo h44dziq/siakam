@@ -4,7 +4,6 @@
 @section('content')
 <div class="page-head">
     <div>
-        <span class="kicker">Beranda / Riwayat</span>
         <h2 class="page-title">Riwayat laporan</h2>
         <p class="page-sub">Semua laporan yang pernah Anda kirim beserta status penanganannya.</p>
     </div>
@@ -35,7 +34,7 @@
 
 <div class="toolbar">
     <div class="toolbar-line">
-        <strong style="font-size:13px">{{ $reports->total() }} laporan</strong>
+        <strong class="list-count">{{ $reports->total() }} laporan</strong>
         <span class="muted small">{{ $status ? 'dengan status '.\App\Models\Report::LABELS[$status] : 'semua status' }}</span>
     </div>
     <span class="data-note"><i></i> Riwayat pribadi</span>
@@ -56,7 +55,7 @@
                             #{{ $report->id }} · {{ $report->room->label() }} · {{ $report->room->building->name }}
                             · {{ $report->created_at->translatedFormat('d M Y') }}
                         </div>
-                        <div class="report-card-meta" style="margin-top:5px;color:var(--ink-2)">
+                        <div class="report-card-meta meta-ink">
                             {{ \Illuminate\Support\Str::limit($report->description, 90) }}
                         </div>
                     </div>

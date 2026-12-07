@@ -8,12 +8,13 @@
     $period = ($f['from'] ?? null) || ($f['to'] ?? null)
         ? trim(($f['from'] ?? 'awal') . ' – ' . ($f['to'] ?? 'kini'))
         : 'seluruh periode';
+    $completion = $stats['total'] ? (int) round($stats['resolved'] / $stats['total'] * 100) : 0;
+    $pct = fn ($n) => $stats['total'] ? round($n / $stats['total'] * 100, 2) : 0;
 @endphp
 
 <div class="page-head">
     <div>
-        <span class="kicker">Operasional / Laporan</span>
-        <h2 class="page-title">Laporan fasilitas</h2>
+        <h2 class="page-title">Laporan</h2>
         <p class="page-sub">Satu tempat untuk memantau kondisi, memverifikasi, dan menangani seluruh laporan mahasiswa.</p>
     </div>
     <div class="page-actions">
@@ -23,52 +24,51 @@
     </div>
 </div>
 
-<section class="brief" aria-label="Ringkasan laporan">
-    <div class="brief-copy">
-        <div>
-            <span class="kicker">Kondisi saat ini</span>
-            <h3 class="brief-title" style="margin-top:9px">
-                {{ $stats['total'] }} laporan tercatat,
-                <em>{{ $completion }}%</em> sudah tuntas.
-            </h3>
-            <p class="muted small" style="margin-top:9px">
-                {{ $stats['reported'] }} laporan baru menunggu verifikasi.
-                Ringkasan mengikuti filter aktif, {{ $period }}.
-            </p>
-        </div>
-        <div class="brief-meta">
-            <div style="flex:1 1 170px">
-                <div class="meter-label"><span>Penyelesaian</span><b>{{ $stats['resolved'] }}/{{ $stats['total'] }}</b></div>
-                <div class="progress accent"><i style="width: {{ $completion }}%"></i></div>
-            </div>
-            <span class="data-note"><i></i> Data aktual</span>
-        </div>
-    </div>
-    <div class="brief-figures">
-        <div class="brief-figure">
-            <b>{{ $stats['total'] }}</b>
-            <span>Total laporan</span>
-            <small>Sesuai filter berjalan</small>
-        </div>
-        <div class="brief-figure">
-            <b style="color: var(--amber)">{{ $stats['reported'] }}</b>
-            <span>Baru / belum ditangani</span>
-            <small>Perlu diverifikasi</small>
-        </div>
-        <div class="brief-figure">
-            <b style="color: var(--blue)">{{ $stats['in_progress'] }}</b>
-            <span>Sedang diproses</span>
-            <small>Dalam penanganan</small>
-        </div>
-        <div class="brief-figure">
-            <b style="color: var(--green)">{{ $stats['resolved'] }}</b>
-            <span>Selesai</span>
-            <small>Sudah tuntas</small>
+<section class="brief brief-stack" aria-label="Ringkasan laporan">
+    <span class="kicker">Kondisi saat ini</span>
+    <h3 class="brief-title">
+        {{ $stats['total'] }} laporan tercatat,
+        <em>{{ $completion }}%</em> sudah tuntas.
+    </h3>
+    <p class="muted small">
+        {{ $stats['reported'] }} laporan baru menunggu verifikasi.
+        Ringkasan mengikuti filter aktif, {{ $period }}.
+    </p>
+    <div class="brief-meter">
+        <div class="meter-label"><span>Penyelesaian</span><b>{{ $stats['resolved'] }}/{{ $stats['total'] }}</b></div>
+        <div class="progress-split" role="img"
+             aria-label="{{ $stats['resolved'] }} selesai, {{ $stats['in_progress'] }} diproses, {{ $stats['reported'] }} dilaporkan">
+            <i style="flex-basis: {{ $pct($stats['resolved']) }}%; background: var(--green)"></i>
+            <i style="flex-basis: {{ $pct($stats['in_progress']) }}%; background: var(--blue)"></i>
+            <i style="flex-basis: {{ $pct($stats['reported']) }}%; background: var(--amber)"></i>
         </div>
     </div>
 </section>
 
-<div class="status-tabs" role="navigation" aria-label="Filter status laporan" style="margin-top:20px">
+<div class="stat-cards">
+    <div class="stat-card">
+        <span>Total laporan</span>
+        <b>{{ $stats['total'] }}</b>
+        <small>Sesuai filter berjalan</small>
+    </div>
+    <div class="stat-card">
+        <span>Baru / belum ditangani</span>
+        <b class="is-warn">{{ $stats['reported'] }}</b>
+        <small>Perlu diverifikasi</small>
+    </div>
+    <div class="stat-card">
+        <span>Sedang diproses</span>
+        <b class="is-info">{{ $stats['in_progress'] }}</b>
+        <small>Dalam penanganan</small>
+    </div>
+    <div class="stat-card">
+        <span>Selesai</span>
+        <b class="is-success">{{ $stats['resolved'] }}</b>
+        <small>Sudah tuntas</small>
+    </div>
+</div>
+
+<div class="status-tabs mt-20" role="navigation" aria-label="Filter status laporan">
     <a class="status-tab {{ $activeStatus === '' ? 'on' : '' }}"
        href="{{ route('admin.laporan.index', $tabBase) }}">
         Semua <span>{{ $stats['total'] }}</span>
@@ -81,12 +81,12 @@
     @endforeach
 </div>
 
-<form class="filters" method="GET">
+<form class="filters filters-grid" method="GET">
     @if ($activeStatus)
         <input type="hidden" name="status" value="{{ $activeStatus }}">
     @endif
     <div class="filter-grid">
-        <div class="field grow">
+        <div class="field">
             <label for="q">Cari pelapor</label>
             <input id="q" type="text" name="q" value="{{ $f['q'] ?? '' }}" placeholder="Nama atau NIM mahasiswa">
         </div>
@@ -142,17 +142,15 @@
             </select>
         </div>
         <div class="filter-actions">
+            <a class="btn btn-ghost" href="{{ route('admin.laporan.index') }}">Reset</a>
             <button class="btn btn-primary">Terapkan</button>
-            @if (array_filter($f))
-                <a class="btn btn-ghost" href="{{ route('admin.laporan.index') }}">Reset</a>
-            @endif
         </div>
     </div>
 </form>
 
 <div class="toolbar">
     <div class="toolbar-line">
-        <strong style="font-size:13px">{{ $reports->total() }} laporan</strong>
+        <strong class="list-count">{{ $reports->total() }} laporan</strong>
         <span class="muted small">ditampilkan</span>
         @if ($stats['reported'] > 0)
             <a class="badge badge-warn" href="{{ route('admin.laporan.index', array_merge($tabBase, ['status' => 'reported'])) }}">
@@ -163,7 +161,7 @@
     <span class="data-note"><i></i> Diperbarui {{ now()->translatedFormat('d M Y, H:i') }}</span>
 </div>
 
-<div class="card" style="overflow:hidden">
+<div class="card card-clip">
     @if ($reports->isEmpty())
         <x-empty-state title="Tidak ada laporan yang cocok"
             text="Ubah kata kunci, status, atau rentang tanggalnya untuk melihat laporan lain." icon="inbox" />

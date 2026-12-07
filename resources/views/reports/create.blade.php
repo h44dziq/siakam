@@ -4,7 +4,6 @@
 @section('content')
 <div class="page-head">
     <div>
-        <span class="kicker">Laporan baru / Mahasiswa</span>
         <h2 class="page-title">Buat laporan fasilitas</h2>
         <p class="page-sub">Semakin jelas lokasi dan deskripsinya, semakin cepat petugas menemukan masalahnya.</p>
     </div>

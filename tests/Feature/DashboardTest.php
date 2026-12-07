@@ -29,7 +29,9 @@ class DashboardTest extends TestCase
                 'status' => $status,
             ]);
             $report->histories()->create([
-                'changed_by' => $user->id, 'from_status' => null, 'to_status' => 'reported',
+                'changed_by' => $user->id,
+                'from_status' => null,
+                'to_status' => 'reported',
             ]);
         }
     }
@@ -50,17 +52,25 @@ class DashboardTest extends TestCase
         $this->seedReports();
         $admin = User::factory()->create(['role' => 'admin']);
 
-        $this->actingAs($admin)->get(route('admin.dashboard'))
+        $this
+            ->actingAs($admin)
+            ->get(route('admin.dashboard'))
             ->assertRedirect(route('admin.laporan.index'));
-        $this->actingAs($admin)->get(route('admin.rekapitulasi'))
+        $this
+            ->actingAs($admin)
+            ->get(route('admin.rekapitulasi'))
             ->assertRedirect(route('admin.laporan.index'));
 
-        $this->actingAs($admin)->get(route('admin.laporan.index'))
+        $this
+            ->actingAs($admin)
+            ->get(route('admin.laporan.index'))
             ->assertOk()
             ->assertSee('Laporan fasilitas')
             ->assertSee('3');
 
-        $this->actingAs($admin)->get(route('admin.laporan.index', ['status' => 'resolved']))
+        $this
+            ->actingAs($admin)
+            ->get(route('admin.laporan.index', ['status' => 'resolved']))
             ->assertOk()
             ->assertSee('Selesai');
 
@@ -69,30 +79,36 @@ class DashboardTest extends TestCase
         }
     }
 
-    public function test_pemimpin_monitoring_merges_summary_analysis_and_recap(): void
+    public function test_pemimpin_dashboard_and_recap_are_separate_pages(): void
     {
         $this->seedReports();
         $pemimpin = User::factory()->create(['role' => 'pemimpin']);
 
-        $this->actingAs($pemimpin)->get(route('pemimpin.dashboard'))
-            ->assertRedirect(route('pemimpin.monitoring'));
-
-        $this->actingAs($pemimpin)->get(route('pemimpin.monitoring'))
+        $this
+            ->actingAs($pemimpin)
+            ->get(route('pemimpin.dashboard'))
             ->assertOk()
-            ->assertSee('Monitoring fasilitas')
-            ->assertSee('Ringkasan kondisi')
-            ->assertSee('Analisis &amp; temuan', false)
-            ->assertSee('Rekapitulasi laporan')
+            ->assertSee('Dashboard eksekutif')
             ->assertSee('Gedung A')
             ->assertSee('3');
 
-        foreach (['pemimpin.analytics', 'pemimpin.rekapitulasi', 'pemimpin.insight'] as $route) {
-            $this->actingAs($pemimpin)->get(route($route))
-                ->assertRedirect(route('pemimpin.monitoring'));
+        $this
+            ->actingAs($pemimpin)
+            ->get(route('pemimpin.rekapitulasi'))
+            ->assertOk()
+            ->assertSee('Rekapitulasi laporan')
+            ->assertSee('Gedung A');
+
+        foreach (['pemimpin.analytics', 'pemimpin.monitoring', 'pemimpin.insight'] as $route) {
+            $this
+                ->actingAs($pemimpin)
+                ->get(route($route))
+                ->assertRedirect(route('pemimpin.dashboard'));
         }
 
-        $this->actingAs($pemimpin)
-            ->get(route('pemimpin.monitoring', ['year' => now()->year, 'status' => 'resolved']))
+        $this
+            ->actingAs($pemimpin)
+            ->get(route('pemimpin.rekapitulasi', ['year' => now()->year, 'status' => 'resolved']))
             ->assertOk();
     }
 
@@ -101,15 +117,16 @@ class DashboardTest extends TestCase
         $cases = [
             'mahasiswa' => ['mahasiswa.dashboard', ['Dashboard', 'Buat Laporan', 'Riwayat Laporan', 'Profil']],
             'admin' => ['admin.laporan.index', ['Laporan', 'Data Fasilitas', 'Pengguna', 'Profil']],
-            'pemimpin' => ['pemimpin.monitoring', ['Monitoring & Analisis', 'Profil']],
+            'pemimpin' => ['pemimpin.dashboard', ['Dashboard', 'Rekapitulasi', 'Profil']],
         ];
 
         foreach ($cases as $role => [$home, $labels]) {
-            $user = User::factory()->create(['role' => $role, 'name' => 'Pengguna '.$role]);
+            $user = User::factory()->create(['role' => $role, 'name' => 'Pengguna ' . $role]);
 
             $response = $this->actingAs($user)->get(route($home));
 
-            $response->assertOk()
+            $response
+                ->assertOk()
                 ->assertSee('class="sidebar"', false)
                 ->assertSee('aria-label="Navigasi utama"', false)
                 ->assertDontSee('masthead', false)
@@ -128,7 +145,8 @@ class DashboardTest extends TestCase
         $this->seedReports();
         $user = User::factory()->create();
 
-        $this->actingAs($user)
+        $this
+            ->actingAs($user)
             ->get(route('mahasiswa.riwayat', ['status' => 'bogus']))
             ->assertOk();
     }
@@ -138,8 +156,9 @@ class DashboardTest extends TestCase
         $this->seedReports();
         $pemimpin = User::factory()->create(['role' => 'pemimpin']);
 
-        $html = $this->actingAs($pemimpin)
-            ->get(route('pemimpin.monitoring'))
+        $html = $this
+            ->actingAs($pemimpin)
+            ->get(route('pemimpin.dashboard'))
             ->assertOk()
             ->getContent();
 
@@ -155,7 +174,8 @@ class DashboardTest extends TestCase
             $this->get(route('login')),
             $this->actingAs($user)->get(route('mahasiswa.dashboard')),
         ] as $response) {
-            $response->assertOk()
+            $response
+                ->assertOk()
                 ->assertSee('Fakultas Ilmu Komputer')
                 ->assertSee('Jl. RS. Fatmawati')
                 ->assertSee('fik@upnvj.ac.id')

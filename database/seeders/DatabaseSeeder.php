@@ -16,13 +16,14 @@ class DatabaseSeeder extends Seeder
     public const DEMO_EMAILS = [
         '2310512001@mahasiswa.upnvj.ac.id',
         '2310512002@mahasiswa.upnvj.ac.id',
+        '2310512003@mahasiswa.upnvj.ac.id',
     ];
 
     public function run(): void
     {
         // Ganti akun demo sebelum dipakai sungguhan.
         User::updateOrCreate(['email' => 'pemimpin@siakam.test'], [
-            'name' => 'Hendra Wijaya', 'username' => 'pemimpin', 'password' => 'password',
+            'name' => 'Charles', 'username' => 'charles', 'password' => 'password',
             'role' => 'pemimpin', 'is_active' => true,
         ]);
         $admin = User::updateOrCreate(['email' => 'admin@siakam.test'], [
@@ -30,12 +31,16 @@ class DatabaseSeeder extends Seeder
             'role' => 'admin', 'is_active' => true,
         ]);
         $mhs = User::updateOrCreate(['email' => self::DEMO_EMAILS[0]], [
-            'name' => 'Dimas Pratama', 'username' => 'dimas', 'password' => 'password',
+            'name' => 'Candra Ahnaf', 'username' => 'candra', 'password' => 'password',
             'role' => 'mahasiswa', 'nim' => '2310512001', 'is_active' => true,
         ]);
         $mhs2 = User::updateOrCreate(['email' => self::DEMO_EMAILS[1]], [
-            'name' => 'Salsa Nabila', 'username' => 'salsa', 'password' => 'password',
+            'name' => 'Muhammad Hadziq', 'username' => 'hadziq', 'password' => 'password',
             'role' => 'mahasiswa', 'nim' => '2310512002', 'is_active' => true,
+        ]);
+        $mhs3 = User::updateOrCreate(['email' => self::DEMO_EMAILS[2]], [
+            'name' => 'Radhitya Fadlurahman', 'username' => 'radhitya', 'password' => 'password',
+            'role' => 'mahasiswa', 'nim' => '2310512003', 'is_active' => true,
         ]);
 
         FacilityLayout::sync();
@@ -113,7 +118,7 @@ class DatabaseSeeder extends Seeder
 
         $chain = ['reported', 'in_progress', 'resolved'];
         $statuses = ['reported', 'in_progress', 'resolved', 'reported', 'resolved', 'in_progress', 'resolved'];
-        $reporterIds = [$mhs->id, $mhs2->id];
+        $reporterIds = [$mhs->id, $mhs2->id, $mhs3->id];
 
         DB::transaction(function () use ($queue, $categories, $descriptions, $statuses, $chain, $reporterIds, $admin) {
             foreach ($queue as $i => $room) {
