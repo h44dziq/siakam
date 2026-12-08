@@ -43,7 +43,8 @@ RUN composer dump-autoload \
 FROM php:8.4-fpm-alpine AS runtime
 
 RUN apk add --no-cache nginx icu-dev libzip-dev libpng-dev oniguruma-dev \
-    && docker-php-ext-install -j"$(nproc)" pdo_mysql bcmath intl zip gd opcache
+    && docker-php-ext-install -j"$(nproc)" pdo_mysql bcmath intl zip gd opcache \
+    && chown -R www-data:www-data /var/lib/nginx
 
 WORKDIR /var/www/html
 

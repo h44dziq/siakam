@@ -17,7 +17,7 @@ mkdir -p \
     storage/logs \
     bootstrap/cache
 
-chown -R www-data:www-data storage bootstrap/cache
+chown -R www-data:www-data storage bootstrap/cache /var/lib/nginx
 
 php artisan storage:link --force >/dev/null 2>&1 || true
 

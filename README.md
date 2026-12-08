@@ -3,7 +3,7 @@
 Sistem Informasi Pelaporan Fasilitas Kampus (FIK UPN Veteran Jakarta).
 Dibangun dengan Laravel + Blade, tanpa Breeze, Livewire, atau React.
 
-**Live:** https://app-production-dee7be03.up.railway.app
+**Live:** https://siakam.up.railway.app
 
 ## Stack
 
