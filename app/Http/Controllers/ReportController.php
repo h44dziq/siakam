@@ -113,4 +113,31 @@ class ReportController extends Controller
 
         return Storage::response($report->photo_path);
     }
+
+    /** Hapus laporan. Admin bebas, mahasiswa hanya laporan miliknya yang belum diproses. */
+    public function destroy(Request $request, Report $report)
+    {
+        $user = $request->user();
+
+        abort_if($user->role === 'pemimpin', 403);
+        abort_if($user->role === 'mahasiswa' && $report->user_id !== $user->id, 403);
+        abort_if($user->role === 'mahasiswa' && $report->status !== 'reported', 403);
+
+        $id = $report->id;
+
+        DB::transaction(function () use ($report) {
+            if ($report->photo_path) {
+                Storage::delete($report->photo_path);
+            }
+
+            // Riwayat status ikut terhapus lewat foreign key cascade.
+            $report->delete();
+        });
+
+        $to = $user->role === 'mahasiswa'
+            ? route('mahasiswa.riwayat')
+            : route('admin.laporan.index');
+
+        return redirect($to)->with('ok', "Laporan #{$id} dihapus.");
+    }
 }

@@ -129,4 +129,60 @@ class ReportFlowTest extends TestCase
         $this->actingAs(User::factory()->create())->get(route('foto.show', $report))->assertForbidden();
         $this->actingAs(User::factory()->create(['role' => 'admin']))->get(route('foto.show', $report))->assertOk();
     }
+
+    public function test_admin_can_delete_report_with_photo_and_history(): void
+    {
+        Storage::fake('local');
+        $report = $this->reportFor(User::factory()->create());
+        $report->update(['photo_path' => 'reports/bukti.jpg']);
+        Storage::put('reports/bukti.jpg', 'image-bytes');
+
+        $this->actingAs(User::factory()->create(['role' => 'admin']))
+            ->delete(route('laporan.destroy', $report))
+            ->assertRedirect(route('admin.laporan.index'));
+
+        $this->assertDatabaseMissing('reports', ['id' => $report->id]);
+        $this->assertDatabaseMissing('report_status_histories', ['report_id' => $report->id]);
+        Storage::assertMissing('reports/bukti.jpg');
+    }
+
+    public function test_mahasiswa_can_delete_own_report_that_is_not_processed(): void
+    {
+        $owner = User::factory()->create();
+        $report = $this->reportFor($owner);
+
+        $this->actingAs($owner)
+            ->delete(route('laporan.destroy', $report))
+            ->assertRedirect(route('mahasiswa.riwayat'));
+
+        $this->assertDatabaseMissing('reports', ['id' => $report->id]);
+    }
+
+    public function test_mahasiswa_cannot_delete_another_report_or_one_in_progress(): void
+    {
+        $owner = User::factory()->create();
+        $report = $this->reportFor($owner);
+
+        $this->actingAs(User::factory()->create())
+            ->delete(route('laporan.destroy', $report))
+            ->assertForbidden();
+
+        $report->update(['status' => 'in_progress']);
+        $this->actingAs($owner)
+            ->delete(route('laporan.destroy', $report))
+            ->assertForbidden();
+
+        $this->assertDatabaseHas('reports', ['id' => $report->id]);
+    }
+
+    public function test_pemimpin_cannot_delete_report(): void
+    {
+        $report = $this->reportFor(User::factory()->create());
+
+        $this->actingAs(User::factory()->create(['role' => 'pemimpin']))
+            ->delete(route('laporan.destroy', $report))
+            ->assertForbidden();
+
+        $this->assertDatabaseHas('reports', ['id' => $report->id]);
+    }
 }

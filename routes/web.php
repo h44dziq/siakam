@@ -37,6 +37,7 @@ Route::middleware(['auth', 'role:mahasiswa'])->prefix('mahasiswa')->name('mahasi
 Route::middleware(['auth', 'role:mahasiswa,admin,pemimpin'])->group(function () {
     Route::get('/laporan/{report}', [ReportController::class, 'show'])->whereNumber('report')->name('laporan.show');
     Route::get('/foto/{report}', [ReportController::class, 'photo'])->whereNumber('report')->name('foto.show');
+    Route::delete('/laporan/{report}', [ReportController::class, 'destroy'])->whereNumber('report')->name('laporan.destroy');
 });
 
 // Admin: satu pusat kerja "Laporan" (ringkasan + pengelolaan + rekap)

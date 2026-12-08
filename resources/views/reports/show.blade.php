@@ -11,6 +11,8 @@
     };
     $next = $report->nextStatus();
     $canHandle = $u->role === 'admin' && $next;
+    $canDelete = $u->role === 'admin'
+        || ($u->role === 'mahasiswa' && $report->user_id === $u->id && $report->status === 'reported');
 @endphp
 
 <div class="page-head">
@@ -22,7 +24,19 @@
             Laporan <span class="id-pill">#{{ $report->id }}</span> · dikirim {{ $report->created_at->translatedFormat('d F Y, H:i') }}
         </p>
     </div>
-    <div class="page-actions"><x-status-badge :status="$report->status" /></div>
+    <div class="page-actions">
+        <x-status-badge :status="$report->status" />
+        @if ($canDelete)
+            <form method="POST" action="{{ route('laporan.destroy', $report) }}"
+                  data-confirm="Hapus laporan #{{ $report->id }}? Foto bukti dan riwayat penanganannya ikut terhapus.">
+                @csrf
+                @method('DELETE')
+                <button class="btn btn-danger">
+                    <x-icon name="trash" :size="15" /> Hapus laporan
+                </button>
+            </form>
+        @endif
+    </div>
 </div>
 
 <div class="detail-grid">

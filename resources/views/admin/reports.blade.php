@@ -198,9 +198,17 @@
                             <td class="hide-sm nowrap {{ $report->daysOpen() > 3 && $report->status !== 'resolved' ? 'muted' : '' }}">{{ $report->daysOpen() }} hari</td>
                             <td><x-status-badge :status="$report->status" /></td>
                             <td class="num">
-                                <a class="btn btn-sm" href="{{ route('laporan.show', $report) }}">
-                                    {{ $report->status === 'resolved' ? 'Lihat' : 'Tangani' }}
-                                </a>
+                                <div class="table-actions">
+                                    <a class="btn btn-sm" href="{{ route('laporan.show', $report) }}">
+                                        {{ $report->status === 'resolved' ? 'Lihat' : 'Tangani' }}
+                                    </a>
+                                    <form method="POST" action="{{ route('laporan.destroy', $report) }}"
+                                          data-confirm="Hapus laporan #{{ $report->id }}? Foto bukti dan riwayat penanganannya ikut terhapus.">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button class="btn btn-sm btn-danger">Hapus</button>
+                                    </form>
+                                </div>
                             </td>
                         </tr>
                     @endforeach
