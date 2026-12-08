@@ -51,20 +51,6 @@
             icon="chart" />
     </div>
 @else
-    <section class="brief brief-stack" aria-label="Ringkasan prediksi">
-        <span class="kicker" style="color: {{ $trendColor }}">Tren {{ $trendLabel }}</span>
-        <h3 class="brief-title">
-            Bulan depan diperkirakan <b>{{ $num($nextMonth['value'] ?? 0) }} laporan</b> masuk
-            (rata-rata {{ $num($d['average']) }}/bln tahun ini).
-        </h3>
-        <p class="muted small">
-            Pola {{ $year }} menunjukkan laporan cenderung <b>{{ $trendLabel }}</b>.
-            @if ($peak)
-                Bulan paling sibuk: <b>{{ $peak['label'] }}</b> ({{ $peak['value'] }} laporan).
-            @endif
-        </p>
-    </section>
-
     <div class="stat-cards">
         <div class="stat-card">
             <span>Bulan depan ({{ $nextMonth['label'] ?? '—' }})</span>

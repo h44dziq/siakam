@@ -761,19 +761,6 @@ html.side-compact .side-collapse-arrow {
     align-items: start;
 }
 
-/* ============ Summary figures ============ */
-.brief {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.9fr);
-    gap: 56px;
-    border-top: 1px solid var(--line-strong);
-}
-
-.brief-title em {
-    font-style: normal;
-    color: var(--accent-strong);
-}
-
 /* ============ Stat ============ */
 
 .stat {
@@ -2122,10 +2109,6 @@ dialog .form-actions {
 
 /* ============ Responsive ============ */
 @media (max-width: 1180px) {
-    .brief {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 30px;
-    }
     .split,
     .split-wide {
         grid-template-columns: minmax(0, 1fr);
@@ -2780,46 +2763,6 @@ textarea:focus {
     border-left-width: 0;
 }
 
-.brief {
-    padding: 28px;
-    border: 0;
-    border-radius: 24px;
-    background: var(--surface);
-    box-shadow: var(--shadow-card);
-}
-.brief-stack {
-    display: block;
-    padding: 28px 32px;
-}
-.brief .kicker {
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-}
-.brief-title {
-    margin-top: 10px;
-}
-.brief > .muted {
-    margin-top: 8px;
-    max-width: 640px;
-}
-.brief-meter {
-    margin-top: 26px;
-}
-.brief-meter .meter-label {
-    margin-bottom: 10px;
-}
-.progress-split {
-    display: flex;
-    gap: 4px;
-    height: 10px;
-}
-.progress-split i {
-    flex-grow: 0;
-    flex-shrink: 1;
-    min-width: 0;
-    height: 100%;
-    border-radius: 99px;
-}
 .dash-equal {
     align-items: stretch;
 }
@@ -3052,14 +2995,6 @@ textarea {
     font-weight: 600;
     line-height: 1.4;
     letter-spacing: 0;
-}
-/* Hero brief (Manrope) */
-.brief-title {
-    font-family: var(--heading);
-    font-size: 24px;
-    font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: -0.02em;
 }
 .brand-text b {
     font-family: var(--font);

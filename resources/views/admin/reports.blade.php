@@ -24,27 +24,6 @@
     </div>
 </div>
 
-<section class="brief brief-stack" aria-label="Ringkasan laporan">
-    <span class="kicker">Kondisi saat ini</span>
-    <h3 class="brief-title">
-        {{ $stats['total'] }} laporan tercatat,
-        <em>{{ $completion }}%</em> sudah tuntas.
-    </h3>
-    <p class="muted small">
-        {{ $stats['reported'] }} laporan baru menunggu verifikasi.
-        Ringkasan mengikuti filter aktif, {{ $period }}.
-    </p>
-    <div class="brief-meter">
-        <div class="meter-label"><span>Penyelesaian</span><b>{{ $stats['resolved'] }}/{{ $stats['total'] }}</b></div>
-        <div class="progress-split" role="img"
-             aria-label="{{ $stats['resolved'] }} selesai, {{ $stats['in_progress'] }} diproses, {{ $stats['reported'] }} dilaporkan">
-            <i style="flex-basis: {{ $pct($stats['resolved']) }}%; background: var(--green)"></i>
-            <i style="flex-basis: {{ $pct($stats['in_progress']) }}%; background: var(--blue)"></i>
-            <i style="flex-basis: {{ $pct($stats['reported']) }}%; background: var(--amber)"></i>
-        </div>
-    </div>
-</section>
-
 <div class="stat-cards">
     <div class="stat-card">
         <span>Total laporan</span>
