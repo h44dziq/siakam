@@ -99,9 +99,11 @@ class Report extends Model
             ->when($f['floor'] ?? null, fn ($q, $v) => $q->whereHas('room', fn ($r) => $r->where('floor', $v)))
             ->when($f['room_id'] ?? null, fn ($q, $v) => $q->where('room_id', $v))
             ->when($f['category_id'] ?? null, fn ($q, $v) => $q->where('category_id', $v))
-            ->when($f['from'] ?? null, fn ($q, $v) => $q->whereDate('created_at', '>=', $v))
-            ->when($f['to'] ?? null, fn ($q, $v) => $q->whereDate('created_at', '<=', $v))
-            ->when($f['month'] ?? null, fn ($q, $v) => $q->whereMonth('created_at', $v))
-            ->when($f['year'] ?? null, fn ($q, $v) => $q->whereYear('created_at', $v));
+            // Kolom tanggal harus memakai nama tabel karena laporan bisa di-join
+            // dengan rooms/buildings saat menghitung statistik per gedung.
+            ->when($f['from'] ?? null, fn ($q, $v) => $q->whereDate('reports.created_at', '>=', $v))
+            ->when($f['to'] ?? null, fn ($q, $v) => $q->whereDate('reports.created_at', '<=', $v))
+            ->when($f['month'] ?? null, fn ($q, $v) => $q->whereMonth('reports.created_at', $v))
+            ->when($f['year'] ?? null, fn ($q, $v) => $q->whereYear('reports.created_at', $v));
     }
 }
