@@ -65,6 +65,16 @@
 
                 @if ($report->photo_path)
                     <img class="photo" src="{{ route('foto.show', $report) }}" alt="Foto bukti laporan #{{ $report->id }}">
+                    @if ($u->role === 'admin')
+                        <form class="mt-8" method="POST" action="{{ route('admin.laporan.foto.destroy', $report) }}"
+                              data-confirm="Hapus foto bukti laporan #{{ $report->id }}? Laporan dan riwayat penanganannya tetap tersimpan.">
+                            @csrf
+                            @method('DELETE')
+                            <button class="btn btn-sm btn-danger">
+                                <x-icon name="trash" :size="14" /> Hapus foto
+                            </button>
+                        </form>
+                    @endif
                 @endif
             </div>
         </div>

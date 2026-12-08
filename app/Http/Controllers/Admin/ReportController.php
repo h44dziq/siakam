@@ -10,6 +10,7 @@ use App\Models\Room;
 use App\Support\ReportCsv;
 use App\Support\ReportStats;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 class ReportController extends Controller
@@ -55,6 +56,17 @@ class ReportController extends Controller
         $report->advance($request->user(), $data['status'], $data['note'] ?? null);
 
         return back()->with('ok', 'Status diperbarui menjadi '.$report->fresh()->label().'.');
+    }
+
+    /** Hapus foto bukti saja; laporan dan riwayat penanganannya tetap ada. */
+    public function destroyPhoto(Report $report)
+    {
+        abort_unless($report->photo_path, 404);
+
+        Storage::delete($report->photo_path);
+        $report->update(['photo_path' => null]);
+
+        return back()->with('ok', "Foto bukti laporan #{$report->id} dihapus.");
     }
 
     /** Data pendukung filter yang dipakai halaman laporan. */

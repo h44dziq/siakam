@@ -185,4 +185,37 @@ class ReportFlowTest extends TestCase
 
         $this->assertDatabaseHas('reports', ['id' => $report->id]);
     }
+
+    public function test_admin_can_delete_photo_without_deleting_report(): void
+    {
+        Storage::fake('local');
+        $report = $this->reportFor(User::factory()->create());
+        $report->update(['photo_path' => 'reports/bukti.jpg']);
+        Storage::put('reports/bukti.jpg', 'image-bytes');
+
+        $this->actingAs(User::factory()->create(['role' => 'admin']))
+            ->delete(route('admin.laporan.foto.destroy', $report))
+            ->assertRedirect();
+
+        $report->refresh();
+        $this->assertNull($report->photo_path);
+        $this->assertDatabaseHas('reports', ['id' => $report->id]);
+        $this->assertDatabaseHas('report_status_histories', ['report_id' => $report->id]);
+        Storage::assertMissing('reports/bukti.jpg');
+    }
+
+    public function test_non_admin_cannot_delete_report_photo(): void
+    {
+        Storage::fake('local');
+        $report = $this->reportFor(User::factory()->create());
+        $report->update(['photo_path' => 'reports/bukti.jpg']);
+        Storage::put('reports/bukti.jpg', 'image-bytes');
+
+        $this->actingAs(User::factory()->create())
+            ->delete(route('admin.laporan.foto.destroy', $report))
+            ->assertForbidden();
+
+        $this->assertNotNull($report->fresh()->photo_path);
+        Storage::assertExists('reports/bukti.jpg');
+    }
 }

@@ -48,6 +48,8 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('/laporan/export', [Admin\ReportController::class, 'export'])->name('laporan.export');
     Route::patch('/laporan/{report}/status', [Admin\ReportController::class, 'updateStatus'])
         ->whereNumber('report')->name('laporan.status');
+    Route::delete('/laporan/{report}/foto', [Admin\ReportController::class, 'destroyPhoto'])
+        ->whereNumber('report')->name('laporan.foto.destroy');
     Route::get('/rekapitulasi', fn () => redirect()->route('admin.laporan.index'))->name('rekapitulasi');
 
     Route::get('/gedung', [Admin\MasterDataController::class, 'buildings'])->name('gedung.index');
