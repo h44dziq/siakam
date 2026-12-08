@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 @section('title', 'Laporan')
 
@@ -47,7 +48,7 @@
     </div>
 </div>
 
-<div class="status-tabs mt-20" role="navigation" aria-label="Filter status laporan">
+<div class="status-tabs u-mt-20" role="navigation" aria-label="Filter status laporan">
     <a class="status-tab {{ $activeStatus === '' ? 'on' : '' }}"
        href="{{ route('admin.laporan.index', $tabBase) }}">
         Semua <span>{{ $stats['total'] }}</span>
@@ -160,7 +161,7 @@
                 </thead>
                 <tbody>
                     @foreach ($reports as $report)
-                        <tr onclick="location.href='{{ route('laporan.show', $report) }}'" style="cursor:pointer">
+                        <tr data-href="{{ route('laporan.show', $report) }}" style="cursor: pointer;">
                             <td>
                                 <span class="cell-title">{{ $report->category->name }}</span>
                                 <span class="cell-sub"><span class="id-pill">#{{ $report->id }}</span></span>
@@ -195,4 +196,18 @@
         {{ $reports->links() }}
     @endif
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('tr[data-href]').forEach(function (row) {
+        row.addEventListener('click', function (event) {
+            if (event.target.closest('a, button, form')) {
+                return;
+            }
+
+            window.location.href = row.dataset.href;
+        });
+    });
+});
+</script>
 @endsection

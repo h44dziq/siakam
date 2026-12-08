@@ -61,7 +61,7 @@
 @endphp
 
 @if ($totalUsers > 0)
-<div class="card mt-20">
+<div class="card u-mt-20">
     <div class="card-head">
         <div>
             <h3 class="card-title">Pengguna aktif</h3>
@@ -96,7 +96,7 @@
 </div>
 @endif
 
-<div class="split-wide dash-equal mt-20">
+<div class="split-wide dash-equal u-mt-20">
     <div class="card">
         <div class="card-head">
             <div>
@@ -140,7 +140,7 @@
     </div>
 </div>
 
-<div class="mt-20">
+<div class="u-mt-20">
     <div class="card">
         <div class="card-head">
             <div>

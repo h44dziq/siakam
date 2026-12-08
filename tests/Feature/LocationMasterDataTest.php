@@ -8,6 +8,7 @@ use App\Models\Report;
 use App\Models\Room;
 use App\Models\User;
 use App\Support\FacilityLayout;
+use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -114,7 +115,7 @@ class LocationMasterDataTest extends TestCase
         $ki = Building::where('name', 'Gedung Ki Hajar Dewantara')->firstOrFail();
         $legacy = Building::create(['name' => 'Gedung Lama']);
         $legacy->rooms()->create(['name' => 'Ruang Lama']);
-        $user = User::where('email', '2310512001@mahasiswa.upnvj.ac.id')->firstOrFail();
+        $user = User::where('email', DatabaseSeeder::DEMO_EMAILS[0])->firstOrFail();
 
         $html = $this->actingAs($user)->get(route('mahasiswa.laporan.create'))->assertOk()->getContent();
         preg_match('/data-rooms="([^"]+)"/', $html, $match);
@@ -139,7 +140,7 @@ class LocationMasterDataTest extends TestCase
         $dewi = Building::where('name', 'Gedung Dewi Sartika')->firstOrFail();
         $kiRoom = Building::where('name', 'Gedung Ki Hajar Dewantara')->firstOrFail()
             ->rooms()->where('name', 'FIKLAB 201')->firstOrFail();
-        $user = User::where('email', '2310512001@mahasiswa.upnvj.ac.id')->firstOrFail();
+        $user = User::where('email', DatabaseSeeder::DEMO_EMAILS[0])->firstOrFail();
 
         $this->actingAs($user)->post(route('mahasiswa.laporan.store'), [
             'building_id' => $dewi->id,
@@ -155,7 +156,7 @@ class LocationMasterDataTest extends TestCase
 
         $dewi = Building::where('name', 'Gedung Dewi Sartika')->firstOrFail();
         $room = $dewi->rooms()->where('name', 'Ruang 202')->firstOrFail();
-        $user = User::where('email', '2310512001@mahasiswa.upnvj.ac.id')->firstOrFail();
+        $user = User::where('email', DatabaseSeeder::DEMO_EMAILS[0])->firstOrFail();
         $category = Category::firstOrFail();
 
         $this->actingAs($user)->post(route('mahasiswa.laporan.store'), [

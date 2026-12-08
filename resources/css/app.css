@@ -1,5 +1,53 @@
-@import "tailwindcss";
-@source '../views';
+/* Bootstrap sebagai fondasi komponen. Tema SIAKAM tetap memakai CSS murni di bawah. */
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+/* ============ Reset dasar ============ */
+/* Menggantikan preflight Tailwind agar ukuran dan jarak antar elemen tetap sama. */
+*,
+::before,
+::after,
+::backdrop,
+::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-size: inherit;
+    font-weight: inherit;
+}
+ul,
+ol,
+menu {
+    list-style: none;
+}
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+    display: block;
+    vertical-align: middle;
+}
+button,
+input,
+optgroup,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    background-color: transparent;
+}
 
 :root {
     --paper: #edefea;
@@ -3080,16 +3128,16 @@ body {
     margin-bottom: var(--gap);
 }
 /* ============ Utilitas tata letak ============ */
-.mt-20 {
+.u-mt-20 {
     margin-top: var(--gap);
 }
-.mt-8 {
+.u-mt-8 {
     margin-top: 8px;
 }
-.mt-4 {
+.u-mt-4 {
     margin-top: 4px;
 }
-.mb-2 {
+.u-mb-2 {
     margin-bottom: 2px;
 }
 .list-count {
@@ -3117,4 +3165,32 @@ input.input-short {
 .kicker-block {
     display: block;
     margin-top: 8px;
+}
+
+/* ============ Penyelarasan Bootstrap ============ */
+/* Bootstrap membawa default komponen; kembalikan properti yang dulu diatur preflight. */
+.card {
+    display: block;
+}
+.progress {
+    display: block;
+}
+.table {
+    color: inherit;
+    margin-bottom: 0;
+}
+.table > :not(caption) > * > * {
+    background-color: transparent;
+}
+.table th {
+    vertical-align: middle;
+}
+.badge {
+    line-height: inherit;
+}
+.card-title {
+    margin-bottom: 0;
+}
+.btn:focus-visible {
+    box-shadow: none;
 }

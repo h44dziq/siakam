@@ -19,7 +19,7 @@
     <div>
         <a class="link" href="{{ $back }}">← Kembali ke daftar</a>
         <span class="kicker kicker-block">Laporan / #{{ $report->id }}</span>
-        <h2 class="page-title mt-4">{{ $report->category->name }}</h2>
+        <h2 class="page-title u-mt-4">{{ $report->category->name }}</h2>
         <p class="page-sub">
             Laporan <span class="id-pill">#{{ $report->id }}</span> · dikirim {{ $report->created_at->translatedFormat('d F Y, H:i') }}
         </p>

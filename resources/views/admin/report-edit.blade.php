@@ -6,7 +6,7 @@
     <div>
         <a class="link" href="{{ route('laporan.show', $report) }}">← Kembali ke detail</a>
         <span class="kicker kicker-block">Laporan / #{{ $report->id }}</span>
-        <h2 class="page-title mt-4">Edit laporan</h2>
+        <h2 class="page-title u-mt-4">Edit laporan</h2>
         <p class="page-sub">Perbaiki lokasi, jenis masalah, atau deskripsi tanpa mengubah status penanganan.</p>
     </div>
     <div class="page-actions">

@@ -8,12 +8,26 @@ use App\Models\Room;
 use App\Models\User;
 use App\Support\FacilityLayout;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 class DatabaseSeeder extends Seeder
 {
-    /** Akun demo (password: password). Laporan dari akun ini ditandai is_demo. */
+    /** Akun mahasiswa demo (password: password). Laporan dari akun ini ditandai is_demo. */
     public const DEMO_EMAILS = [
+        '2510512022@mahasiswa.upnvj.ac.id',
+        '2510512030@mahasiswa.upnvj.ac.id',
+        '2510512031@mahasiswa.upnvj.ac.id',
+    ];
+
+    public const DEMO_STUDENTS = [
+        '2510512022@mahasiswa.upnvj.ac.id' => 'Radhitya Fadlurrahman',
+        '2510512030@mahasiswa.upnvj.ac.id' => 'Moh Candra Ahnaf Fadhila',
+        '2510512031@mahasiswa.upnvj.ac.id' => 'Muhammad Hadziq',
+    ];
+
+    /** Akun demo lama yang diadopsi agar tidak menyisakan akun duplikat. */
+    private const LEGACY_DEMO_EMAILS = [
         '2310512001@mahasiswa.upnvj.ac.id',
         '2310512002@mahasiswa.upnvj.ac.id',
         '2310512003@mahasiswa.upnvj.ac.id',
@@ -21,27 +35,17 @@ class DatabaseSeeder extends Seeder
 
     public function run(): void
     {
-        // Ganti akun demo sebelum dipakai sungguhan.
-        User::updateOrCreate(['email' => 'pemimpin@siakam.test'], [
+        // Akun non-demo yang sudah ada tidak ditimpa.
+        User::firstOrCreate(['email' => 'pemimpin@siakam.test'], [
             'name' => 'Charles', 'username' => 'charles', 'password' => 'password',
             'role' => 'pemimpin', 'is_active' => true,
         ]);
-        $admin = User::updateOrCreate(['email' => 'admin@siakam.test'], [
+        $admin = User::firstOrCreate(['email' => 'admin@siakam.test'], [
             'name' => 'Putri Sarpras', 'username' => 'admin', 'password' => 'password',
             'role' => 'admin', 'is_active' => true,
         ]);
-        $mhs = User::updateOrCreate(['email' => self::DEMO_EMAILS[0]], [
-            'name' => 'Candra Ahnaf', 'username' => 'candra', 'password' => 'password',
-            'role' => 'mahasiswa', 'nim' => '2310512001', 'is_active' => true,
-        ]);
-        $mhs2 = User::updateOrCreate(['email' => self::DEMO_EMAILS[1]], [
-            'name' => 'Muhammad Hadziq', 'username' => 'hadziq', 'password' => 'password',
-            'role' => 'mahasiswa', 'nim' => '2310512002', 'is_active' => true,
-        ]);
-        $mhs3 = User::updateOrCreate(['email' => self::DEMO_EMAILS[2]], [
-            'name' => 'Radhitya Fadlurahman', 'username' => 'radhitya', 'password' => 'password',
-            'role' => 'mahasiswa', 'nim' => '2310512003', 'is_active' => true,
-        ]);
+
+        $students = $this->ensureDemoStudents();
 
         FacilityLayout::sync();
 
@@ -96,6 +100,8 @@ class DatabaseSeeder extends Seeder
         // memblokir seeding dan data demo tidak pernah digandakan.
         // shortcut: demo tidak diisi ulang jika sebagian dihapus; reset database untuk demo lengkap.
         if (Report::where('is_demo', true)->exists()) {
+            $this->distributeDemoReports($students);
+
             return;
         }
 
@@ -118,7 +124,7 @@ class DatabaseSeeder extends Seeder
 
         $chain = ['reported', 'in_progress', 'resolved'];
         $statuses = ['reported', 'in_progress', 'resolved', 'reported', 'resolved', 'in_progress', 'resolved'];
-        $reporterIds = [$mhs->id, $mhs2->id, $mhs3->id];
+        $reporterIds = $students->pluck('id')->all();
 
         DB::transaction(function () use ($queue, $categories, $descriptions, $statuses, $chain, $reporterIds, $admin) {
             foreach ($queue as $i => $room) {
@@ -156,6 +162,67 @@ class DatabaseSeeder extends Seeder
                     ]);
                     $prev = $chain[$s];
                 }
+            }
+        });
+
+        $this->distributeDemoReports($students);
+    }
+
+    /** Buat/perbarui tiga akun mahasiswa demo tanpa menyisakan akun demo lama. */
+    private function ensureDemoStudents(): Collection
+    {
+        return DB::transaction(function () {
+            $legacy = User::whereIn('email', self::LEGACY_DEMO_EMAILS)
+                ->where('role', 'mahasiswa')
+                ->orderBy('id')
+                ->get();
+
+            return collect(self::DEMO_STUDENTS)->map(function (string $name, string $email) use ($legacy) {
+                $user = User::where('email', $email)->first()
+                    ?? $legacy->shift()
+                    ?? new User();
+
+                $user->fill([
+                    'name' => $name,
+                    'username' => strstr($email, '@', true),
+                    'email' => $email,
+                    'password' => 'password',
+                    'role' => 'mahasiswa',
+                    'nim' => strstr($email, '@', true),
+                    'is_active' => true,
+                ])->save();
+
+                return $user;
+            })->values();
+        });
+    }
+
+    /** Bagi laporan demo secara merata; laporan asli tidak disentuh. */
+    private function distributeDemoReports(Collection $students): void
+    {
+        $reporterIds = $students->pluck('id')->all();
+
+        if ($reporterIds === []) {
+            return;
+        }
+
+        DB::transaction(function () use ($reporterIds) {
+            $reportIds = DB::table('reports')
+                ->where('is_demo', true)
+                ->orderBy('id')
+                ->pluck('id');
+
+            foreach ($reportIds as $index => $reportId) {
+                $userId = $reporterIds[$index % count($reporterIds)];
+
+                DB::table('reports')
+                    ->where('id', $reportId)
+                    ->update(['user_id' => $userId]);
+
+                DB::table('report_status_histories')
+                    ->where('report_id', $reportId)
+                    ->whereNull('from_status')
+                    ->update(['changed_by' => $userId]);
             }
         });
     }

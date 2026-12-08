@@ -32,7 +32,7 @@
                     <input id="email" type="email" value="{{ $u->email }}" disabled>
                 </div>
                 <div class="field full">
-                    <h3 class="card-title mt-8 mb-2">Ganti password</h3>
+                    <h3 class="card-title u-mt-8 u-mb-2">Ganti password</h3>
                     <span class="field-hint">Kosongkan jika tidak ingin mengganti password.</span>
                 </div>
                 <div class="field full">
@@ -61,7 +61,7 @@
                 <div>
                     <div class="cell-title text-16">{{ $u->name }}</div>
                     <div class="cell-sub">{{ $u->email }}</div>
-                    <div class="mt-8"><span class="badge badge-info"><i class="dot"></i>{{ $u->roleLabel() }}</span></div>
+                    <div class="u-mt-8"><span class="badge badge-info"><i class="dot"></i>{{ $u->roleLabel() }}</span></div>
                 </div>
             </div>
             <div class="divider"></div>

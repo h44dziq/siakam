@@ -53,7 +53,7 @@
     </div>
 </div>
 
-<div class="card mt-20">
+<div class="card u-mt-20">
     <div class="card-head">
         <div>
             <h3 class="card-title">Aktivitas laporan</h3>

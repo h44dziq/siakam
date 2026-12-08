@@ -114,9 +114,9 @@ Dibuat oleh `database/seeders/DatabaseSeeder.php`, hanya untuk pengembangan loka
 |---|---|---|
 | Pemimpin | pemimpin@siakam.test | password |
 | Admin | admin@siakam.test | password |
-| Mahasiswa | 2310512001@mahasiswa.upnvj.ac.id | password |
-| Mahasiswa | 2310512002@mahasiswa.upnvj.ac.id | password |
-| Mahasiswa | 2310512003@mahasiswa.upnvj.ac.id | password |
+| Mahasiswa | 2510512022@mahasiswa.upnvj.ac.id | password |
+| Mahasiswa | 2510512030@mahasiswa.upnvj.ac.id | password |
+| Mahasiswa | 2510512031@mahasiswa.upnvj.ac.id | password |
 
 ## Catatan teknis
 

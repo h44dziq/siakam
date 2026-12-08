@@ -74,7 +74,7 @@
         </div>
     </div>
 
-    <div class="mt-20">
+    <div class="u-mt-20">
         <div class="card">
             <div class="card-head">
                 <div>
@@ -92,7 +92,7 @@
         </div>
     </div>
 
-    <div class="split-wide mt-20">
+    <div class="split-wide u-mt-20">
         <div class="card">
             <div class="card-head">
                 <div>
