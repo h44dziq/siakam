@@ -46,6 +46,52 @@ class ReportController extends Controller
         return ReportCsv::download(Report::query()->filter($request->only(self::FILTERS)));
     }
 
+    /** Form edit isi laporan: lokasi, kategori, dan deskripsi. */
+    public function edit(Report $report)
+    {
+        $report->load(['room.building', 'category', 'user']);
+
+        $buildings = Building::with(['rooms' => fn ($query) => $query->orderBy('floor')->orderBy('name')])
+            ->orderBy('name')->get();
+        $roomsByBuilding = $buildings->mapWithKeys(fn (Building $building) => [
+            $building->id => $building->rooms->map(fn (Room $room) => [
+                'id' => $room->id,
+                'name' => $room->name,
+                'floor' => $room->floor,
+            ])->values(),
+        ]);
+
+        return view('admin.report-edit', [
+            'report' => $report,
+            'buildings' => $buildings,
+            'roomsByBuilding' => $roomsByBuilding,
+            'categories' => Category::orderBy('name')->get(),
+        ]);
+    }
+
+    /** Simpan perubahan isi laporan dengan validasi yang sama seperti form mahasiswa. */
+    public function update(Request $request, Report $report)
+    {
+        $data = $request->validate([
+            'building_id' => ['required', 'exists:buildings,id'],
+            'room_id' => ['required', Rule::exists('rooms', 'id')->where('building_id', $request->input('building_id'))],
+            'category_id' => ['required', 'exists:categories,id'],
+            'description' => ['required', 'string', 'min:10', 'max:1000'],
+        ], [
+            'room_id.exists' => 'Ruangan tidak sesuai dengan gedung yang dipilih.',
+            'description.min' => 'Deskripsi minimal 10 karakter.',
+        ]);
+
+        $report->update([
+            'room_id' => $data['room_id'],
+            'category_id' => $data['category_id'],
+            'description' => $data['description'],
+        ]);
+
+        return redirect()->route('laporan.show', $report)
+            ->with('ok', "Laporan #{$report->id} diperbarui.");
+    }
+
     public function updateStatus(Request $request, Report $report)
     {
         $data = $request->validate([

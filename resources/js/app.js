@@ -164,14 +164,34 @@ if (building && room) {
 const photoInput = document.querySelector('[data-photo-input]');
 const photoPreview = document.querySelector('[data-photo-preview]');
 if (photoInput && photoPreview) {
+    const cameraSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg>';
+    const trashSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>';
+
+    const clearPreview = () => {
+        photoPreview.innerHTML = '<span>' + cameraSvg + ' Pratinjau foto akan muncul di sini.</span>';
+        photoInput.value = '';
+    };
+
     photoInput.addEventListener('change', () => {
         const file = photoInput.files?.[0];
         photoPreview.innerHTML = '';
-        if (!file) return;
+        if (!file) {
+            clearPreview();
+            return;
+        }
         const img = document.createElement('img');
         img.src = URL.createObjectURL(file);
         img.alt = 'Pratinjau foto bukti';
+
+        const clearBtn = document.createElement('button');
+        clearBtn.type = 'button';
+        clearBtn.className = 'btn btn-sm btn-ghost';
+        clearBtn.style.marginTop = '8px';
+        clearBtn.innerHTML = trashSvg + ' Hapus foto';
+        clearBtn.addEventListener('click', clearPreview);
+
         photoPreview.appendChild(img);
+        photoPreview.appendChild(clearBtn);
     });
 }
 

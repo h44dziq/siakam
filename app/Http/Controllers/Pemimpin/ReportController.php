@@ -6,9 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Models\Building;
 use App\Models\Category;
 use App\Models\Report;
-use App\Models\ReportStatusHistory;
 use App\Models\Room;
+use App\Models\User;
 use App\Support\ReportCsv;
+use App\Support\ReportForecast;
 use App\Support\ReportStats;
 use Illuminate\Http\Request;
 
@@ -31,6 +32,11 @@ class ReportController extends Controller
             ? (int) round(($currentCount - $previousCount) / $previousCount * 100)
             : ($currentCount ? 100 : 0);
 
+        $userCounts = User::selectRaw('role, count(*) as total')
+            ->where('is_active', true)
+            ->groupBy('role')
+            ->pluck('total', 'role');
+
         return view('pemimpin.dashboard', [
             'stats' => $stats,
             'completion' => $stats['total'] ? (int) round($stats['resolved'] / $stats['total'] * 100) : 0,
@@ -42,6 +48,7 @@ class ReportController extends Controller
             'growth' => $growth,
             'year' => $year,
             'years' => range(now()->year, now()->year - 3),
+            'userCounts' => $userCounts,
         ]);
     }
 
@@ -69,6 +76,22 @@ class ReportController extends Controller
             'floors' => Room::inOfficialBuildings()->whereNotNull('floor')->distinct()->orderBy('floor')->pluck('floor'),
             'rooms' => Room::inOfficialBuildings()->with('building')->whereNotNull('floor')->orderBy('name')->get(),
             'categories' => Category::orderBy('name')->get(),
+        ]);
+    }
+
+    /** Prediksi jumlah laporan masuk per bulan memakai regresi linear sederhana. */
+    public function forecast(Request $request)
+    {
+        $years = range(now()->year, now()->year - 3);
+        $year = $request->integer('year');
+        if (! in_array($year, $years, true)) {
+            $year = now()->year;
+        }
+
+        return view('pemimpin.prediksi', [
+            'year' => $year,
+            'years' => $years,
+            'forecast' => ReportForecast::monthly($year),
         ]);
     }
 

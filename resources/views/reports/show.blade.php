@@ -25,17 +25,26 @@
         </p>
     </div>
     <div class="page-actions">
-        <x-status-badge :status="$report->status" />
-        @if ($canDelete)
-            <form method="POST" action="{{ route('laporan.destroy', $report) }}"
-                  data-confirm="Hapus laporan #{{ $report->id }}? Foto bukti dan riwayat penanganannya ikut terhapus.">
-                @csrf
-                @method('DELETE')
-                <button class="btn btn-danger">
-                    <x-icon name="trash" :size="15" /> Hapus laporan
-                </button>
-            </form>
-        @endif
+        <div class="action-group">
+            <x-status-badge :status="$report->status" />
+        </div>
+        <div class="action-group">
+            @if ($u->role === 'admin')
+                <a class="btn" href="{{ route('admin.laporan.edit', $report) }}">
+                    <x-icon name="file" :size="15" /> Edit laporan
+                </a>
+            @endif
+            @if ($canDelete)
+                <form method="POST" action="{{ route('laporan.destroy', $report) }}"
+                      data-confirm="Hapus laporan #{{ $report->id }}? Foto bukti dan riwayat penanganannya ikut terhapus.">
+                    @csrf
+                    @method('DELETE')
+                    <button class="btn btn-danger">
+                        <x-icon name="trash" :size="15" /> Hapus laporan
+                    </button>
+                </form>
+            @endif
+        </div>
     </div>
 </div>
 
@@ -64,17 +73,19 @@
                 <div class="desc">{{ $report->description }}</div>
 
                 @if ($report->photo_path)
-                    <img class="photo" src="{{ route('foto.show', $report) }}" alt="Foto bukti laporan #{{ $report->id }}">
-                    @if ($u->role === 'admin')
-                        <form class="mt-8" method="POST" action="{{ route('admin.laporan.foto.destroy', $report) }}"
-                              data-confirm="Hapus foto bukti laporan #{{ $report->id }}? Laporan dan riwayat penanganannya tetap tersimpan.">
-                            @csrf
-                            @method('DELETE')
-                            <button class="btn btn-sm btn-danger">
-                                <x-icon name="trash" :size="14" /> Hapus foto
-                            </button>
-                        </form>
-                    @endif
+                    <div class="photo-wrap">
+                        <img class="photo" src="{{ route('foto.show', $report) }}" alt="Foto bukti laporan #{{ $report->id }}">
+                        @if ($u->role === 'admin')
+                            <form method="POST" action="{{ route('admin.laporan.foto.destroy', $report) }}"
+                                  data-confirm="Hapus foto bukti laporan #{{ $report->id }}? Laporan dan riwayat penanganannya tetap tersimpan.">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="photo-delete-btn" title="Hapus foto">
+                                    <x-icon name="trash" :size="14" />
+                                </button>
+                            </form>
+                        @endif
+                    </div>
                 @endif
             </div>
         </div>

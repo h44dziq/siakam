@@ -9,6 +9,7 @@
         ],
         'pemimpin' => [
             ['pemimpin.dashboard', 'Dashboard', 'dashboard', ['pemimpin.dashboard']],
+            ['pemimpin.prediksi', 'Prediksi', 'trend-up', ['pemimpin.prediksi']],
             ['pemimpin.rekapitulasi', 'Rekapitulasi', 'chart', ['pemimpin.rekapitulasi', 'laporan.show']],
             ['profil.edit', 'Profil', 'user', ['profil.*']],
         ],

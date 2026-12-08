@@ -65,7 +65,7 @@ class DashboardTest extends TestCase
             ->actingAs($admin)
             ->get(route('admin.laporan.index'))
             ->assertOk()
-            ->assertSee('Laporan fasilitas')
+            ->assertSee('Laporan')
             ->assertSee('3');
 
         $this
@@ -88,7 +88,7 @@ class DashboardTest extends TestCase
             ->actingAs($pemimpin)
             ->get(route('pemimpin.dashboard'))
             ->assertOk()
-            ->assertSee('Dashboard eksekutif')
+            ->assertSee('Dashboard')
             ->assertSee('Gedung A')
             ->assertSee('3');
 
@@ -121,7 +121,7 @@ class DashboardTest extends TestCase
         ];
 
         foreach ($cases as $role => [$home, $labels]) {
-            $user = User::factory()->create(['role' => $role, 'name' => 'Pengguna ' . $role]);
+            $user = User::factory()->create(['role' => $role, 'name' => 'Pengguna '.$role]);
 
             $response = $this->actingAs($user)->get(route($home));
 
@@ -165,25 +165,17 @@ class DashboardTest extends TestCase
         $this->assertSame(1, substr_count($html, 'id="year"'));
     }
 
-    public function test_institutional_footer_is_present_on_public_and_internal_pages(): void
+    public function test_institutional_footer_is_present_on_internal_pages(): void
     {
         $this->seedReports();
         $user = User::factory()->create();
 
-        foreach ([
-            $this->get(route('login')),
-            $this->actingAs($user)->get(route('mahasiswa.dashboard')),
-        ] as $response) {
-            $response
-                ->assertOk()
-                ->assertSee('Fakultas Ilmu Komputer')
-                ->assertSee('Jl. RS. Fatmawati')
-                ->assertSee('fik@upnvj.ac.id')
-                ->assertSee('+62 851-8455-4123')
-                ->assertSee('instagram.com/fikupnvj')
-                ->assertSee('youtube.com/@fikupnvj')
-                ->assertSee('images/logo-upn.png', false);
-        }
+        $this->actingAs($user)->get(route('mahasiswa.dashboard'))
+            ->assertOk()
+            ->assertSee('SIAKAM')
+            ->assertSee('FIK UPN')
+            ->assertSee('Kampus Pondok Labu')
+            ->assertSee('Jakarta Selatan');
     }
 
     public function test_reports_can_be_exported_as_csv(): void

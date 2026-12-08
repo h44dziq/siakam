@@ -7,7 +7,7 @@ Dibangun dengan Laravel + Blade, tanpa Breeze, Livewire, atau React.
 
 ## Stack
 
-- PHP 8.3+, Laravel 13, MySQL
+- PHP 8.4+, Laravel 13, MySQL
 - Vite untuk CSS/JS
 - Blade components untuk tabel, badge, chart, dan form
 
@@ -27,6 +27,8 @@ npm install
 npm run build
 php artisan serve
 ```
+
+> **Catatan**: Aplikasi memerlukan **PHP 8.4.1+** karena dependency `symfony/http-foundation` v8.1.11.
 
 Untuk pengembangan frontend, jalankan `npm run dev` di terminal terpisah.
 

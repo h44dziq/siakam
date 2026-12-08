@@ -66,8 +66,9 @@
         </div>
         <div class="card-foot">
             <div class="page-actions">
-                <button class="btn btn-primary"><x-icon name="check" :size="16" /> Kirim laporan</button>
                 <a class="btn btn-ghost" href="{{ route('mahasiswa.dashboard') }}">Batal</a>
+                <button class="btn btn-primary">Kirim laporan</button>
+                
             </div>
         </div>
     </form>

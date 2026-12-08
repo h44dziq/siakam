@@ -46,6 +46,10 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
     Route::get('/laporan', [Admin\ReportController::class, 'index'])->name('laporan.index');
     Route::get('/laporan/export', [Admin\ReportController::class, 'export'])->name('laporan.export');
+    Route::get('/laporan/{report}/edit', [Admin\ReportController::class, 'edit'])
+        ->whereNumber('report')->name('laporan.edit');
+    Route::put('/laporan/{report}', [Admin\ReportController::class, 'update'])
+        ->whereNumber('report')->name('laporan.update');
     Route::patch('/laporan/{report}/status', [Admin\ReportController::class, 'updateStatus'])
         ->whereNumber('report')->name('laporan.status');
     Route::delete('/laporan/{report}/foto', [Admin\ReportController::class, 'destroyPhoto'])
@@ -77,6 +81,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 Route::middleware(['auth', 'role:pemimpin'])->prefix('pemimpin')->name('pemimpin.')->group(function () {
     Route::get('/', fn () => redirect()->route('pemimpin.dashboard'))->name('home');
     Route::get('/dashboard', [Pemimpin\ReportController::class, 'dashboard'])->name('dashboard');
+    Route::get('/prediksi', [Pemimpin\ReportController::class, 'forecast'])->name('prediksi');
     Route::get('/rekapitulasi', [Pemimpin\ReportController::class, 'rekapitulasi'])->name('rekapitulasi');
     Route::get('/export', [Pemimpin\ReportController::class, 'export'])->name('export');
     Route::get('/rekapitulasi/export', [Pemimpin\ReportController::class, 'export'])->name('rekapitulasi.export');

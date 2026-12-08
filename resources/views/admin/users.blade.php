@@ -30,6 +30,7 @@
     </a>
 </div>
 
+
 <form class="filters" method="GET">
     <div class="filter-grid">
         <div class="field grow">
@@ -124,8 +125,9 @@
             <div class="field"><label>Password</label><input type="password" name="password" required minlength="8" autocomplete="new-password"></div>
             <div class="field"><label>Ulangi password</label><input type="password" name="password_confirmation" required minlength="8" autocomplete="new-password"></div>
             <div class="form-actions">
-                <button class="btn btn-primary">Simpan akun</button>
                 <button class="btn btn-ghost" type="button" data-close>Batal</button>
+                <button class="btn btn-primary">Simpan akun</button>
+                
             </div>
         </form>
     </dialog>
@@ -148,8 +150,9 @@
                 <select name="is_active"><option value="1">Aktif</option><option value="0">Nonaktif</option></select>
             </div>
             <div class="form-actions">
-                <button class="btn btn-primary">Simpan perubahan</button>
                 <button class="btn btn-ghost" type="button" data-close>Batal</button>
+                <button class="btn btn-primary">Simpan perubahan</button>
+                
             </div>
         </form>
     </dialog>

@@ -28,27 +28,7 @@
     </div>
 </div>
 
-<section class="brief brief-stack" aria-label="Kondisi saat ini">
-    <span class="kicker">Kondisi saat ini</span>
-    <h3 class="brief-title">
-        {{ $stats['total'] }} laporan tercatat,
-        <em>{{ $completion }}%</em> sudah tuntas.
-    </h3>
-    <p class="muted small">
-        {{ $stats['reported'] }} laporan baru menunggu verifikasi.
-        Ringkasan mengikuti filter aktif, seluruh periode.
-    </p>
-    <div class="brief-meter">
-        <div class="meter-label"><span>Penyelesaian</span><b>{{ $stats['resolved'] }}/{{ $stats['total'] }}</b></div>
-        @php $pct = fn ($n) => $stats['total'] ? round($n / $stats['total'] * 100, 2) : 0; @endphp
-        <div class="progress-split" role="img"
-             aria-label="{{ $stats['resolved'] }} selesai, {{ $stats['in_progress'] }} diproses, {{ $stats['reported'] }} dilaporkan">
-            <i style="flex-basis: {{ $pct($stats['resolved']) }}%; background: var(--green)"></i>
-            <i style="flex-basis: {{ $pct($stats['in_progress']) }}%; background: var(--blue)"></i>
-            <i style="flex-basis: {{ $pct($stats['reported']) }}%; background: var(--amber)"></i>
-        </div>
-    </div>
-</section>
+
 
 <div class="stat-cards">
     <div class="stat-card">
@@ -73,6 +53,49 @@
     </div>
 </div>
 
+@php
+    $mahasiswaCount = $userCounts['mahasiswa'] ?? 0;
+    $adminCount = $userCounts['admin'] ?? 0;
+    $pemimpinCount = $userCounts['pemimpin'] ?? 0;
+    $totalUsers = $mahasiswaCount + $adminCount + $pemimpinCount;
+@endphp
+
+@if ($totalUsers > 0)
+<div class="card mt-20">
+    <div class="card-head">
+        <div>
+            <h3 class="card-title">Pengguna aktif</h3>
+            <p class="card-sub">Jumlah akun aktif per peran pada sistem.</p>
+        </div>
+        <span class="count-pill">{{ $totalUsers }} total</span>
+    </div>
+    <div class="card-body">
+        <div class="stat-cards">
+            <div class="stat-card">
+                <span>Mahasiswa</span>
+                <b class="is-info">{{ $mahasiswaCount }}</b>
+                <small>pelapor</small>
+            </div>
+            <div class="stat-card">
+                <span>Admin</span>
+                <b class="is-warn">{{ $adminCount }}</b>
+                <small>petugas & verifikator</small>
+            </div>
+            <div class="stat-card">
+                <span>Pemimpin</span>
+                <b class="is-success">{{ $pemimpinCount }}</b>
+                <small>pengawas</small>
+            </div>
+            <div class="stat-card">
+                <span>Total</span>
+                <b class="is-total">{{ $mahasiswaCount + $pemimpinCount + $adminCount }}</b>
+                <small>Total pengguna</small>
+            </div>
+        </div>
+    </div>
+</div>
+@endif
+
 <div class="split-wide dash-equal mt-20">
     <div class="card">
         <div class="card-head">
@@ -83,10 +106,15 @@
             <span class="count-pill">12 bulan</span>
         </div>
         <div class="card-body">
-            <x-chart-area :labels="$trend['labels']" :series="[
-                ['name' => 'Laporan masuk', 'color' => '#2f7d57', 'data' => $trend['incoming']],
-                ['name' => 'Laporan selesai', 'color' => '#7fb99a', 'data' => $trend['resolved']],
-            ]" :height="250" />
+            @if ($stats['total'] === 0)
+                <x-empty-state title="Belum ada data grafik"
+                    text="Tidak ada laporan masuk pada tahun {{ $year }}." icon="chart" />
+            @else
+                <x-chart-area :labels="$trend['labels']" :series="[
+                    ['name' => 'Laporan masuk', 'color' => '#2f7d57', 'data' => $trend['incoming']],
+                    ['name' => 'Laporan selesai', 'color' => '#7fb99a', 'data' => $trend['resolved']],
+                ]" :height="250" />
+            @endif
         </div>
     </div>
 
@@ -98,11 +126,16 @@
             </div>
         </div>
         <div class="card-body">
-            <x-chart-donut :data="[
-                ['label' => 'Dilaporkan', 'value' => $stats['reported'], 'color' => '#b86f10'],
-                ['label' => 'Diproses', 'value' => $stats['in_progress'], 'color' => '#4f74e3'],
-                ['label' => 'Selesai', 'value' => $stats['resolved'], 'color' => '#2f9468'],
-            ]" :center="$stats['total']" label="Laporan" />
+            @if ($stats['total'] === 0)
+                <x-empty-state title="Belum ada data status"
+                    text="Distribusi status belum bisa dihitung pada tahun {{ $year }}." icon="inbox" />
+            @else
+                <x-chart-donut :data="[
+                    ['label' => 'Dilaporkan', 'value' => $stats['reported'], 'color' => '#b86f10'],
+                    ['label' => 'Diproses', 'value' => $stats['in_progress'], 'color' => '#4f74e3'],
+                    ['label' => 'Selesai', 'value' => $stats['resolved'], 'color' => '#2f9468'],
+                ]" :center="$stats['total']" label="Laporan" />
+            @endif
         </div>
     </div>
 </div>
@@ -117,7 +150,10 @@
             <span class="count-pill">{{ $open }} terbuka</span>
         </div>
         <div class="card-body">
-            @if ($attention->isEmpty())
+            @if ($stats['total'] === 0)
+                <x-empty-state title="Belum ada laporan pada tahun {{ $year }}"
+                    text="Tidak ada data yang bisa ditindaklanjuti. Pilih tahun lain untuk melihat laporan." icon="inbox" />
+            @elseif ($attention->isEmpty())
                 <x-empty-state title="Semua laporan tertangani"
                     text="Tidak ada laporan yang menunggu tindak lanjut pada periode ini." icon="check" />
             @else

@@ -36,7 +36,7 @@
             </select>
         </div>
         <div class="filter-actions">
-            <button class="btn">Terapkan</button>
+            <button class="btn btn-primary">Terapkan</button>
             @if ($buildingId || $floor || $q)<a class="btn btn-ghost" href="{{ route('admin.ruangan.index') }}">Reset</a>@endif
         </div>
     </div>

@@ -2,12 +2,6 @@
 @section('title', 'Rekapitulasi')
 
 @section('content')
-@php
-    $topBuilding = $byBuilding[0] ?? null;
-    $topCategory = $byCategory[0] ?? null;
-    $topRoom = $topRooms[0] ?? null;
-    $share = fn (?array $row) => $row && $recapStats['total'] ? (int) round($row['value'] / $recapStats['total'] * 100) : 0;
-@endphp
 
 <div class="page-head">
     <div>
@@ -105,7 +99,7 @@
 
 <div class="card card-clip">
     <x-report-table :reports="$reports" :show-age="true"
-        empty-title="Belum ada laporan" empty-text="Coba longgarkan filter periode, lokasi, atau kategori." />
+        empty-title="Belum ada laporan" empty-text="Ubah filter periode, lokasi, atau kategori." />
 </div>
 
 

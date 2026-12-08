@@ -202,6 +202,7 @@
                                     <a class="btn btn-sm" href="{{ route('laporan.show', $report) }}">
                                         {{ $report->status === 'resolved' ? 'Lihat' : 'Tangani' }}
                                     </a>
+                                    <a class="btn btn-sm" href="{{ route('admin.laporan.edit', $report) }}">Edit</a>
                                     <form method="POST" action="{{ route('laporan.destroy', $report) }}"
                                           data-confirm="Hapus laporan #{{ $report->id }}? Foto bukti dan riwayat penanganannya ikut terhapus.">
                                         @csrf

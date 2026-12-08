@@ -22,11 +22,11 @@ class AuthController extends Controller
         ]);
 
         $user = User::where('email', $cred['email'])->first();
-        if ($user && !$user->is_active && Hash::check($cred['password'], $user->password)) {
+        if ($user && ! $user->is_active && Hash::check($cred['password'], $user->password)) {
             return back()->withErrors(['email' => 'Akun Anda dinonaktifkan. Hubungi admin.'])->onlyInput('email');
         }
 
-        if (!Auth::attempt($cred, $request->boolean('remember'))) {
+        if (! Auth::attempt($cred, $request->boolean('remember'))) {
             return back()->withErrors(['email' => 'Email atau password salah.'])->onlyInput('email');
         }
 
@@ -47,7 +47,7 @@ class AuthController extends Controller
         $data = $request->validate([
             'username' => ['required', 'string', 'max:50', 'unique:users,username'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email', function ($attr, $value, $fail) use ($domain) {
-                if (!str_ends_with(strtolower($value), '@' . $domain)) {
+                if (! str_ends_with(strtolower($value), '@'.$domain)) {
                     $fail("Gunakan email kampus berakhiran @{$domain}.");
                 }
             }],

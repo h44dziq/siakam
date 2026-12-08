@@ -26,7 +26,7 @@
             </select>
         </div>
         <div class="filter-actions">
-            <button class="btn">Terapkan</button>
+            <button class="btn btn-primary">Terapkan</button>
             @if ($status)<a class="btn btn-ghost" href="{{ route('mahasiswa.riwayat') }}">Reset</a>@endif
         </div>
     </div>

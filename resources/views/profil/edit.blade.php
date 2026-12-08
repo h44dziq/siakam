@@ -50,7 +50,7 @@
             </div>
         </div>
         <div class="card-foot">
-            <button class="btn btn-primary"><x-icon name="check" :size="16" /> Simpan profil</button>
+            <button class="btn btn-primary">Simpan profil</button>
         </div>
     </form>
 
