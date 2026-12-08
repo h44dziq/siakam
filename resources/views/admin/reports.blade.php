@@ -200,14 +200,21 @@
                             <td class="num">
                                 <div class="table-actions">
                                     <a class="btn btn-sm" href="{{ route('laporan.show', $report) }}">
+                                        <x-icon name="eye" :size="14" />
                                         {{ $report->status === 'resolved' ? 'Lihat' : 'Tangani' }}
                                     </a>
-                                    <a class="btn btn-sm" href="{{ route('admin.laporan.edit', $report) }}">Edit</a>
+                                    <a class="btn btn-sm" href="{{ route('admin.laporan.edit', $report) }}">
+                                        <x-icon name="file" :size="14" />
+                                        Edit
+                                    </a>
                                     <form method="POST" action="{{ route('laporan.destroy', $report) }}"
                                           data-confirm="Hapus laporan #{{ $report->id }}? Foto bukti dan riwayat penanganannya ikut terhapus.">
                                         @csrf
                                         @method('DELETE')
-                                        <button class="btn btn-sm btn-danger">Hapus</button>
+                                        <button class="btn btn-sm btn-danger">
+                                            <x-icon name="trash" :size="14" />
+                                            Hapus
+                                        </button>
                                     </form>
                                 </div>
                             </td>
