@@ -126,7 +126,7 @@ class DatabaseSeeder extends Seeder
                 $options = $descriptions[$category->name];
                 $status = $statuses[$i % count($statuses)];
                 $created = now()->subDays(($i * 37) % 330 + 3)->setTime(8 + ($i % 12), ($i * 7) % 60);
-                $reporter = $reporterIds[$i % 2];
+                $reporter = $reporterIds[$i % count($reporterIds)];
 
                 $report = Report::create([
                     'user_id' => $reporter,
