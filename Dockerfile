@@ -40,7 +40,7 @@ RUN composer dump-autoload \
 # ---------------------------------------------------------------------------
 # 3. Runtime: PHP-FPM + Nginx in one container
 # ---------------------------------------------------------------------------
-FROM php:8.3-fpm-alpine AS runtime
+FROM php:8.4-fpm-alpine AS runtime
 
 RUN apk add --no-cache nginx icu-dev libzip-dev libpng-dev oniguruma-dev \
     && docker-php-ext-install -j"$(nproc)" pdo_mysql bcmath intl zip gd opcache
