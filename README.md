@@ -3,6 +3,8 @@
 Sistem Informasi Pelaporan Fasilitas Kampus (FIK UPN Veteran Jakarta).
 Dibangun dengan Laravel + Blade, tanpa Breeze, Livewire, atau React.
 
+**Live:** https://app-production-dee7be03.up.railway.app
+
 ## Stack
 
 - PHP 8.3+, Laravel 13, MySQL
@@ -79,6 +81,9 @@ konfigurasi tambahan.
    ke variabel `APP_URL` dan redeploy.
 6. Deploy pertama akan menjalankan migrasi dan mengisi data demo. Setelah berhasil,
    ubah `SEED_DEMO_DATA` menjadi `false` agar seeder tidak dijalankan lagi.
+
+Untuk update berikutnya dari terminal: `railway up --service app` (setelah
+`railway login` dan `railway link`).
 
 Container otomatis menjalankan `php artisan migrate --force`, `storage:link`,
 `config:cache`, dan `view:cache` setiap start. Log aplikasi muncul di
