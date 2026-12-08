@@ -30,18 +30,14 @@
         </div>
         <div class="action-group">
             @if ($u->role === 'admin')
-                <a class="btn" href="{{ route('admin.laporan.edit', $report) }}">
-                    <x-icon name="file" :size="15" /> Edit laporan
-                </a>
+                <a class="btn" href="{{ route('admin.laporan.edit', $report) }}">Edit laporan</a>
             @endif
             @if ($canDelete)
                 <form method="POST" action="{{ route('laporan.destroy', $report) }}"
                       data-confirm="Hapus laporan #{{ $report->id }}? Foto bukti dan riwayat penanganannya ikut terhapus.">
                     @csrf
                     @method('DELETE')
-                    <button class="btn btn-danger">
-                        <x-icon name="trash" :size="15" /> Hapus laporan
-                    </button>
+                    <button class="btn btn-danger">Hapus laporan</button>
                 </form>
             @endif
         </div>
