@@ -44,21 +44,23 @@
                         @foreach ($categories as $category)
                             <tr>
                                 <td>
-                                    <form class="inline-form" method="POST" action="{{ route('admin.kategori.update', $category) }}">
+                                    <form id="kategori-update-{{ $category->id }}" class="inline-form" method="POST" action="{{ route('admin.kategori.update', $category) }}">
                                         @csrf
                                         @method('PUT')
                                         <input type="text" name="name" value="{{ $category->name }}" required maxlength="100" aria-label="Nama kategori">
-                                        <button class="btn btn-sm">Simpan</button>
                                     </form>
                                 </td>
                                 <td class="nowrap">{{ $category->reports_count }} laporan</td>
                                 <td class="num">
-                                    <form method="POST" action="{{ route('admin.kategori.destroy', $category) }}"
-                                          data-confirm="Hapus kategori {{ $category->name }}?">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button class="btn btn-sm btn-danger">Hapus</button>
-                                    </form>
+                                    <div class="table-actions">
+                                        <button class="btn btn-sm" form="kategori-update-{{ $category->id }}">Simpan</button>
+                                        <form method="POST" action="{{ route('admin.kategori.destroy', $category) }}"
+                                              data-confirm="Hapus kategori {{ $category->name }}?">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button class="btn btn-sm btn-danger">Hapus</button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                         @endforeach

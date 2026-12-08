@@ -88,7 +88,7 @@
                         @foreach ($rooms as $room)
                             <tr>
                                 <td>
-                                    <form class="inline-form" method="POST" action="{{ route('admin.ruangan.update', $room) }}">
+                                    <form id="ruangan-update-{{ $room->id }}" class="inline-form" method="POST" action="{{ route('admin.ruangan.update', $room) }}">
                                         @csrf
                                         @method('PUT')
                                         <input type="text" name="name" value="{{ $room->name }}" required maxlength="100" aria-label="Nama ruangan">
@@ -98,17 +98,19 @@
                                                 <option value="{{ $building->id }}" @selected($room->building_id === $building->id)>{{ $building->name }}</option>
                                             @endforeach
                                         </select>
-                                        <button class="btn btn-sm">Simpan</button>
                                     </form>
                                 </td>
                                 <td class="nowrap">{{ $room->reports_count }} laporan</td>
                                 <td class="num">
-                                    <form method="POST" action="{{ route('admin.ruangan.destroy', $room) }}"
-                                          data-confirm="Hapus ruangan {{ $room->label() }}?">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button class="btn btn-sm btn-danger">Hapus</button>
-                                    </form>
+                                    <div class="table-actions">
+                                        <button class="btn btn-sm" form="ruangan-update-{{ $room->id }}">Simpan</button>
+                                        <form method="POST" action="{{ route('admin.ruangan.destroy', $room) }}"
+                                              data-confirm="Hapus ruangan {{ $room->label() }}?">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button class="btn btn-sm btn-danger">Hapus</button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                         @endforeach
