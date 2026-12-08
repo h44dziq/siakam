@@ -28,6 +28,69 @@ php artisan serve
 
 Untuk pengembangan frontend, jalankan `npm run dev` di terminal terpisah.
 
+`.env.example` memakai SQLite. Untuk MySQL, ubah `DB_CONNECTION=mysql` beserta
+`DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD`.
+
+## Deploy ke Railway (MySQL)
+
+Repository sudah menyertakan `Dockerfile`, `docker/`, dan `railway.json`, sehingga
+Railway dapat membangun image produksi (Nginx + PHP-FPM + aset Vite) tanpa
+konfigurasi tambahan.
+
+1. Push repository ke GitHub, lalu di Railway pilih **New Project → Deploy from
+   GitHub repo** dan pilih repository ini (branch `main`).
+2. Di project yang sama, pilih **New → Database → MySQL**.
+3. Buka service aplikasi → **Variables → Raw Editor**, lalu isi:
+
+   ```env
+   APP_NAME=SIAKAM
+   APP_ENV=production
+   APP_DEBUG=false
+   APP_KEY=base64:...            # hasil `php artisan key:generate --show`
+   APP_URL=https://domain-anda   # isi setelah domain dibuat
+   APP_LOCALE=id
+   APP_TIMEZONE=Asia/Jakarta
+   CAMPUS_EMAIL_DOMAIN=mahasiswa.upnvj.ac.id
+
+   LOG_CHANNEL=stderr
+   LOG_LEVEL=warning
+
+   DB_CONNECTION=mysql
+   DB_HOST=${{MySQL.MYSQLHOST}}
+   DB_PORT=${{MySQL.MYSQLPORT}}
+   DB_DATABASE=${{MySQL.MYSQLDATABASE}}
+   DB_USERNAME=${{MySQL.MYSQLUSER}}
+   DB_PASSWORD=${{MySQL.MYSQLPASSWORD}}
+
+   SESSION_DRIVER=database
+   SESSION_LIFETIME=120
+   CACHE_STORE=database
+   QUEUE_CONNECTION=database
+   FILESYSTEM_DISK=local
+
+   SEED_DEMO_DATA=true
+   ```
+
+   Sesuaikan `MySQL` dengan nama service database bila berbeda.
+
+4. **Volume** (penting): tambahkan volume pada service aplikasi dengan mount path
+   `/var/www/html/storage/app`. Tanpa volume, foto bukti hilang setiap redeploy.
+5. **Networking → Generate Domain**, lalu salin URL `https://...up.railway.app`
+   ke variabel `APP_URL` dan redeploy.
+6. Deploy pertama akan menjalankan migrasi dan mengisi data demo. Setelah berhasil,
+   ubah `SEED_DEMO_DATA` menjadi `false` agar seeder tidak dijalankan lagi.
+
+Container otomatis menjalankan `php artisan migrate --force`, `storage:link`,
+`config:cache`, dan `view:cache` setiap start. Log aplikasi muncul di
+**Deploy Logs** karena `LOG_CHANNEL=stderr`. Healthcheck memakai `/up`.
+
+Catatan produksi:
+
+- Ganti atau hapus akun demo (password semuanya `password`) sebelum dipakai publik.
+- Jangan commit `.env`; seluruh konfigurasi produksi cukup lewat Variables Railway.
+- Untuk memindahkan data lokal, ekspor dengan `mysqldump` lalu impor ke MySQL
+  Railway melalui `railway connect MySQL` atau public network database.
+
 ## Peran dan halaman
 
 - **Mahasiswa**: dashboard pribadi, buat laporan (gedung, ruangan, kategori, deskripsi, foto), riwayat, detail laporan.
