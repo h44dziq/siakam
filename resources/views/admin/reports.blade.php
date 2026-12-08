@@ -160,7 +160,7 @@
                 </thead>
                 <tbody>
                     @foreach ($reports as $report)
-                        <tr>
+                        <tr onclick="location.href='{{ route('laporan.show', $report) }}'" style="cursor:pointer">
                             <td>
                                 <span class="cell-title">{{ $report->category->name }}</span>
                                 <span class="cell-sub"><span class="id-pill">#{{ $report->id }}</span></span>
@@ -178,15 +178,12 @@
                             <td><x-status-badge :status="$report->status" /></td>
                             <td class="num">
                                 <div class="table-actions">
-                                    <a class="btn btn-sm" href="{{ route('laporan.show', $report) }}">
-                                        {{ $report->status === 'resolved' ? 'Lihat' : 'Tangani' }}
-                                    </a>
-                                    <a class="btn btn-sm" href="{{ route('admin.laporan.edit', $report) }}">Edit</a>
+                                    <a class="btn btn-sm" href="{{ route('admin.laporan.edit', $report) }}" onclick="event.stopPropagation()">Edit</a>
                                     <form method="POST" action="{{ route('laporan.destroy', $report) }}"
                                           data-confirm="Hapus laporan #{{ $report->id }}? Foto bukti dan riwayat penanganannya ikut terhapus.">
                                         @csrf
                                         @method('DELETE')
-                                        <button class="btn btn-sm btn-danger">Hapus</button>
+                                        <button class="btn btn-sm btn-danger" onclick="event.stopPropagation()">Hapus</button>
                                     </form>
                                 </div>
                             </td>
