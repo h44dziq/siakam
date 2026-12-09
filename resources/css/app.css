@@ -3320,17 +3320,17 @@ input.input-short {
    ========================================================================== */
 
 :root {
-    --paper: #edf0e6;
-    --paper-2: #e4e9d9;
+    --paper: #e9ece3;
+    --paper-2: #e1e5d8;
     --surface: #ffffff;
-    --surface-2: #f5f7ef;
-    --surface-3: #ebeee1;
+    --surface-2: #f8f9f4;
+    --surface-3: #eef0e7;
 
-    --ink: #16211b;
+    --ink: #171c19;
     --ink-2: #3d4a42;
     --muted: #7d887f;
-    --line: #e3e8d8;
-    --line-strong: #d2d9c4;
+    --line: #e6e9df;
+    --line-strong: #d7dccd;
 
     --navy: #1d3b2c;
     --navy-2: #274a38;
@@ -3365,16 +3365,16 @@ input.input-short {
 
     --r: 12px;
     --r-lg: 16px;
-    --r-xl: 26px;
+    --r-xl: 18px;
 
     --font: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     --display: var(--font);
     --heading: var(--font);
     --mono: var(--font);
 
-    --track: #e3e8d8;
-    --shadow-card: 0 1px 2px rgba(22, 33, 27, 0.04), 0 18px 40px -30px rgba(22, 33, 27, 0.45);
-    --shadow-soft: 0 1px 2px rgba(22, 33, 27, 0.05);
+    --track: #e6e9df;
+    --shadow-card: 0 1px 2px rgba(23, 28, 25, 0.05);
+    --shadow-soft: 0 1px 2px rgba(23, 28, 25, 0.05);
     --content-max: 1280px;
     --gap: 18px;
     --control-h: 46px;
@@ -3382,11 +3382,7 @@ input.input-short {
 }
 
 body {
-    background:
-        radial-gradient(1100px 620px at 8% -12%, #e2ecdd 0%, rgba(226, 236, 221, 0) 62%),
-        radial-gradient(900px 520px at 102% -6%, #eef2e4 0%, rgba(238, 242, 228, 0) 58%),
-        var(--paper);
-    background-attachment: fixed;
+    background: var(--paper);
     color: var(--ink);
     letter-spacing: -0.006em;
 }
@@ -3615,12 +3611,60 @@ body {
 }
 
 .stat-card {
-    gap: 8px;
-    padding: 18px 20px;
+    position: relative;
+    gap: 6px;
+    padding: 16px 18px 18px;
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 22px;
+    border-radius: var(--r-xl);
     box-shadow: var(--shadow-soft);
+}
+
+/* Kartu ringkasan: tint sage monokrom + ikon bulat (dekoratif, tanpa ubah markup) */
+.stat-cards > .stat-card::before {
+    content: "";
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 50%;
+    background: var(--accent-strong);
+    margin-bottom: 4px;
+}
+
+.stat-cards > .stat-card::after {
+    content: "";
+    position: absolute;
+    left: 18px;
+    top: 16px;
+    width: 34px;
+    height: 34px;
+    background: #fff;
+    -webkit-mask: var(--stat-ico) center / 17px 17px no-repeat;
+    mask: var(--stat-ico) center / 17px 17px no-repeat;
+}
+
+.stat-cards > .stat-card:nth-child(4n + 1) {
+    background: #f3f5ee;
+    border-color: #e6e9df;
+    --stat-ico: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01'/%3E%3C/svg%3E");
+}
+
+.stat-cards > .stat-card:nth-child(4n + 2) {
+    background: #e9eee1;
+    border-color: #dfe6d6;
+    --stat-ico: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 2 21h20L12 3Z'/%3E%3Cpath d='M12 9v5M12 18h.01'/%3E%3C/svg%3E");
+}
+
+.stat-cards > .stat-card:nth-child(4n + 3) {
+    background: #dfe8d4;
+    border-color: #d5dfc8;
+    --stat-ico: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
+}
+
+.stat-cards > .stat-card:nth-child(4n + 4) {
+    background: #d3e0c6;
+    border-color: #c8d7b9;
+    --stat-ico: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 12 5 5L20 6'/%3E%3C/svg%3E");
 }
 
 .stat-card span {
@@ -3635,7 +3679,7 @@ body {
 .stat-value,
 .donut-center b {
     font-family: var(--font);
-    font-size: clamp(32px, 2.6vw, 42px);
+    font-size: clamp(28px, 2.2vw, 34px);
     font-weight: 700;
     line-height: 1;
     letter-spacing: -0.045em;
@@ -3970,7 +4014,7 @@ input[type="file"]::file-selector-button {
 .status-tab span {
     margin-left: 6px;
     font-weight: 600;
-    opacity: 0.65;
+    color: #6f7a71;
 }
 
 /* ---- Toolbar & metadata ---- */
@@ -4080,7 +4124,8 @@ input[type="file"]::file-selector-button {
 }
 
 .pager-btn.is-disabled {
-    opacity: 0.4;
+    color: #b9c0b4;
+    background: #f8f9f4;
 }
 
 /* ---- Alert ---- */
@@ -4116,7 +4161,8 @@ input[type="file"]::file-selector-button {
 }
 
 .chart-area {
-    opacity: 0.14;
+    opacity: 1;
+    fill: #e9f0e4;
 }
 
 .chart-legend {
@@ -4223,10 +4269,7 @@ input[type="file"]::file-selector-button {
     --a-purple-soft: var(--accent-soft);
     --a-shadow: var(--shadow-card);
 
-    background:
-        radial-gradient(900px 560px at 0% 0%, #e0ebda 0%, rgba(224, 235, 218, 0) 62%),
-        radial-gradient(760px 480px at 100% 100%, #e6efdd 0%, rgba(230, 239, 221, 0) 60%),
-        var(--paper);
+    background: var(--paper);
 }
 
 .auth-visual,
@@ -4237,14 +4280,13 @@ input[type="file"]::file-selector-button {
 }
 
 .auth-visual {
-    background:
-        linear-gradient(158deg, #f4f8ec 0%, #eaf1e0 58%, #e3eed9 100%);
+    background: #eff4e6;
     border-color: var(--line);
 }
 
 .auth-visual::after {
-    background: linear-gradient(135deg, #b7d7a6, #d9edb6 55%, #cef27e);
-    opacity: 0.55;
+    background: #d9e9c6;
+    opacity: 1;
 }
 
 .auth-copy h1 {
