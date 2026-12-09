@@ -21,6 +21,8 @@
     @endif
 </div>
 
+<x-user-stats :counts="$counts" class="u-mt-20" />
+
 <div class="tabs">
     <a class="tab {{ $tab === 'mahasiswa' ? 'on' : '' }}" href="{{ route('admin.users', 'mahasiswa') }}">
         Mahasiswa <span class="count-pill">{{ $counts['mahasiswa'] ?? 0 }}</span>

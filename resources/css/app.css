@@ -1973,7 +1973,6 @@ dialog {
 }
 dialog::backdrop {
     background: var(--scrim);
-    backdrop-filter: blur(2px);
 }
 dialog form {
     padding: 24px;
@@ -5512,5 +5511,958 @@ input[type="file"]::file-selector-button {
         transform: none;
     }
 }
+
+/* ==========================================================================
+   Tema v4 — Hijau-putih, kedalaman, hierarki
+   Konsolidasi akhir: token warna, sidebar hijau, jarak, hover tabel seragam,
+   hierarki kartu (hero total + sub-kartu), glass & bayangan.
+   ========================================================================== */
+
+:root {
+    --paper: #f1f5ee;
+    --paper-2: #e7ede2;
+    --surface: #ffffff;
+    --surface-2: #f7faf4;
+    --surface-3: #edf3e7;
+
+    --ink: #111827;
+    --ink-2: #374151;
+    --muted: #6b7280;
+    --line: #e5ebdf;
+    --line-strong: #d3dcc9;
+
+    --green: #1e7a44;
+    --green-soft: #e8f5ec;
+    --green-line: #cbe7d4;
+    --amber: #8f5c07;
+    --amber-soft: #fdf3e4;
+    --amber-line: #f0dfc1;
+    --blue: #0b5fcc;
+    --blue-soft: #eef4fe;
+    --blue-line: #d9e6fb;
+    --red: #b3261e;
+    --red-soft: #fdefee;
+    --red-line: #f6d9d5;
+
+    --accent: #1f7a4d;
+    --accent-strong: #14603a;
+    --accent-soft: #e6f4ec;
+    --accent-line: #c6e5d4;
+    --accent-bright: #2f9e63;
+
+    --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    --display: var(--font);
+    --heading: var(--font);
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+    --r: 12px;
+    --r-lg: 16px;
+    --r-xl: 22px;
+
+    --gap: 24px;
+    --control-h: 46px;
+    --track: #e6ece0;
+
+    --el-ambient: rgba(16, 40, 26, 0.06);
+    --elev-1: 0 1px 2px var(--el-ambient);
+    --elev-2: 0 1px 2px var(--el-ambient), 0 10px 24px -16px rgba(16, 40, 26, 0.28);
+    --elev-3: 0 1px 2px var(--el-ambient), 0 20px 44px -22px rgba(16, 40, 26, 0.34);
+    --elev-4: 0 28px 64px -28px rgba(16, 40, 26, 0.42);
+    --shadow-card: var(--elev-2);
+    --shadow-soft: var(--elev-2);
+    --shadow-drawer: var(--elev-4);
+    --glass: rgba(255, 255, 255, 0.72);
+}
+
+body {
+    background:
+        radial-gradient(70% 55% at 100% 0%, rgba(47, 158, 99, 0.07), transparent 60%),
+        var(--paper);
+    font-size: 14px;
+    letter-spacing: -0.008em;
+}
+
+/* ---- Tipografi per peran ---- */
+.card-title {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+}
+
+.card-sub,
+.page-sub,
+.list-count {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.list-count {
+    font-weight: 600;
+}
+
+.kicker {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: #4b5563;
+}
+
+.id-pill,
+.mono,
+.data-note,
+.topbar-context,
+.topbar-date,
+.account-meta span,
+.status-tab span,
+.count-pill {
+    font-family: var(--mono);
+}
+
+.id-pill {
+    font-size: 12px;
+    font-weight: 400;
+    color: #374151;
+    background: var(--surface-3);
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+
+/* ---- Sidebar hijau ---- */
+.sidebar {
+    background:
+        radial-gradient(120% 90% at 100% 0%, rgba(255, 255, 255, 0.12), transparent 55%),
+        linear-gradient(165deg, #1a6b44 0%, #14603a 58%, #0f4f30 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--r-xl);
+    padding: 18px;
+    color: rgba(255, 255, 255, 0.72);
+    box-shadow:
+        0 24px 48px -26px rgba(15, 79, 48, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.sidebar-head {
+    padding: 4px 4px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    margin-bottom: 14px;
+}
+
+.brand,
+.brand:hover,
+.brand-text b {
+    color: #fff;
+}
+
+.brand-text small {
+    color: rgba(255, 255, 255, 0.62);
+}
+
+.brand-seal {
+    background: rgba(255, 255, 255, 0.92);
+}
+
+.side-link {
+    padding: 9px 12px 9px 9px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    color: rgba(255, 255, 255, 0.78);
+    transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.side-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+.side-link.on {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-weight: 600;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        0 8px 20px -12px rgba(0, 0, 0, 0.5);
+}
+
+.side-link .side-icon {
+    color: rgba(255, 255, 255, 0.68);
+    border-radius: 9px;
+}
+
+.side-link:hover .side-icon {
+    color: #fff;
+}
+
+.side-link.on .side-icon {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.22);
+    color: #fff;
+}
+
+.side-collapse {
+    background: #fff;
+    border-color: rgba(20, 96, 58, 0.25);
+    color: var(--accent-strong);
+}
+
+.sidebar-close {
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+.sidebar .account {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding-top: 14px;
+}
+
+.sidebar .account-btn {
+    color: #fff;
+}
+
+.sidebar .account-btn:hover,
+.sidebar .account-btn[aria-expanded="true"] {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.16);
+}
+
+.sidebar .account-meta b {
+    color: #fff;
+}
+
+.sidebar .account-meta span,
+.sidebar .account-chevron {
+    color: rgba(255, 255, 255, 0.62);
+}
+
+.sidebar .avatar,
+.sidebar .account-btn .avatar {
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+}
+
+.sidebar .account-menu {
+    background: var(--surface);
+    border-color: var(--line);
+}
+
+.sidebar .account-item {
+    color: var(--ink-2);
+}
+
+.sidebar .account-item:hover {
+    background: var(--surface-3);
+    color: var(--ink);
+}
+
+html.side-compact .side-link::after {
+    background: #0f4f30;
+    border-color: rgba(255, 255, 255, 0.18);
+    color: #fff;
+}
+
+/* ---- Kartu: jarak & kedalaman ---- */
+.card,
+.filters {
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    background: var(--surface);
+    box-shadow: var(--elev-2);
+}
+
+.card {
+    padding: 28px;
+}
+
+.filters {
+    padding: 22px 26px;
+    margin-bottom: var(--gap);
+}
+
+.card-head {
+    padding: 0;
+}
+
+.card-body {
+    padding-top: 18px;
+}
+
+.card-foot {
+    padding-top: 20px;
+    margin-top: 22px;
+}
+
+.page-head {
+    margin-bottom: 26px;
+}
+
+.page {
+    padding: 8px 0 40px;
+}
+
+.page-sub {
+    margin-top: 8px;
+    line-height: 1.6;
+}
+
+/* ---- Tabel: hover satu baris, seragam ---- */
+.table-wrap {
+    width: 100%;
+    margin: 0;
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+}
+
+.table th {
+    padding: 12px 16px;
+    background: transparent;
+    border-bottom: 1px solid var(--line);
+    color: #4b5563;
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: nowrap;
+}
+
+.table td {
+    padding: 16px;
+    border-bottom: 1px solid #eef2ea;
+    background: transparent;
+    transition: none;
+    vertical-align: middle;
+}
+
+.table tbody tr:hover td,
+.table tbody tr:hover td:first-child,
+.table tbody tr:hover td:last-child {
+    background: #f2f7ee;
+    box-shadow: none;
+}
+
+.table tbody tr:hover td:first-child {
+    border-radius: 12px 0 0 12px;
+}
+
+.table tbody tr:hover td:last-child {
+    border-radius: 0 12px 12px 0;
+}
+
+.table tbody tr[data-href]:hover td:first-child {
+    box-shadow: none;
+}
+
+.cell-title {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+}
+
+.cell-sub {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.table .num {
+    text-align: right;
+}
+
+.table th:first-child,
+.table td:first-child {
+    padding-left: 20px;
+}
+
+.table th:last-child,
+.table td:last-child {
+    padding-right: 20px;
+}
+
+/* ---- Hierarki statistik: hero total + sub-kartu ---- */
+.stat-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.7fr);
+    gap: 18px;
+    align-items: stretch;
+    margin-top: 20px;
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    background: var(--surface);
+    box-shadow: var(--elev-2);
+}
+
+.stat-hero-total {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 24px 26px;
+    border-radius: 20px;
+    background: linear-gradient(158deg, #1f7a4d 0%, #14603a 62%, #0f4f30 100%);
+    color: #fff;
+    box-shadow:
+        0 18px 36px -20px rgba(15, 79, 48, 0.75),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.stat-hero-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.stat-hero-value {
+    margin-top: 10px;
+    font-family: var(--font);
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-hero-total small {
+    margin-top: 8px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.62);
+}
+
+.stat-hero-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.stat-mini {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--surface-2);
+    box-shadow: var(--elev-1);
+}
+
+.stat-mini span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: #4b5563;
+}
+
+.stat-mini span::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    border-radius: 50%;
+    background: var(--accent-bright);
+}
+
+.stat-mini.is-warn span::before {
+    background: var(--amber);
+}
+
+.stat-mini.is-info span::before {
+    background: var(--blue);
+}
+
+.stat-mini.is-success span::before {
+    background: var(--green);
+}
+
+.stat-mini b {
+    margin-top: 14px;
+    font-family: var(--font);
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-mini small {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+/* Prediksi: kartu statistik setara */
+.stat-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.stat-cards > .stat-card,
+.stat-cards > .stat-card:nth-child(n) {
+    padding: 20px 22px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    background: var(--surface);
+    box-shadow: var(--elev-2);
+}
+
+.stat-cards > .stat-card:first-child {
+    padding: 20px 22px;
+    box-shadow: var(--elev-2);
+}
+
+.stat-cards > .stat-card:first-child b,
+.stat-cards > .stat-card:not(:first-child) b {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+}
+
+@media (max-width: 940px) {
+    .stat-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stat-cards > .stat-card:first-child {
+        grid-column: auto;
+    }
+
+    .stat-hero {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .stat-hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ---- Komponen pendukung ---- */
+.user-stat.is-total {
+    background: linear-gradient(158deg, #1f7a4d 0%, #14603a 62%, #0f4f30 100%);
+    border-color: var(--accent-strong);
+    box-shadow: 0 18px 36px -22px rgba(15, 79, 48, 0.7);
+}
+
+.user-stat.is-total .user-stat-value {
+    color: #fff;
+}
+
+.badge {
+    padding: 4px 11px;
+    border-radius: 980px;
+    background: var(--surface-3);
+    font-size: 12px;
+    font-weight: 500;
+    color: #4b5563;
+}
+
+.badge-success {
+    background: var(--green-soft);
+    color: var(--green);
+}
+
+.badge-warn {
+    background: var(--amber-soft);
+    color: var(--amber);
+}
+
+.badge-info {
+    background: var(--blue-soft);
+    color: var(--blue);
+}
+
+.badge-neutral {
+    background: var(--surface-3);
+    color: #6b7280;
+}
+
+.badge .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.count-pill {
+    padding: 4px 11px;
+    border: 1px solid var(--line);
+    border-radius: 980px;
+    background: var(--surface-2);
+    color: #4b5563;
+    font-size: 11.5px;
+    font-weight: 500;
+}
+
+.tabs,
+.status-tabs {
+    background: var(--surface-3);
+    border-radius: 14px;
+    box-shadow: inset 0 1px 2px rgba(16, 40, 26, 0.05);
+}
+
+.tab,
+.status-tab {
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #6b7280;
+}
+
+.tab.on,
+.status-tab.on {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--elev-2);
+}
+
+.btn {
+    border-radius: 980px;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background: var(--accent-strong);
+    border-color: var(--accent-strong);
+    color: #fff;
+    box-shadow: 0 1px 2px rgba(16, 40, 26, 0.18), 0 10px 22px -14px rgba(20, 96, 58, 0.7);
+}
+
+.btn-primary:hover {
+    background: #0f4f30;
+    border-color: #0f4f30;
+    color: #fff;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--accent-bright);
+    box-shadow: 0 0 0 4px rgba(47, 158, 99, 0.16);
+}
+
+.pager-num.is-current {
+    background: var(--accent-strong);
+    border-color: var(--accent-strong);
+}
+
+.data-note {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+}
+
+.site-footer {
+    border-radius: var(--r-xl);
+    box-shadow: var(--elev-2);
+}
+
+.topbar {
+    background: var(--paper);
+}
+
+@media (max-width: 860px) {
+    .page {
+        padding: 4px 16px 32px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .stat-hero {
+        padding: 16px;
+        border-radius: 22px;
+    }
+}
+
+/* ==========================================================================
+   Tipografi v5 — Plus Jakarta Sans (display) + Inter (antarmuka)
+   28/700 page title, 20/700 section title, 16/600 card title,
+   30/700 angka statistik. Inter untuk seluruh UI. Weight: 400/500/600/700.
+   ========================================================================== */
+
+:root {
+    --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --display: var(--font);
+    --heading: var(--font);
+    --mono: var(--font);
+}
+
+body {
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0;
+}
+
+/* ---- Display: Plus Jakarta Sans ---- */
+.page-title {
+    font-family: var(--display);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+}
+
+.section-title {
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+}
+
+.card-title {
+    font-family: var(--display);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+}
+
+/* Heading halaman auth & modal memakai font display yang sama */
+.auth-copy h1,
+.auth-card h2,
+dialog h2 {
+    font-family: var(--display);
+}
+
+.stat-value,
+.stat-card b,
+.stat-hero-value,
+.stat-mini b,
+.user-stat-value,
+.donut-center b {
+    font-family: var(--display);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-hero-value {
+    color: #fff;
+}
+
+/* ---- Inter: teks antarmuka ---- */
+.page-sub,
+.card-sub,
+.cell-sub,
+.timeline-meta,
+.timeline-note,
+.report-card-meta,
+.report-card-side .when,
+.user-stat-hint,
+.field-hint,
+.hint,
+.stat-card span,
+.stat-card small,
+.stat-hero-label,
+.stat-hero-total small,
+.stat-mini span,
+.stat-mini small,
+.data-note,
+.donut-legend li,
+.donut-center span,
+.chart-legend span {
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+/* Label form */
+.field label,
+.auth .field label {
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+/* Navigasi */
+.side-link,
+.account-item,
+.tab,
+.status-tab {
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.side-link.on,
+.tab.on,
+.status-tab.on {
+    font-weight: 600;
+}
+
+/* Tombol */
+.btn,
+.btn-sm,
+input[type="file"]::file-selector-button {
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* Input */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+input[type="number"],
+input[type="file"],
+select,
+textarea {
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+input::placeholder,
+textarea::placeholder {
+    font-weight: 400;
+}
+
+/* Tabel */
+.table {
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.table th {
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.table td,
+.table .cell-title {
+    font-family: var(--font);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.table .cell-title {
+    font-weight: 600;
+}
+
+/* Badge / status */
+.badge {
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0;
+}
+
+/* Caption */
+.kicker,
+.app-foot,
+.footer-base,
+.footer-kicker,
+.footer-col h4,
+.hours-day,
+.pager-btn,
+.pager-num,
+.count-pill,
+.id-pill {
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0;
+}
+
+.footer-col h4,
+.footer-kicker,
+.hours-day {
+    font-weight: 600;
+}
+
+/* Kicker sebagai label kecil di atas heading */
+.kicker {
+    font-weight: 500;
+    letter-spacing: 0.04em;
+}
+
+/* Brand & judul kecil */
+.brand-text b {
+    font-family: var(--display);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.brand-text small {
+    font-family: var(--font);
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.account-meta b,
+.account-meta span {
+    font-family: var(--font);
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.account-meta b {
+    font-weight: 600;
+}
+
+.account-meta span {
+    font-weight: 400;
+}
+
+/* ---- Angka & data numerik selalu sejajar ---- */
+.stat-value,
+.stat-card b,
+.stat-hero-value,
+.stat-mini b,
+.user-stat-value,
+.donut-center b,
+.donut-legend b,
+.facts dd,
+.table .num,
+.table td.num,
+.pager-num,
+.pager-btn,
+.delta,
+.count-pill,
+.id-pill,
+.topbar-date,
+.status-tab span,
+.report-card-side .when,
+.meter-label b,
+input[type="number"] {
+    font-variant-numeric: tabular-nums;
+}
+
 
 

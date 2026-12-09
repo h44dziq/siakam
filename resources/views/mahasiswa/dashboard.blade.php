@@ -30,26 +30,28 @@
     </div>
 </div>
 
-<div class="stat-cards">
-    <div class="stat-card">
-        <span>Total laporan</span>
-        <b>{{ $stats['total'] }}</b>
+<div class="stat-hero">
+    <div class="stat-hero-total">
+        <span class="stat-hero-label">Total laporan</span>
+        <b class="stat-hero-value">{{ $stats['total'] }}</b>
         <small>Semua yang Anda kirim</small>
     </div>
-    <div class="stat-card">
-        <span>Menunggu</span>
-        <b class="is-warn">{{ $stats['reported'] }}</b>
-        <small>Belum diverifikasi</small>
-    </div>
-    <div class="stat-card">
-        <span>Diproses</span>
-        <b class="is-info">{{ $stats['in_progress'] }}</b>
-        <small>Sedang ditangani</small>
-    </div>
-    <div class="stat-card">
-        <span>Selesai</span>
-        <b class="is-success">{{ $stats['resolved'] }}</b>
-        <small>Sudah tuntas</small>
+    <div class="stat-hero-grid">
+        <div class="stat-mini is-warn">
+            <span>Menunggu</span>
+            <b>{{ $stats['reported'] }}</b>
+            <small>Belum diverifikasi</small>
+        </div>
+        <div class="stat-mini is-info">
+            <span>Diproses</span>
+            <b>{{ $stats['in_progress'] }}</b>
+            <small>Sedang ditangani</small>
+        </div>
+        <div class="stat-mini is-success">
+            <span>Selesai</span>
+            <b>{{ $stats['resolved'] }}</b>
+            <small>Sudah tuntas</small>
+        </div>
     </div>
 </div>
 
