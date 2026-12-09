@@ -3,8 +3,6 @@
 Sistem Informasi Pelaporan Fasilitas Kampus (FIK UPN Veteran Jakarta).
 Dibangun dengan Laravel + Blade, tanpa Breeze, Livewire, atau React.
 
-**Live:** https://siakam.up.railway.app
-
 ## Stack
 
 - PHP 8.4+, Laravel 13, MySQL
@@ -35,23 +33,21 @@ Untuk pengembangan frontend, jalankan `npm run dev` di terminal terpisah.
 `.env.example` memakai SQLite. Untuk MySQL, ubah `DB_CONNECTION=mysql` beserta
 `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD`.
 
-## Deploy ke Railway (MySQL)
+## Deploy ke Vercel (TiDB Cloud)
 
-Repository sudah menyertakan `Dockerfile`, `docker/`, dan `railway.json`, sehingga
-Railway dapat membangun image produksi (Nginx + PHP-FPM + aset Vite) tanpa
-konfigurasi tambahan.
+Aplikasi berjalan sebagai PHP serverless function (`api/index.php`) dengan database
+MySQL TiDB Cloud Serverless. Konfigurasi deploy ada di `vercel.json`.
 
-1. Push repository ke GitHub, lalu di Railway pilih **New Project → Deploy from
-   GitHub repo** dan pilih repository ini (branch `main`).
-2. Di project yang sama, pilih **New → Database → MySQL**.
-3. Buka service aplikasi → **Variables → Raw Editor**, lalu isi:
+1. Import repository di Vercel (**Add New → Project**, branch `main`). Framework
+   biarkan **Other**; build dan output sudah diatur `vercel.json`.
+2. Isi **Environment Variables**:
 
    ```env
    APP_NAME=SIAKAM
    APP_ENV=production
    APP_DEBUG=false
    APP_KEY=base64:...            # hasil `php artisan key:generate --show`
-   APP_URL=https://domain-anda   # isi setelah domain dibuat
+   APP_URL=https://domain-anda   # domain dari Vercel
    APP_LOCALE=id
    APP_TIMEZONE=Asia/Jakarta
    CAMPUS_EMAIL_DOMAIN=mahasiswa.upnvj.ac.id
@@ -60,43 +56,37 @@ konfigurasi tambahan.
    LOG_LEVEL=warning
 
    DB_CONNECTION=mysql
-   DB_HOST=${{MySQL.MYSQLHOST}}
-   DB_PORT=${{MySQL.MYSQLPORT}}
-   DB_DATABASE=${{MySQL.MYSQLDATABASE}}
-   DB_USERNAME=${{MySQL.MYSQLUSER}}
-   DB_PASSWORD=${{MySQL.MYSQLPASSWORD}}
+   DB_HOST=gateway01.ap-southeast-1.prod.aws.tidbcloud.com
+   DB_PORT=4000
+   DB_DATABASE=siakam
+   DB_USERNAME=...
+   DB_PASSWORD=...
+   MYSQL_ATTR_SSL_CA=/etc/pki/tls/certs/ca-bundle.crt
 
    SESSION_DRIVER=database
    SESSION_LIFETIME=120
    CACHE_STORE=database
    QUEUE_CONNECTION=database
-   FILESYSTEM_DISK=local
-
-   SEED_DEMO_DATA=true
    ```
 
-   Sesuaikan `MySQL` dengan nama service database bila berbeda.
+3. Jalankan migrasi sekali dari lokal: arahkan `.env` ke TiDB, lalu
+   `php artisan migrate --force` (tambahkan `php artisan db:seed --force` bila
+   butuh data demo). Kembalikan `.env` ke database lokal setelah selesai.
+4. Deploy. Setiap `git push` ke `main` otomatis menjalankan `npm run build` dan
+   menerbitkan ulang function PHP.
 
-4. **Volume** (penting): tambahkan volume pada service aplikasi dengan mount path
-   `/var/www/html/storage/app`. Tanpa volume, foto bukti hilang setiap redeploy.
-5. **Networking → Generate Domain**, lalu salin URL `https://...up.railway.app`
-   ke variabel `APP_URL` dan redeploy.
-6. Deploy pertama akan menjalankan migrasi dan mengisi data demo. Setelah berhasil,
-   ubah `SEED_DEMO_DATA` menjadi `false` agar seeder tidak dijalankan lagi.
+Catatan Vercel:
 
-Untuk update berikutnya dari terminal: `railway up --service app` (setelah
-`railway login` dan `railway link`).
-
-Container otomatis menjalankan `php artisan migrate --force`, `storage:link`,
-`config:cache`, dan `view:cache` setiap start. Log aplikasi muncul di
-**Deploy Logs** karena `LOG_CHANNEL=stderr`. Healthcheck memakai `/up`.
-
-Catatan produksi:
-
+- Runtime `vercel-php@0.8.0` memakai **PHP 8.4** (cocok dengan Laravel 13).
+- `MYSQL_ATTR_SSL_CA` memakai CA bawaan Amazon Linux 2023
+  (`/etc/pki/tls/certs/ca-bundle.crt`). Bila koneksi TiDB ditolak, coba
+  `/etc/ssl/certs/ca-certificates.crt`.
+- Filesystem Vercel read-only. `api/index.php` mengarahkan storage Laravel ke
+  `/tmp`, sehingga **foto bukti tidak tersimpan permanen**; gunakan object storage
+  (S3/R2) untuk produksi.
 - Ganti atau hapus akun demo (password semuanya `password`) sebelum dipakai publik.
-- Jangan commit `.env`; seluruh konfigurasi produksi cukup lewat Variables Railway.
-- Untuk memindahkan data lokal, ekspor dengan `mysqldump` lalu impor ke MySQL
-  Railway melalui `railway connect MySQL` atau public network database.
+- Jangan commit `.env`; seluruh konfigurasi produksi cukup lewat Environment
+  Variables Vercel.
 
 ## Peran dan halaman
 

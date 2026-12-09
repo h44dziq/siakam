@@ -1,0 +1,10 @@
+/public/index.php
+/public/.htaccess
+/public/storage
+
+/vendor
+/node_modules
+/tests
+/phpunit.xml
+/.env
+/.env.*
