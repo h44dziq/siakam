@@ -48,6 +48,8 @@
     </div>
 </div>
 
+<x-user-stats :counts="$userCounts" title="Pengguna aktif" class="u-mt-20" />
+
 <div class="status-tabs u-mt-20" role="navigation" aria-label="Filter status laporan">
     <a class="status-tab {{ $activeStatus === '' ? 'on' : '' }}"
        href="{{ route('admin.laporan.index', $tabBase) }}">

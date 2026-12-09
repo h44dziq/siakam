@@ -7,6 +7,7 @@ use App\Models\Building;
 use App\Models\Category;
 use App\Models\Report;
 use App\Models\Room;
+use App\Models\User;
 use App\Support\ReportCsv;
 use App\Support\ReportStats;
 use Illuminate\Http\Request;
@@ -36,8 +37,13 @@ class ReportController extends Controller
             ->with(['room.building', 'category', 'user'])
             ->paginate(15)->withQueryString();
 
+        $userCounts = User::selectRaw('role, count(*) as total')
+            ->where('is_active', true)
+            ->groupBy('role')
+            ->pluck('total', 'role');
+
         return view('admin.reports', $this->filterData() + compact(
-            'reports', 'f', 'stats', 'completion', 'summaryFilters'
+            'reports', 'f', 'stats', 'completion', 'summaryFilters', 'userCounts'
         ));
     }
 

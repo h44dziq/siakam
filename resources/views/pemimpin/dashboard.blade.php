@@ -53,48 +53,7 @@
     </div>
 </div>
 
-@php
-    $mahasiswaCount = $userCounts['mahasiswa'] ?? 0;
-    $adminCount = $userCounts['admin'] ?? 0;
-    $pemimpinCount = $userCounts['pemimpin'] ?? 0;
-    $totalUsers = $mahasiswaCount + $adminCount + $pemimpinCount;
-@endphp
-
-@if ($totalUsers > 0)
-<div class="card u-mt-20">
-    <div class="card-head">
-        <div>
-            <h3 class="card-title">Pengguna aktif</h3>
-            <p class="card-sub">Jumlah akun aktif per peran pada sistem.</p>
-        </div>
-        <span class="count-pill">{{ $totalUsers }} total</span>
-    </div>
-    <div class="card-body">
-        <div class="stat-cards">
-            <div class="stat-card">
-                <span>Mahasiswa</span>
-                <b class="is-info">{{ $mahasiswaCount }}</b>
-                <small>pelapor</small>
-            </div>
-            <div class="stat-card">
-                <span>Admin</span>
-                <b class="is-warn">{{ $adminCount }}</b>
-                <small>petugas & verifikator</small>
-            </div>
-            <div class="stat-card">
-                <span>Pemimpin</span>
-                <b class="is-success">{{ $pemimpinCount }}</b>
-                <small>pengawas</small>
-            </div>
-            <div class="stat-card">
-                <span>Total</span>
-                <b class="is-total">{{ $mahasiswaCount + $pemimpinCount + $adminCount }}</b>
-                <small>Total pengguna</small>
-            </div>
-        </div>
-    </div>
-</div>
-@endif
+<x-user-stats :counts="$userCounts" class="u-mt-20" />
 
 <div class="split-wide dash-equal u-mt-20">
     <div class="card">
