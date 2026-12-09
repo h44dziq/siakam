@@ -1,5 +1,0 @@
-kind: wasmer.io/App.v0
-name: siakam
-package: .
-scaling:
-  mode: single_concurrency
