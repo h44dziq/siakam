@@ -70,8 +70,8 @@
                     text="Tidak ada laporan masuk pada tahun {{ $year }}." icon="chart" />
             @else
                 <x-chart-area :labels="$trend['labels']" :series="[
-                    ['name' => 'Laporan masuk', 'color' => '#2f7d57', 'data' => $trend['incoming']],
-                    ['name' => 'Laporan selesai', 'color' => '#7fb99a', 'data' => $trend['resolved']],
+                    ['name' => 'Laporan masuk', 'color' => '#4b7052', 'data' => $trend['incoming']],
+                    ['name' => 'Laporan selesai', 'color' => '#a9c194', 'data' => $trend['resolved']],
                 ]" :height="250" />
             @endif
         </div>
@@ -90,9 +90,9 @@
                     text="Distribusi status belum bisa dihitung pada tahun {{ $year }}." icon="inbox" />
             @else
                 <x-chart-donut :data="[
-                    ['label' => 'Dilaporkan', 'value' => $stats['reported'], 'color' => '#b86f10'],
-                    ['label' => 'Diproses', 'value' => $stats['in_progress'], 'color' => '#4f74e3'],
-                    ['label' => 'Selesai', 'value' => $stats['resolved'], 'color' => '#2f9468'],
+                    ['label' => 'Dilaporkan', 'value' => $stats['reported'], 'color' => '#a9761c'],
+                    ['label' => 'Diproses', 'value' => $stats['in_progress'], 'color' => '#5570c4'],
+                    ['label' => 'Selesai', 'value' => $stats['resolved'], 'color' => '#3f7a58'],
                 ]" :center="$stats['total']" label="Laporan" />
             @endif
         </div>

@@ -85,8 +85,8 @@
             </div>
             <div class="card-body">
                 <x-chart-area :labels="$d['labels']" :series="[
-                    ['name' => 'Aktual', 'color' => '#2f7d57', 'data' => $d['actual']],
-                    ['name' => 'Prediksi', 'color' => '#b86f10', 'data' => $d['predicted']],
+                    ['name' => 'Aktual', 'color' => '#4b7052', 'data' => $d['actual']],
+                    ['name' => 'Prediksi', 'color' => '#a9761c', 'data' => $d['predicted']],
                 ]" :height="270" />
             </div>
         </div>
