@@ -53,8 +53,6 @@
     </div>
 </div>
 
-<x-user-stats :counts="$userCounts" class="u-mt-20" />
-
 <div class="split-wide dash-equal u-mt-20">
     <div class="card">
         <div class="card-head">
@@ -133,5 +131,6 @@
             @endif
         </div>
     </div>
-</div>
+</div><x-user-stats :counts="$userCounts" class="u-mt-20" />
+
 @endsection

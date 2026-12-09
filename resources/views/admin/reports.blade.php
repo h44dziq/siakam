@@ -48,8 +48,6 @@
     </div>
 </div>
 
-<x-user-stats :counts="$userCounts" title="Pengguna aktif" class="u-mt-20" />
-
 <div class="status-tabs u-mt-20" role="navigation" aria-label="Filter status laporan">
     <a class="status-tab {{ $activeStatus === '' ? 'on' : '' }}"
        href="{{ route('admin.laporan.index', $tabBase) }}">
@@ -133,7 +131,7 @@
 <div class="toolbar">
     <div class="toolbar-line">
         <strong class="list-count">{{ $reports->total() }} laporan</strong>
-        <span class="muted small">ditampilkan</span>
+        <span class="muted small">sesuai filter</span>
         @if ($stats['reported'] > 0)
             <a class="badge badge-warn" href="{{ route('admin.laporan.index', array_merge($tabBase, ['status' => 'reported'])) }}">
                 <i class="dot"></i> {{ $stats['reported'] }} perlu verifikasi
@@ -198,6 +196,8 @@
         {{ $reports->links() }}
     @endif
 </div>
+
+<x-user-stats :counts="$userCounts" title="Pengguna aktif" class="u-mt-20" />
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {

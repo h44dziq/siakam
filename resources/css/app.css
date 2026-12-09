@@ -4463,6 +4463,10 @@ input[type="file"]::file-selector-button {
     --track: #ececef;
     --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
     --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --elev-1: 0 1px 2px rgba(16, 24, 20, 0.04), 0 1px 3px rgba(16, 24, 20, 0.03);
+    --elev-2: 0 2px 4px rgba(16, 24, 20, 0.04), 0 6px 16px -8px rgba(16, 24, 20, 0.1);
+    --elev-3: 0 10px 28px -12px rgba(16, 24, 20, 0.18), 0 2px 6px rgba(16, 24, 20, 0.05);
+    --elev-4: 0 24px 60px -20px rgba(16, 24, 20, 0.28);
     --content-max: 1240px;
     --gap: 18px;
     --control-h: 46px;
@@ -4519,7 +4523,7 @@ a:hover {
     border: 1px solid var(--line);
     border-radius: 22px;
     padding: 16px;
-    box-shadow: none;
+    box-shadow: var(--elev-2);
 }
 
 .sidebar-head {
@@ -4566,7 +4570,7 @@ a:hover {
     border-color: transparent;
     color: var(--ink);
     font-weight: 600;
-    box-shadow: none;
+    box-shadow: var(--elev-2);
 }
 
 .side-link .side-icon {
@@ -4590,7 +4594,7 @@ a:hover {
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 10px;
-    box-shadow: var(--shadow-soft);
+    box-shadow: var(--elev-3);
 }
 
 .sidebar .account-btn {
@@ -4617,7 +4621,7 @@ a:hover {
     border-radius: 14px;
     border: 1px solid var(--line);
     background: var(--surface);
-    box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.3);
+    box-shadow: var(--elev-4);
 }
 
 .sidebar .account-meta b {
@@ -4688,7 +4692,7 @@ a:hover {
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 20px;
-    box-shadow: var(--shadow-card);
+    box-shadow: var(--elev-1);
 }
 
 .card {
@@ -4708,8 +4712,9 @@ a:hover {
     border-color: var(--line);
 }
 
-/* ---- Statistik: kartu putih bersih, angka besar ---- */
+/* ---- Statistik: kartu Total jadi fokus, sisanya lebih kecil ---- */
 .stat-cards {
+    grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr));
     gap: 14px;
 }
 
@@ -4720,7 +4725,12 @@ a:hover {
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 20px;
-    box-shadow: none;
+    box-shadow: var(--elev-1);
+}
+
+.stat-cards > .stat-card:first-child {
+    padding: 24px 26px 26px;
+    box-shadow: var(--elev-2);
 }
 
 .stat-cards > .stat-card::before,
@@ -4764,7 +4774,39 @@ a:hover {
 .stat-card small {
     margin-top: 6px;
     font-size: 12.5px;
-    color: #86868b;
+    color: #6e6e73;
+}
+
+.stat-cards > .stat-card:first-child span {
+    font-size: 13.5px;
+}
+
+.stat-cards > .stat-card:first-child b {
+    font-size: clamp(44px, 3.6vw, 56px);
+}
+
+.stat-cards > .stat-card:not(:first-child) b {
+    font-size: clamp(30px, 2.3vw, 36px);
+}
+
+@media (max-width: 1180px) {
+    .stat-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stat-cards > .stat-card:first-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 560px) {
+    .stat-cards {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stat-cards > .stat-card:first-child {
+        grid-column: auto;
+    }
 }
 
 /* Panel pengguna aktif */
@@ -4772,28 +4814,27 @@ a:hover {
 .user-stat.tone-info,
 .user-stat.tone-warn,
 .user-stat.tone-success {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px;
     background: var(--surface-2);
     border: 1px solid var(--line);
     border-radius: 16px;
-    box-shadow: none;
-}
-
-.user-stat-icon,
-.user-stat.tone-info .user-stat-icon,
-.user-stat.tone-warn .user-stat-icon,
-.user-stat.tone-success .user-stat-icon {
-    border-radius: 10px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    color: var(--ink-2);
-    box-shadow: none;
+    box-shadow: var(--elev-1);
 }
 
 .user-stat-label {
-    font-size: 11.5px;
-    font-weight: 500;
+    font-size: 13px;
+    font-weight: 600;
     letter-spacing: 0;
     text-transform: none;
+    color: var(--ink);
+}
+
+.user-stat-hint {
+    font-size: 12px;
     color: var(--muted);
 }
 
@@ -4810,12 +4851,7 @@ a:hover {
 .user-stat.is-total {
     background: var(--ink);
     border-color: var(--ink);
-}
-
-.user-stat.is-total .user-stat-icon {
-    background: rgba(255, 255, 255, 0.14);
-    border-color: transparent;
-    color: #fff;
+    box-shadow: var(--elev-2);
 }
 
 .user-stat.is-total .user-stat-label,
@@ -4836,7 +4872,7 @@ a:hover {
     padding: 12px 14px;
     background: transparent;
     border-bottom: 1px solid var(--line);
-    color: #86868b;
+    color: #6e6e73;
     font-size: 12px;
     font-weight: 500;
     letter-spacing: 0;
@@ -4846,12 +4882,17 @@ a:hover {
 .table td {
     padding: 16px 14px;
     border-bottom: 1px solid #f0f0f3;
+    transition: background-color 0.15s ease;
 }
 
 .table tbody tr:hover td,
 .table tbody tr:hover td:first-child,
 .table tbody tr:hover td:last-child {
     background: var(--surface-2);
+}
+
+.table tbody tr[data-href]:hover td:first-child {
+    box-shadow: inset 2px 0 0 var(--accent);
 }
 
 .cell-title {
@@ -4923,25 +4964,36 @@ a:hover {
     font-size: 14px;
     font-weight: 500;
     letter-spacing: -0.01em;
-    box-shadow: none;
+    box-shadow: var(--elev-1);
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease,
+        box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .btn:hover {
     background: var(--surface-2);
     border-color: #c7c7cc;
     color: var(--ink);
+    box-shadow: var(--elev-2);
+    transform: translateY(-1px);
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow: var(--elev-1);
 }
 
 .btn-primary {
     background: var(--ink);
     border-color: var(--ink);
     color: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16), 0 8px 18px -12px rgba(0, 0, 0, 0.5);
 }
 
 .btn-primary:hover {
     background: #000;
     border-color: #000;
     color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.16), 0 12px 24px -12px rgba(0, 0, 0, 0.5);
 }
 
 .btn-soft {
@@ -5006,7 +5058,7 @@ textarea {
 
 input::placeholder,
 textarea::placeholder {
-    color: #a1a1a6;
+    color: #86868b;
 }
 
 select {
@@ -5080,6 +5132,10 @@ input[type="file"]::file-selector-button {
     background: #ececef;
     border: 0;
     border-radius: 12px;
+    box-shadow: var(--elev-1);
+    position: sticky;
+    top: 12px;
+    z-index: 20;
 }
 
 .tab,
@@ -5090,6 +5146,7 @@ input[type="file"]::file-selector-button {
     font-size: 13px;
     font-weight: 500;
     color: var(--muted);
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.2s ease;
 }
 
 .tab:hover,
@@ -5103,14 +5160,14 @@ input[type="file"]::file-selector-button {
     border-color: transparent;
     color: var(--ink);
     font-weight: 600;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.02);
+    box-shadow: var(--elev-2);
 }
 
 .status-tab span {
     margin-left: 6px;
     font-size: 11.5px;
     font-weight: 500;
-    color: #86868b;
+    color: #6e6e73;
 }
 
 .status-tab.on span {
@@ -5181,9 +5238,27 @@ input[type="file"]::file-selector-button {
     font-weight: 600;
 }
 
+/* ---- Filter 5 kolom di desktop: 2 baris rapat ---- */
+@media (min-width: 1200px) {
+    .filters-grid .filter-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 12px 14px;
+    }
+
+    .filters-grid .filter-grid > .field:first-child {
+        grid-column: span 2;
+    }
+
+    .filters-grid .filter-actions {
+        grid-column: auto;
+        justify-content: flex-end;
+        margin-top: 0;
+    }
+}
+
 /* ---- Pagination ---- */
 .pager {
-    gap: 4px;
+    gap: 6px;
 }
 
 .pager-btn,
@@ -5197,18 +5272,23 @@ input[type="file"]::file-selector-button {
     color: var(--ink-2);
     font-size: 13px;
     font-weight: 500;
+    box-shadow: var(--elev-1);
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .pager-btn:hover,
 .pager-num:hover {
     background: var(--surface-3);
     color: var(--ink);
+    box-shadow: var(--elev-2);
+    transform: translateY(-1px);
 }
 
 .pager-num.is-current {
     background: var(--ink);
     border-color: var(--ink);
     color: #fff;
+    box-shadow: var(--elev-2);
 }
 
 .pager-btn.is-disabled {
@@ -5239,7 +5319,7 @@ input[type="file"]::file-selector-button {
 
 /* ---- Grafik ---- */
 .chart-axis {
-    fill: #86868b;
+    fill: #6e6e73;
 }
 
 .chart-grid {
@@ -5267,7 +5347,7 @@ input[type="file"]::file-selector-button {
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 20px;
-    box-shadow: none;
+    box-shadow: var(--elev-1);
 }
 
 .footer-kicker {
@@ -5281,7 +5361,7 @@ input[type="file"]::file-selector-button {
 }
 
 .app-foot {
-    color: #86868b;
+    color: #6e6e73;
     font-size: 12px;
 }
 
@@ -5295,7 +5375,11 @@ input[type="file"]::file-selector-button {
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 24px;
-    box-shadow: none;
+    box-shadow: var(--elev-3);
+}
+
+.auth-copy {
+    margin: auto 0;
 }
 
 .auth-visual {
@@ -5369,6 +5453,64 @@ input[type="file"]::file-selector-button {
 
 .auth-switch a {
     color: var(--accent-strong);
+}
+
+/* ---- Kartu interaktif, detail actions, focus ring, mobile touch target ---- */
+.report-card {
+    box-shadow: var(--elev-1);
+    transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.15s ease;
+}
+
+.report-card:hover {
+    box-shadow: var(--elev-3);
+    transform: translateY(-2px);
+}
+
+.page-actions .action-group {
+    gap: 14px;
+}
+
+.tab:focus-visible,
+.status-tab:focus-visible,
+.badge:focus-visible,
+.report-card:focus-visible,
+.pager-btn:focus-visible,
+.pager-num:focus-visible,
+.side-link:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+    .pager-btn,
+    .pager-num {
+        height: 44px;
+        min-width: 44px;
+    }
+
+    .btn-sm {
+        height: 40px;
+        padding: 0 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn,
+    .tab,
+    .status-tab,
+    .pager-btn,
+    .pager-num,
+    .report-card,
+    .table td {
+        transition: none;
+    }
+
+    .btn:hover,
+    .pager-btn:hover,
+    .pager-num:hover,
+    .report-card:hover {
+        transform: none;
+    }
 }
 
 

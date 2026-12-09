@@ -11,9 +11,9 @@
     $total = $mahasiswa + $admin + $pemimpin;
 
     $items = [
-        ['label' => 'Mahasiswa', 'hint' => 'Pelapor', 'value' => $mahasiswa, 'tone' => 'info', 'icon' => 'users'],
-        ['label' => 'Admin', 'hint' => 'Petugas & verifikator', 'value' => $admin, 'tone' => 'warn', 'icon' => 'shield'],
-        ['label' => 'Pemimpin', 'hint' => 'Pengawas', 'value' => $pemimpin, 'tone' => 'success', 'icon' => 'chart'],
+        ['label' => 'Mahasiswa', 'hint' => 'Pelapor', 'value' => $mahasiswa, 'tone' => 'info'],
+        ['label' => 'Admin', 'hint' => 'Petugas & verifikator', 'value' => $admin, 'tone' => 'warn'],
+        ['label' => 'Pemimpin', 'hint' => 'Pengawas', 'value' => $pemimpin, 'tone' => 'success'],
     ];
 @endphp
 
@@ -30,7 +30,6 @@
             <div class="user-stats">
                 @foreach ($items as $item)
                     <div class="user-stat tone-{{ $item['tone'] }}">
-                        <span class="user-stat-icon"><x-icon :name="$item['icon']" :size="18" /></span>
                         <span class="user-stat-body">
                             <span class="user-stat-label">{{ $item['label'] }}</span>
                             <span class="user-stat-hint">{{ $item['hint'] }}</span>
@@ -40,7 +39,6 @@
                 @endforeach
 
                 <div class="user-stat is-total">
-                    <span class="user-stat-icon"><x-icon name="activity" :size="18" /></span>
                     <span class="user-stat-body">
                         <span class="user-stat-label">Total</span>
                         <span class="user-stat-hint">Seluruh pengguna</span>
