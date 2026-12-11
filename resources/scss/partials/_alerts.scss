@@ -1,0 +1,21 @@
+// ==========================================================================
+// Alert: komponen Bootstrap + status proyek
+// ==========================================================================
+
+.alert ul {
+    margin: 0;
+    padding-left: 16px;
+    list-style: disc;
+}
+
+.alert-ok {
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+    border-left: 3px solid var(--green);
+}
+
+.alert-err {
+    color: var(--red);
+    background: var(--red-soft);
+    border-left: 3px solid var(--red);
+}

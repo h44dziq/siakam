@@ -1,0 +1,82 @@
+// ==========================================================================
+// Tipografi halaman
+// ==========================================================================
+
+.kicker {
+    display: inline-block;
+    color: var(--accent);
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.kicker-block {
+    display: block;
+    margin-top: 8px;
+}
+
+.page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 4px 0 0;
+    margin-bottom: 20px;
+    border: 0;
+}
+
+.page-title {
+    margin-top: 6px;
+    font-family: var(--heading);
+    font-size: clamp(32px, 3vw, 38px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+}
+
+.page-sub {
+    max-width: 720px;
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.page-actions form {
+    display: flex;
+}
+
+.action-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.card-title {
+    margin-bottom: 0;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0;
+}
+
+.card-sub {
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.text-16 {
+    font-size: 16px;
+}

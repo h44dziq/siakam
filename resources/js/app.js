@@ -1,4 +1,25 @@
 // SIAKAM — interaksi UI ringan tanpa framework.
+// Plugin Bootstrap dimuat sesuai kebutuhan (code-split), bukan seluruh bundle.
+let modalReady = false;
+const loadModal = () =>
+    import('bootstrap/js/dist/modal').then(({ default: Modal }) => {
+        modalReady = true;
+        return Modal;
+    });
+
+const openModal = (el) => {
+    if (!el) return;
+    loadModal().then((Modal) => Modal.getOrCreateInstance(el).show());
+};
+
+// Buka modal lewat atribut data-bs-* tanpa menunggu plugin selesai dimuat.
+document.addEventListener('click', (e) => {
+    if (modalReady) return;
+    const trigger = e.target.closest('[data-bs-toggle="modal"]');
+    if (!trigger) return;
+    e.preventDefault();
+    openModal(document.querySelector(trigger.dataset.bsTarget));
+});
 
 // Navigasi sidebar: drawer di layar kecil, rail di tablet, tetap di desktop.
 const app = document.querySelector('[data-app]');
@@ -130,14 +151,19 @@ document.querySelectorAll('[data-edit]').forEach((btn) =>
         if (!dlg) return;
         const form = dlg.querySelector('form');
         form.action = btn.dataset.action;
+        setField(form, 'user_id', btn.dataset.id);
         setField(form, 'name', btn.dataset.name);
         setField(form, 'email', btn.dataset.email);
         setField(form, 'is_active', btn.dataset.active);
         setField(form, 'password', '');
         setField(form, 'password_confirmation', '');
-        dlg.showModal();
+        if (dlg.classList.contains('modal')) openModal(dlg);
+        else dlg.showModal();
     })
 );
+
+// Buka kembali modal Bootstrap yang gagal validasi agar pesan error terlihat.
+document.querySelectorAll('.modal[data-auto-open]').forEach(openModal);
 
 // Dropdown ruangan mengikuti gedung yang dipilih
 const building = document.querySelector('[data-building]');

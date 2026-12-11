@@ -3,4 +3,4 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <title>@yield('title', 'SIAKAM') · SIAKAM</title>
 <meta name="description" content="SIAKAM — Sistem Informasi Pelaporan Fasilitas Kampus.">
-@vite(['resources/css/app.css', 'resources/js/app.js'])
+@vite(['resources/scss/app.scss', 'resources/js/app.js'])

@@ -1,0 +1,65 @@
+// ==========================================================================
+// Kartu & tata letak panel
+// .card/.card-body memakai komponen Bootstrap; di sini hanya aksen proyek.
+// ==========================================================================
+
+.card {
+    min-width: 0;
+    box-shadow: var(--shadow-card);
+}
+
+.card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 1.5rem 1.5rem 0.25rem;
+}
+
+.card-body {
+    padding-top: 0.75rem;
+}
+
+.card-foot {
+    padding: 0 1.5rem 1.5rem;
+}
+
+.card-clip {
+    overflow: hidden;
+}
+
+.card-soft {
+    background: #eef7f1;
+}
+
+.card > .table-wrap,
+.card > .table-responsive {
+    margin: 0 1.5rem 1.5rem;
+}
+
+.card > .pagination {
+    margin: 0 1.5rem 1.5rem;
+}
+
+.dash-equal {
+    align-items: stretch;
+}
+
+.dash-equal > .card {
+    display: flex;
+    flex-direction: column;
+}
+
+.dash-equal > .card > .card-body {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+}
+
+.dash-equal > .card > .card-body > * {
+    flex: 1 1 auto;
+}
+
+.dash-equal .donut-chart {
+    justify-content: center;
+}

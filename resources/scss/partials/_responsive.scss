@@ -1,0 +1,359 @@
+// ==========================================================================
+// Responsif
+// ==========================================================================
+
+@media (max-width: 1180px) {
+    .split,
+    .split-wide {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 38px;
+    }
+
+    .split-side {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stat-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-identity {
+        grid-column: span 2;
+    }
+
+    .topbar-inner {
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+}
+
+@media (max-width: 1080px) {
+    .user-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1100px) {
+    .auth-form {
+        flex-basis: 440px;
+    }
+}
+
+@media (max-width: 900px) {
+    .auth {
+        flex-direction: column;
+        gap: 16px;
+        padding: 16px;
+    }
+
+    .auth-form {
+        flex: none;
+        padding: 32px 24px;
+    }
+
+    .auth-visual {
+        flex: none;
+    }
+
+    .auth-visual::after {
+        right: -80px;
+        bottom: -100px;
+        width: 300px;
+        height: 300px;
+    }
+}
+
+@media (max-width: 860px) {
+    .app {
+        display: block;
+        height: auto;
+        min-height: 100vh;
+        padding: 0;
+        overflow: visible;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 60;
+        width: min(84vw, 300px);
+        height: 100dvh;
+        box-shadow: var(--shadow-drawer);
+        border-radius: 0 24px 24px 0;
+        visibility: hidden;
+        transform: translateX(-100%);
+        transition:
+            transform 0.22s ease,
+            visibility 0.22s;
+    }
+
+    .app.nav-open .sidebar {
+        visibility: visible;
+        transform: none;
+    }
+
+    .sidebar-scrim {
+        position: fixed;
+        inset: 0;
+        z-index: 55;
+        display: block;
+        background: var(--scrim);
+        opacity: 0;
+        visibility: hidden;
+        transition:
+            opacity 0.18s ease,
+            visibility 0.18s;
+    }
+
+    .app.nav-open .sidebar-scrim {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .sidebar-close,
+    .nav-toggle {
+        display: grid;
+    }
+
+    .side-collapse {
+        display: none;
+    }
+
+    body.nav-lock {
+        overflow: hidden;
+    }
+
+    .shell {
+        height: auto;
+        overflow: visible;
+        padding: 0;
+    }
+
+    .topbar {
+        display: block;
+    }
+
+    .topbar-inner {
+        padding: 0 16px;
+    }
+
+    .page {
+        padding: 26px 16px 52px;
+    }
+
+    .filters-grid .filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .topbar-context,
+    .topbar-date {
+        display: none;
+    }
+
+    .account-meta b {
+        max-width: 120px;
+    }
+
+    .topbar-meta {
+        gap: 8px;
+    }
+
+    .page {
+        padding: 24px 16px 46px;
+    }
+
+    .page-head {
+        align-items: flex-start;
+        padding-bottom: 18px;
+        margin-bottom: 24px;
+    }
+
+    .page-title {
+        font-size: 29px;
+    }
+
+    .page-actions {
+        width: 100%;
+    }
+
+    .page-actions .btn {
+        flex: 1 1 auto;
+    }
+
+    .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .filters {
+        padding: 16px 20px;
+    }
+
+    .filter-grid {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-grid .field,
+    .filter-grid .field.grow {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+
+    .filter-actions {
+        justify-content: flex-start;
+    }
+
+    .facts {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .donut-chart {
+        justify-content: flex-start;
+    }
+
+    .hide-sm {
+        display: none;
+    }
+
+    .report-card {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .report-card-side {
+        justify-content: space-between;
+    }
+
+    .report-search {
+        flex-basis: 100%;
+        margin-left: 0;
+    }
+
+    .footer-main,
+    .site-footer.is-compact .footer-main {
+        gap: 26px 20px;
+        padding: 34px 16px 28px;
+    }
+
+    .footer-identity {
+        grid-column: span 2;
+    }
+
+    .footer-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 3px 20px;
+    }
+
+    .footer-base,
+    .site-footer.is-compact .footer-base {
+        flex-direction: column;
+        gap: 4px;
+        padding: 13px 16px;
+    }
+
+    .auth {
+        gap: 16px;
+        padding: 16px;
+    }
+
+    .auth-visual {
+        gap: 22px;
+        padding: 28px 22px;
+    }
+
+    .auth-copy {
+        margin-top: 4px;
+    }
+
+    .auth-copy h1 {
+        font-size: clamp(30px, 8vw, 40px);
+    }
+
+    .auth-form {
+        flex: none;
+        padding: 34px 18px 48px;
+    }
+}
+
+@media (max-width: 560px) {
+    .filters-grid .filter-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .user-stats {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 460px) {
+    .account-meta b {
+        max-width: 96px;
+    }
+
+    .stepper {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .step {
+        padding-top: 7px;
+    }
+
+    .page-actions .btn {
+        flex: 1 1 100%;
+    }
+
+    .stat-cards {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .footer-main,
+    .site-footer.is-compact .footer-main {
+        gap: 22px 18px;
+        padding: 28px 16px 24px;
+    }
+
+    .footer-identity {
+        grid-column: span 2;
+    }
+
+    .footer-note {
+        font-size: 11.5px;
+    }
+
+    .footer-col p,
+    .footer-col a,
+    .hours-group p {
+        font-size: 12px;
+    }
+
+    .footer-seal {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+    }
+
+    .footer-base,
+    .site-footer.is-compact .footer-base {
+        padding: 12px 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

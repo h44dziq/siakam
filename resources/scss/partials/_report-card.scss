@@ -1,0 +1,68 @@
+// ==========================================================================
+// Kartu laporan (riwayat mahasiswa)
+// ==========================================================================
+
+.report-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.report-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 14px;
+    align-items: center;
+    padding: 16px 12px;
+    border-bottom: 1px solid var(--line);
+    border-radius: 14px;
+    transition:
+        background 0.12s ease,
+        box-shadow 0.12s ease;
+}
+
+.report-card:last-child {
+    border-bottom: 0;
+}
+
+.report-card:hover {
+    background: var(--surface-3);
+    box-shadow: none;
+}
+
+.report-card-main {
+    min-width: 0;
+}
+
+.report-card-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.report-card-meta {
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.meta-ink {
+    margin-top: 5px;
+    color: var(--ink-2);
+}
+
+.report-card-side {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.report-card-side .when {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 10px;
+    white-space: nowrap;
+}

@@ -1,0 +1,141 @@
+// ==========================================================================
+// SIAKAM — Variabel Bootstrap (di-override sebelum Bootstrap dimuat)
+// Semua kustomisasi komponen Bootstrap dilakukan lewat variabel SCSS ini.
+// ==========================================================================
+
+// Tipografi
+$font-family-sans-serif: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+$font-family-monospace: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+$headings-font-family: "Manrope", "Inter", system-ui, -apple-system, sans-serif;
+$font-size-base: 0.875rem;
+$font-size-sm: 0.8125rem;
+$line-height-base: 1.6;
+$headings-font-weight: 600;
+$headings-margin-bottom: 0;
+$paragraph-margin-bottom: 0;
+$body-color: #15171c;
+$body-bg: #edefea;
+
+// Warna tema
+$primary: #2f7d57;
+$secondary: #7b818b;
+$success: #2f9468;
+$info: #4f74e3;
+$warning: #b86f10;
+$danger: #a33226;
+$light: #fbfbf9;
+$dark: #15171c;
+
+$link-color: #246349;
+$link-hover-color: #2f7d57;
+$link-decoration: none;
+$link-hover-decoration: none;
+
+// Radius & garis
+$border-radius: 0.625rem;
+$border-radius-sm: 0.5rem;
+$border-radius-lg: 0.875rem;
+$border-radius-xl: 1rem;
+$border-radius-xxl: 1.5rem;
+$border-color: #e6e8e3;
+
+// Tombol
+$btn-padding-y: 0.6875rem;
+$btn-padding-x: 1.25rem;
+$btn-font-size: 0.875rem;
+$btn-font-weight: 600;
+$btn-border-radius: 99rem;
+$btn-border-radius-sm: 0.5rem;
+$btn-border-radius-lg: 0.875rem;
+$btn-focus-box-shadow: 0 0 0 0.1875rem rgba(71, 168, 120, 0.18);
+$btn-disabled-opacity: 0.5;
+
+// Form
+$input-padding-y: 0.8125rem;
+$input-padding-x: 1rem;
+$input-font-size: 0.84375rem;
+$input-bg: #f3f4f0;
+$input-color: #15171c;
+$input-border-color: #e6e8e3;
+$input-border-radius: 0.875rem;
+$input-placeholder-color: #7b818b;
+$input-focus-bg: #f3f4f0;
+$input-focus-border-color: #47a878;
+$input-focus-color: #15171c;
+$input-focus-box-shadow: 0 0 0 0.1875rem rgba(71, 168, 120, 0.18);
+$input-disabled-bg: #f3f4f0;
+$input-disabled-color: #7b818b;
+$form-label-margin-bottom: 0.375rem;
+$form-label-font-size: 0.8125rem;
+$form-label-font-weight: 500;
+$form-label-color: #7b818b;
+$form-text-font-size: 0.71875rem;
+$form-text-color: #7b818b;
+$enable-validation-icons: false;
+
+// Tabel
+$table-cell-padding-y: 0.9375rem;
+$table-cell-padding-x: 0.75rem;
+$table-border-color: #e6e8e3;
+$table-hover-bg: #eaebe6;
+$table-th-font-weight: 500;
+$table-color: #15171c;
+$table-bg: transparent;
+
+// Kartu
+$card-border-width: 0;
+$card-border-radius: 1.5rem;
+$card-bg: #fbfbf9;
+$card-spacer-y: 1.5rem;
+$card-spacer-x: 1.5rem;
+$card-cap-padding-y: 1.25rem;
+$card-cap-padding-x: 1.5rem;
+$card-cap-bg: transparent;
+
+// Badge & alert
+$badge-font-size: 0.75rem;
+$badge-font-weight: 600;
+$badge-padding-y: 0.35rem;
+$badge-padding-x: 0.75rem;
+$badge-border-radius: 99rem;
+
+$alert-padding-y: 0.75rem;
+$alert-padding-x: 1rem;
+$alert-border-radius: 0.875rem;
+$alert-border-width: 0;
+$alert-margin-bottom: 1rem;
+
+// Pagination
+$pagination-padding-y: 0.375rem;
+$pagination-padding-x: 0.625rem;
+$pagination-font-size: 0.75rem;
+$pagination-border-radius: 0.625rem;
+$pagination-color: #3c434d;
+$pagination-border-color: transparent;
+$pagination-hover-color: #15171c;
+$pagination-hover-bg: #f3f4f0;
+$pagination-hover-border-color: transparent;
+$pagination-active-bg: #15171c;
+$pagination-active-border-color: #15171c;
+$pagination-disabled-bg: transparent;
+$pagination-disabled-border-color: transparent;
+
+// Modal
+$modal-inner-padding: 1.5rem;
+$modal-content-bg: #fbfbf9;
+$modal-content-border-width: 1px;
+$modal-content-border-color: #d3d6cf;
+$modal-content-border-radius: 1rem;
+$modal-header-border-width: 0;
+$modal-footer-border-width: 0;
+$modal-backdrop-bg: #0a121c;
+$modal-backdrop-opacity: 0.55;
+
+// Fitur Bootstrap yang tidak dipakai (menekan ukuran CSS)
+$enable-dark-mode: false;
+$enable-gradients: false;
+$enable-shadows: false;
+$enable-rfs: false;
+$enable-negative-margins: false;
+$enable-caret: false;
+$enable-smooth-scroll: false;

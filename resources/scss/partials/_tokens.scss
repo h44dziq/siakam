@@ -1,0 +1,76 @@
+// ==========================================================================
+// Design tokens SIAKAM
+// Dipakai oleh partial proyek; warna Bootstrap memakai --bs-*.
+// ==========================================================================
+
+:root {
+    --paper: #edefea;
+    --paper-2: #e6e8e2;
+    --surface: #fbfbf9;
+    --surface-2: #f3f4f0;
+    --surface-3: #eaebe6;
+
+    --ink: #15171c;
+    --ink-2: #3c434d;
+    --muted: #7b818b;
+    --line: #e6e8e3;
+    --line-strong: #d3d6cf;
+
+    --navy: #172536;
+    --navy-2: #1f3247;
+    --navy-3: #2b425b;
+    --on-dark: #f4f1e8;
+    --on-dark-2: #c6ccd4;
+    --on-dark-3: #8e9aa8;
+
+    --accent: #2f7d57;
+    --accent-strong: #246349;
+    --accent-soft: #e3f2e9;
+    --accent-line: #bfe0cd;
+    --accent-bright: #47a878;
+
+    --green: #2f9468;
+    --green-soft: #e2f4ea;
+    --green-line: #bfe3cf;
+    --amber: #b86f10;
+    --amber-soft: #fbebd6;
+    --amber-line: #efd2a4;
+    --blue: #4f74e3;
+    --blue-soft: #e3eafc;
+    --blue-line: #c8d5f8;
+    --red: #a33226;
+    --red-soft: #f8e4df;
+    --red-line: #edc8c0;
+    --gold: #a87a22;
+
+    --r: 10px;
+    --r-lg: 14px;
+    --r-xl: 24px;
+
+    --font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --display: var(--font);
+    --mono: var(--font);
+    --heading: "Manrope", "Inter", system-ui, -apple-system, sans-serif;
+
+    --sidebar-w: 248px;
+    --sidebar-rail: 92px;
+    --content-max: 1320px;
+    --topbar: 58px;
+
+    --scrim: rgba(10, 18, 28, 0.55);
+    --track: #e4e6e0;
+    --shadow-card: 0 10px 30px rgba(20, 23, 31, 0.06);
+    --shadow-drawer: 0 24px 60px -24px rgba(10, 18, 28, 0.55);
+
+    --gap: 20px;
+    --control-h: 46px;
+
+    // Penyelarasan token Bootstrap dengan tema proyek.
+    --bs-body-color: var(--ink);
+    --bs-body-bg: var(--paper);
+    --bs-border-color: var(--line);
+    --bs-secondary-color: var(--muted);
+    --bs-emphasis-color: var(--ink);
+    --bs-link-color: var(--accent-strong);
+    --bs-link-hover-color: var(--accent);
+}
