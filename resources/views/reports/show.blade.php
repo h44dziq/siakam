@@ -21,7 +21,7 @@
         <span class="kicker kicker-block">Laporan / #{{ $report->id }}</span>
         <h2 class="page-title u-mt-4">{{ $report->category->name }}</h2>
         <p class="page-sub">
-            Laporan <span class="id-pill">#{{ $report->id }}</span> · dikirim {{ $report->created_at->translatedFormat('d F Y, H:i') }}
+            Laporan <span class="badge text-bg-secondary">#{{ $report->id }}</span> · dikirim {{ $report->created_at->translatedFormat('d F Y, H:i') }}
         </p>
     </div>
     <div class="page-actions">
@@ -37,15 +37,15 @@
                       data-confirm="Hapus laporan #{{ $report->id }}? Foto bukti dan riwayat penanganannya ikut terhapus.">
                     @csrf
                     @method('DELETE')
-                    <button class="btn btn-danger">Hapus laporan</button>
+                    <x-button variant="danger" type="submit">Hapus laporan</x-button>
                 </form>
             @endif
         </div>
     </div>
 </div>
 
-<div class="detail-grid">
-    <div class="stack">
+<div class="row g-4">
+    <div class="col-12 col-lg-8">
         <div class="card">
             <div class="card-head">
                 <div>
@@ -54,31 +54,39 @@
                 </div>
             </div>
             <div class="card-body">
-                <dl class="facts">
-                    <div><dt>Gedung</dt><dd>{{ $report->room->building->name }}</dd></div>
-                    <div><dt>Ruangan</dt><dd>{{ $report->room->label() }}</dd></div>
-                    <div>
+                <dl class="row g-3">
+                    <div class="col-4"><dt>Gedung</dt></div>
+                    <div class="col-8"><dd>{{ $report->room->building->name }}</dd></div>
+                    <div class="col-4"><dt>Ruangan</dt></div>
+                    <div class="col-8"><dd>{{ $report->room->label() }}</dd></div>
+                    <div class="col-4">
                         <dt>Pelapor</dt>
-                        <dd>{{ $report->user->name }}@if ($report->user->nim) <span class="muted small">({{ $report->user->nim }})</span>@endif</dd>
                     </div>
-                    <div><dt>Jenis masalah</dt><dd>{{ $report->category->name }}</dd></div>
-                    <div><dt>Tanggal laporan</dt><dd>{{ $report->created_at->translatedFormat('d M Y, H:i') }}</dd></div>
-                    <div><dt>Usia laporan</dt><dd>{{ $report->daysOpen() }} hari</dd></div>
+                    <div class="col-8">
+                        <dd>{{ $report->user->name }}@if ($report->user->nim) <span class="text-muted small">({{ $report->user->nim }})</span>@endif</dd>
+                    </div>
+                    <div class="col-4"><dt>Jenis masalah</dt></div>
+                    <div class="col-8"><dd>{{ $report->category->name }}</dd></div>
+                    <div class="col-4"><dt>Tanggal laporan</dt></div>
+                    <div class="col-8"><dd>{{ $report->created_at->translatedFormat('d M Y, H:i') }}</dd></div>
+                    <div class="col-4"><dt>Usia laporan</dt></div>
+                    <div class="col-8"><dd>{{ $report->daysOpen() }} hari</dd></div>
                 </dl>
 
-                <div class="desc">{{ $report->description }}</div>
+                <div class="desc mt-3 p-3 bg-body-tertiary rounded">{{ $report->description }}</div>
 
                 @if ($report->photo_path)
-                    <div class="photo-wrap">
-                        <img class="photo" src="{{ route('foto.show', $report) }}" alt="Foto bukti laporan #{{ $report->id }}">
+                    <div class="photo-wrap mt-3 position-relative">
+                        <img class="photo img-fluid rounded" src="{{ route('foto.show', $report) }}" alt="Foto bukti laporan #{{ $report->id }}">
                         @if ($u->role === 'admin')
                             <form method="POST" action="{{ route('admin.laporan.foto.destroy', $report) }}"
-                                  data-confirm="Hapus foto bukti laporan #{{ $report->id }}? Laporan dan riwayat penanganannya tetap tersimpan.">
+                                  data-confirm="Hapus foto bukti laporan #{{ $report->id }}? Laporan dan riwayat penanganannya tetap tersimpan."
+                                  class="position-absolute top-0 end-0 m-2">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="photo-delete-btn" title="Hapus foto">
+                                <x-button variant="ghost" size="sm" type="submit" class="p-1" aria-label="Hapus foto">
                                     <x-icon name="trash" :size="14" />
-                                </button>
+                                </x-button>
                             </form>
                         @endif
                     </div>
@@ -87,7 +95,7 @@
         </div>
 
         @if ($canHandle)
-            <form class="card" method="POST" action="{{ route('admin.laporan.status', $report) }}">
+            <form class="card u-mt-4" method="POST" action="{{ route('admin.laporan.status', $report) }}">
                 @csrf
                 @method('PATCH')
                 <input type="hidden" name="status" value="{{ $next }}">
@@ -96,48 +104,60 @@
                         <h3 class="card-title">{{ $next === 'in_progress' ? 'Mulai tangani laporan' : 'Tandai laporan selesai' }}</h3>
                         <p class="card-sub">Status hanya bisa maju satu tahap dan tidak bisa dikembalikan.</p>
                     </div>
-                    <span class="badge badge-{{ $next === 'in_progress' ? 'info' : 'success' }}">{{ \App\Models\Report::LABELS[$next] }}</span>
+                    <span class="badge text-bg-{{ $next === 'in_progress' ? 'info' : 'success' }}">{{ \App\Models\Report::LABELS[$next] }}</span>
                 </div>
                 <div class="card-body">
-                    <div class="field">
-                        <label for="note">Catatan penanganan <span class="muted">(opsional)</span></label>
-                        <textarea id="note" name="note" maxlength="500"
-                                  placeholder="{{ $next === 'in_progress' ? 'Contoh: petugas menuju lokasi sekarang.' : 'Contoh: kabel dipasang ulang, proyektor sudah menyala.' }}"></textarea>
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <x-form.textarea name="note" label="Catatan penanganan <span class='text-muted'>(opsional)</span>"
+                                maxlength="500"
+                                placeholder="{{ $next === 'in_progress' ? 'Contoh: petugas menuju lokasi sekarang.' : 'Contoh: kabel dipasang ulang, proyektor sudah menyala.' }}" />
+                        </div>
                     </div>
                 </div>
                 <div class="card-foot">
-                    <button class="btn btn-primary">
+                    <x-button type="submit">
                         <x-icon name="check" :size="16" />
                         {{ $next === 'in_progress' ? 'Ubah ke Diproses' : 'Ubah ke Selesai' }}
-                    </button>
+                    </x-button>
                 </div>
             </form>
         @elseif ($u->role === 'pemimpin')
-            <div class="alert alert-info">
-                Mode pengawasan: Pemimpin dapat melihat seluruh riwayat penanganan, tetapi tidak dapat mengubah status laporan.
+            <div class="card u-mt-4">
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        Mode pengawasan: Pemimpin dapat melihat seluruh riwayat penanganan, tetapi tidak dapat mengubah status laporan.
+                    </div>
+                </div>
             </div>
         @endif
     </div>
 
-    <div class="stack">
+    <div class="col-12 col-lg-4">
         <div class="card">
             <div class="card-head"><h3 class="card-title">Progres penanganan</h3></div>
             <div class="card-body">
-                <div class="stepper">
+                <div class="stepper d-flex gap-2">
                     @foreach (\App\Models\Report::LABELS as $key => $label)
                         @php $step = $loop->iteration; @endphp
-                        <div class="step {{ $step < $report->step() ? 'is-done' : ($step === $report->step() ? 'is-current' : '') }}">
+                        <div class="step flex-fill text-center {{ $step < $report->step() ? 'is-done' : ($step === $report->step() ? 'is-current' : '') }}">
                             {{ $label }}
                         </div>
                     @endforeach
                 </div>
-                <div class="divider"></div>
-                <div class="meter-label"><span>Langkah selesai</span><b>{{ $report->step() }} / 3</b></div>
-                <div class="progress"><i style="width: {{ (int) round($report->step() / 3 * 100) }}%"></i></div>
+                <div class="mt-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="text-muted small">Langkah selesai</span>
+                        <b>{{ $report->step() }} / 3</b>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar" style="width: {{ (int) round($report->step() / 3 * 100) }}%"></div>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <div class="card">
+        <div class="card u-mt-4">
             <div class="card-head">
                 <div>
                     <h3 class="card-title">Riwayat penanganan</h3>
@@ -162,7 +182,7 @@
                                     {{ $history->author->name }} · {{ $history->created_at->translatedFormat('d M Y, H:i') }}
                                 </div>
                                 @if ($history->note)
-                                    <div class="timeline-note">{{ $history->note }}</div>
+                                    <div class="timeline-note small text-muted">{{ $history->note }}</div>
                                 @endif
                             </div>
                         </div>

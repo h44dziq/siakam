@@ -30,30 +30,38 @@
     </div>
 </div>
 
-<div class="stat-cards">
-    <div class="stat-card">
-        <span>Total laporan</span>
-        <b>{{ $stats['total'] }}</b>
-        <small>Semua yang Anda kirim</small>
+<div class="row g-3 u-mb-4">
+    <div class="col-6 col-md-3">
+        <div class="stat-card">
+            <span>Total laporan</span>
+            <b>{{ $stats['total'] }}</b>
+            <small>Semua yang Anda kirim</small>
+        </div>
     </div>
-    <div class="stat-card">
-        <span>Menunggu</span>
-        <b class="is-warn">{{ $stats['reported'] }}</b>
-        <small>Belum diverifikasi</small>
+    <div class="col-6 col-md-3">
+        <div class="stat-card">
+            <span>Menunggu</span>
+            <b class="text-warning">{{ $stats['reported'] }}</b>
+            <small>Belum diverifikasi</small>
+        </div>
     </div>
-    <div class="stat-card">
-        <span>Diproses</span>
-        <b class="is-info">{{ $stats['in_progress'] }}</b>
-        <small>Sedang ditangani</small>
+    <div class="col-6 col-md-3">
+        <div class="stat-card">
+            <span>Diproses</span>
+            <b class="text-info">{{ $stats['in_progress'] }}</b>
+            <small>Sedang ditangani</small>
+        </div>
     </div>
-    <div class="stat-card">
-        <span>Selesai</span>
-        <b class="is-success">{{ $stats['resolved'] }}</b>
-        <small>Sudah tuntas</small>
+    <div class="col-6 col-md-3">
+        <div class="stat-card">
+            <span>Selesai</span>
+            <b class="text-success">{{ $stats['resolved'] }}</b>
+            <small>Sudah tuntas</small>
+        </div>
     </div>
 </div>
 
-<div class="card u-mt-20">
+<div class="card u-mt-4">
     <div class="card-head">
         <div>
             <h3 class="card-title">Aktivitas laporan</h3>
@@ -75,7 +83,7 @@
                         <div class="report-card-main">
                             <div class="report-card-title">
                                 {{ $report->category->name }}
-                                <span class="id-pill">#{{ $report->id }}</span>
+                                <span class="badge text-bg-secondary">#{{ $report->id }}</span>
                             </div>
                             <div class="report-card-meta">
                                 {{ $report->room->label() }} · {{ $report->room->building->name }}

@@ -14,77 +14,73 @@
     </div>
 </div>
 
-<div class="split split-side">
-    <form class="card" method="POST" action="{{ route('admin.laporan.update', $report) }}">
-        @csrf
-        @method('PUT')
-        <div class="card-head">
-            <div>
-                <h3 class="card-title">Detail masalah</h3>
-                <p class="card-sub">Perubahan langsung tercermin pada dashboard, rekap, dan laporan.</p>
-            </div>
-        </div>
-        <div class="card-body">
-            <div class="form-grid">
-                <div class="field">
-                    <label for="building_id">Gedung</label>
-                    <select id="building_id" name="building_id" data-building required>
-                        <option value="">Pilih gedung</option>
-                        @foreach ($buildings as $building)
-                            <option value="{{ $building->id }}" @selected(old('building_id', $report->room->building_id) == $building->id)>{{ $building->name }}</option>
-                        @endforeach
-                    </select>
-                </div>
-                <div class="field">
-                    <label for="room_id">Ruangan</label>
-                    <select id="room_id" name="room_id" data-room required
-                            data-rooms="{{ json_encode($roomsByBuilding) }}"
-                            data-selected="{{ old('room_id', $report->room_id) }}">
-                        <option value="">Pilih gedung dulu</option>
-                    </select>
-                </div>
-                <div class="field full">
-                    <label for="category_id">Jenis masalah</label>
-                    <select id="category_id" name="category_id" required>
-                        <option value="">Pilih jenis masalah</option>
-                        @foreach ($categories as $category)
-                            <option value="{{ $category->id }}" @selected(old('category_id', $report->category_id) == $category->id)>{{ $category->name }}</option>
-                        @endforeach
-                    </select>
-                </div>
-                <div class="field full">
-                    <label for="description">Apa yang terjadi?</label>
-                    <textarea id="description" name="description" required minlength="10" maxlength="1000"
-                              placeholder="Contoh: AC di barisan depan menyala sejak pagi padahal ruangan kosong.">{{ old('description', $report->description) }}</textarea>
-                    <span class="field-hint">Minimal 10 karakter. Sebutkan lokasi detail bila perlu.</span>
+<div class="row g-4">
+    <div class="col-12 col-lg-8">
+        <form class="card" method="POST" action="{{ route('admin.laporan.update', $report) }}">
+            @csrf
+            @method('PUT')
+            <div class="card-head">
+                <div>
+                    <h3 class="card-title">Detail masalah</h3>
+                    <p class="card-sub">Perubahan langsung tercermin pada dashboard, rekap, dan laporan.</p>
                 </div>
             </div>
-        </div>
-        <div class="card-foot">
-            <div class="page-actions">
-                <a class="btn btn-ghost" href="{{ route('laporan.show', $report) }}">Batal</a>
-                <button class="btn btn-primary"><x-icon name="check" :size="16" /> Simpan perubahan</button>
-                
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <x-form.select name="building_id" label="Gedung" id="building_id"
+                            :options="['' => 'Pilih gedung'] + $buildings->pluck('name', 'id')->toArray()"
+                            :selected="old('building_id', $report->room->building_id)" required
+                            data-building />
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <x-form.select name="room_id" label="Ruangan" id="room_id"
+                            :options="['' => 'Pilih gedung dulu']"
+                            :selected="old('room_id', $report->room_id)" required
+                            data-room
+                            data-rooms="{{ json_encode($roomsByBuilding) }}" />
+                    </div>
+                    <div class="col-12">
+                        <x-form.select name="category_id" label="Jenis masalah"
+                            :options="['' => 'Pilih jenis masalah'] + $categories->pluck('name', 'id')->toArray()"
+                            :selected="old('category_id', $report->category_id)" required />
+                    </div>
+                    <div class="col-12">
+                        <x-form.textarea name="description" label="Apa yang terjadi?" required minlength="10" maxlength="1000"
+                            placeholder="Contoh: AC di barisan depan menyala sejak pagi padahal ruangan kosong."
+                            :value="old('description', $report->description)" />
+                        <span class="form-text">Minimal 10 karakter. Sebutkan lokasi detail bila perlu.</span>
+                    </div>
+                </div>
             </div>
-        </div>
-    </form>
+            <div class="card-foot">
+                <div class="d-flex gap-2">
+                    <a class="btn btn-ghost" href="{{ route('laporan.show', $report) }}">Batal</a>
+                    <x-button type="submit"><x-icon name="check" :size="16" /> Simpan perubahan</x-button>
+                </div>
+            </div>
+        </form>
+    </div>
 
-    <div class="stack">
+    <div class="col-12 col-lg-4">
         <div class="card">
             <div class="card-head"><h3 class="card-title">Informasi laporan</h3></div>
             <div class="card-body">
-                <dl class="facts">
-                    <div><dt>Pelapor</dt><dd>{{ $report->user->name }}</dd></div>
-                    <div><dt>Tanggal laporan</dt><dd>{{ $report->created_at->translatedFormat('d M Y, H:i') }}</dd></div>
-                    <div><dt>Status</dt><dd>{{ $report->label() }}</dd></div>
+                <dl class="row g-3">
+                    <div class="col-4"><dt>Pelapor</dt></div>
+                    <div class="col-8"><dd>{{ $report->user->name }}</dd></div>
+                    <div class="col-4"><dt>Tanggal laporan</dt></div>
+                    <div class="col-8"><dd>{{ $report->created_at->translatedFormat('d M Y, H:i') }}</dd></div>
+                    <div class="col-4"><dt>Status</dt></div>
+                    <div class="col-8"><dd>{{ $report->label() }}</dd></div>
                 </dl>
             </div>
         </div>
 
-        <div class="card card-soft">
+        <div class="card card-soft u-mt-4">
             <div class="card-head"><h3 class="card-title">Catatan</h3></div>
             <div class="card-body">
-                <p class="muted small">Status penanganan tidak berubah lewat form ini. Gunakan tombol pada halaman detail untuk memajukan status laporan.</p>
+                <p class="text-muted small">Status penanganan tidak berubah lewat form ini. Gunakan tombol pada halaman detail untuk memajukan status laporan.</p>
             </div>
         </div>
     </div>

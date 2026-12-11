@@ -73,6 +73,7 @@
                                 @if ($user->id !== $me)
                                     @if ($tab === 'admin')
                                         <x-button variant="ghost" size="sm" type="button" data-edit
+                                            data-bs-toggle="modal" data-bs-target="#dlg-edit"
                                             data-id="{{ $user->id }}"
                                             data-action="{{ route('admin.users.update', $user) }}"
                                             data-name="{{ $user->name }}"
@@ -147,5 +148,14 @@
             <x-button type="submit" form="user-edit-form">Simpan perubahan</x-button>
         </x-slot:footer>
     </x-modal>
+
+    <button type="button" class="d-none" data-open-if-error data-bs-toggle="modal"
+        data-bs-target="#dlg-create" tabindex="-1" aria-hidden="true"></button>
+    <button type="button" class="d-none" data-open-if-error data-bs-toggle="modal"
+        data-bs-target="#dlg-edit" tabindex="-1" aria-hidden="true"></button>
 @endif
 @endsection
+
+@push('scripts')
+    @vite('resources/js/modal.js')
+@endpush

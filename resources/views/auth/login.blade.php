@@ -2,35 +2,40 @@
 @section('title', 'Masuk')
 
 @section('content')
-<span class="kicker">Portal SIAKAM</span>
-<h2>Selamat datang kembali</h2>
-<p>Masuk untuk memantau laporan fasilitas kampus.</p>
+<div class="text-center mb-4">
+    <span class="kicker">Portal SIAKAM</span>
+    <h2>Selamat datang kembali</h2>
+    <p class="text-muted">Masuk untuk memantau laporan fasilitas kampus.</p>
+</div>
 
 @if ($errors->any())
-    <div class="alert alert-err" role="alert">{{ $errors->first() }}</div>
+    <x-alert type="danger">{{ $errors->first() }}</x-alert>
 @endif
 
-<form method="POST" action="{{ route('login') }}">
+<form method="POST" action="{{ route('login') }}" class="needs-validation" novalidate>
     @csrf
-    <div class="field">
-        <label for="email">Email</label>
-        <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus
-               autocomplete="username" placeholder="nama@mahasiswa.upnvj.ac.id">
-    </div>
-    <div class="field">
-        <label for="password">Password</label>
-        <div class="pw-field">
-            <input id="password" type="password" name="password" required autocomplete="current-password" placeholder="••••••••">
-            <button class="pw-toggle" type="button" data-password-hold="password"
-                    aria-controls="password" aria-pressed="false" aria-label="Tahan untuk menampilkan password">
-                <span class="pw-eye"><x-icon name="eye" :size="18" /></span>
-                <span class="pw-eye-off"><x-icon name="eye-off" :size="18" /></span>
-            </button>
+    <div class="row g-3">
+        <div class="col-12">
+            <x-form.input name="email" type="email" label="Email" required autofocus
+                :value="old('email')" autocomplete="username"
+                placeholder="nama@mahasiswa.upnvj.ac.id" />
+        </div>
+        <div class="col-12">
+            <x-form.input name="password" type="password" label="Password" required
+                autocomplete="current-password" placeholder="••••••••"
+                data-password-toggle />
+        </div>
+        <div class="col-12">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="remember" value="1" id="remember">
+                <label class="form-check-label" for="remember">Ingat saya di perangkat ini</label>
+            </div>
+        </div>
+        <div class="col-12">
+            <x-button type="submit" class="w-100">Masuk</x-button>
         </div>
     </div>
-    <label class="check"><input type="checkbox" name="remember" value="1"> Ingat saya di perangkat ini</label>
-    <button class="btn btn-primary btn-block">Masuk</button>
 </form>
 
-<p class="auth-switch">Mahasiswa belum punya akun? <a href="{{ route('register') }}">Daftar sekarang</a></p>
+<p class="text-center mt-3 auth-switch">Mahasiswa belum punya akun? <a href="{{ route('register') }}">Daftar sekarang</a></p>
 @endsection
