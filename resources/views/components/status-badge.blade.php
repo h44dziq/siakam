@@ -9,4 +9,4 @@
     [$label, $tone] = $map[$status] ?? [$status, 'neutral'];
 @endphp
 
-<span class="badge badge-{{ $tone }}">{{ $label }}</span>
+<x-badge :variant="$tone">{{ $label }}</x-badge>

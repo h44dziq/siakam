@@ -113,16 +113,16 @@
         <div class="main">
             <main class="page" id="main">
                 @if (session('ok'))
-                    <div class="alert alert-ok" role="status">{{ session('ok') }}</div>
+                    <x-alert type="ok">{{ session('ok') }}</x-alert>
                 @endif
                 @if ($errors->any())
-                    <div class="alert alert-err" role="alert">
+                    <x-alert type="err">
                         <ul>
                             @foreach ($errors->all() as $error)
                                 <li>{{ $error }}</li>
                             @endforeach
                         </ul>
-                    </div>
+                    </x-alert>
                 @endif
                 @yield('content')
             </main>
