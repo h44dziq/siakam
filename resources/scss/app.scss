@@ -16,7 +16,7 @@
 // Hanya utility yang benar-benar dipakai halaman.
 $utilities: map.merge(
     (
-        "display": map.get($utilities, "display"),
+        "display": map.merge(map.get($utilities, "display"), ("values": (none, flex, table-cell))),
         "justify-content": map.get($utilities, "justify-content"),
         "align-items": map.merge(map.get($utilities, "align-items"), ("responsive": false)),
         "gap": map.merge(map.get($utilities, "gap"), ("responsive": false)),
