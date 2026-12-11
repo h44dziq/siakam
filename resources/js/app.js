@@ -207,6 +207,22 @@ document.querySelectorAll('[data-auto]').forEach((el) =>
     el.addEventListener('change', () => el.closest('form')?.submit())
 );
 
+// Pencarian laporan: kirim form setelah 300 ms tanpa mengetik (debounce).
+const searchInput = document.querySelector('[data-search]');
+if (searchInput) {
+    let timer;
+    searchInput.addEventListener('input', () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => searchInput.form?.requestSubmit(), 300);
+    });
+
+    // Kembalikan fokus ke kolom pencarian setelah halaman dimuat ulang.
+    if (new URLSearchParams(location.search).has('q')) {
+        searchInput.focus({ preventScroll: true });
+        searchInput.setSelectionRange(searchInput.value.length, searchInput.value.length);
+    }
+}
+
 // Anchor aktif mengikuti posisi scroll (halaman Monitoring).
 const spy = document.querySelector('[data-spy]');
 if (spy) {

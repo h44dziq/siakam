@@ -140,7 +140,6 @@
             </a>
         @endif
     </div>
-    <span class="data-note"><i></i> Diperbarui {{ now()->translatedFormat('d M Y, H:i') }}</span>
 </div>
 
 <div class="card card-clip">

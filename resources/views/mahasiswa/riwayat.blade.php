@@ -14,37 +14,57 @@
     </div>
 </div>
 
-<form class="filters" method="GET">
-    <div class="filter-grid">
-        <div class="field">
-            <label for="status">Status</label>
-            <select id="status" name="status" data-auto>
-                <option value="">Semua status</option>
-                @foreach (\App\Models\Report::LABELS as $key => $label)
-                    <option value="{{ $key }}" @selected($status === $key)>{{ $label }}</option>
-                @endforeach
-            </select>
-        </div>
-        <div class="filter-actions">
-            <button class="btn btn-primary">Terapkan</button>
-            @if ($status)<a class="btn btn-ghost" href="{{ route('mahasiswa.riwayat') }}">Reset</a>@endif
-        </div>
-    </div>
-</form>
+<div class="report-filter-bar">
+    {{-- Tab status: tautan biasa yang mempertahankan kata kunci pencarian. --}}
+    <nav class="status-tabs list-tabs" aria-label="Filter status laporan">
+        <a class="status-tab {{ $status === null ? 'on' : '' }}"
+           aria-pressed="{{ $status === null ? 'true' : 'false' }}"
+           href="{{ route('mahasiswa.riwayat', $q !== '' ? ['q' => $q] : []) }}">
+            Semua <span class="tab-count">{{ $stats['total'] }}</span>
+        </a>
+        @foreach (\App\Models\Report::LABELS as $key => $label)
+            <a class="status-tab {{ $status === $key ? 'on' : '' }}"
+               aria-pressed="{{ $status === $key ? 'true' : 'false' }}"
+               href="{{ route('mahasiswa.riwayat', ($q !== '' ? ['q' => $q] : []) + ['status' => $key]) }}">
+                {{ $label }} <span class="tab-count">{{ $stats[$key] }}</span>
+            </a>
+        @endforeach
+    </nav>
+
+    <form class="report-search" method="GET" role="search">
+        @if ($status)
+            <input type="hidden" name="status" value="{{ $status }}">
+        @endif
+        <label class="sr-only" for="q">Cari laporan</label>
+        <x-icon name="search" :size="16" />
+        <input id="q" type="text" name="q" value="{{ $q }}" placeholder="Cari laporan…"
+               autocomplete="off" data-search>
+    </form>
+</div>
 
 <div class="toolbar">
     <div class="toolbar-line">
         <strong class="list-count">{{ $reports->total() }} laporan</strong>
-        <span class="muted small">{{ $status ? 'dengan status '.\App\Models\Report::LABELS[$status] : 'semua status' }}</span>
+        <span class="muted small">
+            @if ($q !== '') hasil untuk "{{ $q }}" @endif
+            @if ($status){{ $q !== '' ? '·' : '' }} status {{\App\Models\Report::LABELS[$status]}}@endif
+            @if ($q === '' && ! $status) semua status @endif
+        </span>
     </div>
-    <span class="data-note"><i></i> Riwayat pribadi</span>
 </div>
 
 <div class="card">
     @if ($reports->isEmpty())
-        <x-empty-state title="Tidak ada laporan" text="Belum ada laporan dengan status ini." icon="list">
-            <a class="btn btn-soft btn-sm" href="{{ route('mahasiswa.laporan.create') }}">Buat laporan</a>
-        </x-empty-state>
+        @if ($q !== '' || $status)
+            <x-empty-state title="Tidak ada laporan yang cocok"
+                text="Coba kata kunci lain atau tampilkan semua status." icon="search">
+                <a class="btn btn-soft btn-sm" href="{{ route('mahasiswa.riwayat') }}">Reset filter</a>
+            </x-empty-state>
+        @else
+            <x-empty-state title="Tidak ada laporan" text="Belum ada laporan dengan status ini." icon="list">
+                <a class="btn btn-soft btn-sm" href="{{ route('mahasiswa.laporan.create') }}">Buat laporan</a>
+            </x-empty-state>
+        @endif
     @else
         <div class="report-cards">
             @foreach ($reports as $report)

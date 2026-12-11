@@ -151,6 +151,44 @@ class DashboardTest extends TestCase
             ->assertOk();
     }
 
+    public function test_student_history_search_filters_and_keeps_tab_counts(): void
+    {
+        $user = User::factory()->create();
+        $building = Building::create(['name' => 'Gedung A']);
+        $room = $building->rooms()->create(['name' => 'Lab 1']);
+        $category = Category::create(['name' => 'Lampu']);
+
+        $match = Report::create([
+            'user_id' => $user->id,
+            'room_id' => $room->id,
+            'category_id' => $category->id,
+            'description' => 'Lampu di koridor padam.',
+            'status' => 'reported',
+        ]);
+        Report::create([
+            'user_id' => $user->id,
+            'room_id' => $room->id,
+            'category_id' => $category->id,
+            'description' => 'Keran wastafel bocor.',
+            'status' => 'resolved',
+        ]);
+
+        // Pencarian teks memfilter hasil, tetapi jumlah tab tetap dari semua laporan.
+        $this->actingAs($user)
+            ->get(route('mahasiswa.riwayat', ['q' => 'koridor']))
+            ->assertOk()
+            ->assertSee('Lampu di koridor padam.')
+            ->assertDontSee('Keran wastafel bocor.')
+            ->assertSee('Semua <span class="tab-count">2</span>', false);
+
+        // Nomor laporan dengan format "#117" juga bisa dicari.
+        $this->actingAs($user)
+            ->get(route('mahasiswa.riwayat', ['q' => '#'.$match->id]))
+            ->assertOk()
+            ->assertSee('Lampu di koridor padam.')
+            ->assertDontSee('Keran wastafel bocor.');
+    }
+
     public function test_monitoring_year_filter_ids_are_unique(): void
     {
         $this->seedReports();
