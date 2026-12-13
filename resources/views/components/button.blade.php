@@ -2,6 +2,8 @@
     'variant' => 'primary',
     'type' => 'submit',
     'size' => null,
+    'tag' => 'button',
+    'href' => null,
 ])
 
 @php
@@ -13,11 +15,22 @@
         'secondary' => 'btn-secondary',
         'light' => 'btn-light',
     ];
+    $classes = ['btn', $variants[$variant] ?? 'btn-primary'];
+    if ($size === 'sm') $classes[] = 'btn-sm';
 @endphp
 
-<button
-    type="{{ $type }}"
-    {{ $attributes->class(['btn', $variants[$variant] ?? 'btn-primary', 'btn-sm' => $size === 'sm']) }}
->
-    {{ $slot }}
-</button>
+@if ($tag === 'a')
+    <a
+        href="{{ $href }}"
+        {{ $attributes->class($classes) }}
+    >
+        {{ $slot }}
+    </a>
+@else
+    <button
+        type="{{ $type }}"
+        {{ $attributes->class($classes) }}
+    >
+        {{ $slot }}
+    </button>
+@endif

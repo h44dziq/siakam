@@ -4,6 +4,12 @@
     'size' => null,
 ])
 
+@once
+    @push('scripts')
+        @vite('resources/js/modal.js')
+    @endpush
+@endonce
+
 <div {{ $attributes->class(['modal', 'fade']) }} id="{{ $id }}" tabindex="-1" aria-labelledby="{{ $id }}-label" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable {{ $size }}">
         <div class="modal-content">

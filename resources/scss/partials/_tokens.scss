@@ -1,76 +1,94 @@
 // ==========================================================================
 // Design tokens SIAKAM
-// Dipakai oleh partial proyek; warna Bootstrap memakai --bs-*.
+// Hanya satu tema (terang); tidak ada mode gelap.
+// Partial proyek hanya memakai token ini; warna Bootstrap memakai --bs-*.
 // ==========================================================================
 
 :root {
-    --paper: #edefea;
-    --paper-2: #e6e8e2;
-    --surface: #fbfbf9;
-    --surface-2: #f3f4f0;
-    --surface-3: #eaebe6;
+    color-scheme: light;
 
-    --ink: #15171c;
-    --ink-2: #3c434d;
-    --muted: #7b818b;
-    --line: #e6e8e3;
-    --line-strong: #d3d6cf;
+    // Permukaan & teks
+    --bg: #f4f6f2;
+    --surface: #ffffff;
+    --surface-2: #f3f5f0;
+    --surface-3: #eaede5;
+    --line: #e6e8e2;
+    --line-strong: #d5d9cf;
+    --text: #14171a;
+    --text-2: #3b4046;
+    --muted: #666c7a;
+    --track: #e6e8e2;
 
-    --navy: #172536;
-    --navy-2: #1f3247;
-    --navy-3: #2b425b;
-    --on-dark: #f4f1e8;
-    --on-dark-2: #c6ccd4;
-    --on-dark-3: #8e9aa8;
+    // Primary (hijau) & accent (ungu)
+    --primary: #398117;
+    --primary-hover: #2f6f12;
+    --primary-strong: #2a6310;   // teks hijau di atas latar terang / primary-soft
+    --primary-soft: #e6f4da;
+    --primary-line: #cde8b8;
+    --on-primary: #ffffff;
+    --accent: #7c6cf0;
+    --accent-soft: #ece9fd;
 
-    --accent: #2f7d57;
-    --accent-strong: #246349;
-    --accent-soft: #e3f2e9;
-    --accent-line: #bfe0cd;
-    --accent-bright: #47a878;
+    // Status
+    --success: #227650;
+    --success-soft: #e1f5ea;
+    --success-line: #bfe6d1;
+    --warning: #9c5e08;
+    --warning-soft: #fdf0d9;
+    --warning-line: #f3d9a4;
+    --danger: #b42318;
+    --danger-soft: #fee4e2;
+    --danger-line: #fecdca;
+    --info: #2f64ba;
+    --info-soft: #e0edff;
+    --info-line: #c5dcfb;
 
-    --green: #2f9468;
-    --green-soft: #e2f4ea;
-    --green-line: #bfe3cf;
-    --amber: #b86f10;
-    --amber-soft: #fbebd6;
-    --amber-line: #efd2a4;
-    --blue: #4f74e3;
-    --blue-soft: #e3eafc;
-    --blue-line: #c8d5f8;
-    --red: #a33226;
-    --red-soft: #f8e4df;
-    --red-line: #edc8c0;
-    --gold: #a87a22;
+    // Permukaan gelap tetap (footer, skip-link)
+    --inv: #141518;
+    --inv-2: #1b1d21;
+    --inv-3: #2a2d33;
+    --on-inv: #f2f3f5;
+    --on-inv-2: #c3c7cc;
+    --on-inv-3: #a0a5ad;
 
-    --r: 10px;
-    --r-lg: 14px;
-    --r-xl: 24px;
+    // Radius: elemen di dalam kartu selalu lebih kecil dari kartunya
+    --r-sm: 8px;
+    --r: 14px;        // input, select, dropdown, item sidebar
+    --r-lg: 24px;     // kartu, panel, modal
+    --r-pill: 999px;  // tombol, badge, tab
 
+    // Kedalaman: terang = bayangan lembut tanpa bingkai
+    --card-border: transparent;
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 32px -12px rgba(0, 0, 0, 0.1);
+    --shadow-pop: 0 18px 40px -16px rgba(0, 0, 0, 0.25);
+    --shadow-drawer: 0 24px 60px -24px rgba(11, 12, 14, 0.55);
+    --scrim: rgba(11, 12, 14, 0.55);
+    --focus-ring: rgba(57, 129, 23, 0.25);
+    --nav-on-bg: var(--surface-3);   // item menu aktif
+    --nav-on-fg: var(--text);
+    --glow-1: rgba(124, 108, 240, 0.22);   // aksen lembut kartu ringkasan
+    --glow-2: rgba(57, 129, 23, 0.2);
+
+    // Font
     --font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-    --display: var(--font);
-    --mono: var(--font);
-    --heading: "Manrope", "Inter", system-ui, -apple-system, sans-serif;
+    --heading: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
 
+    // Layout
     --sidebar-w: 248px;
     --sidebar-rail: 92px;
-    --content-max: 1320px;
-    --topbar: 58px;
+    --content-max: 1400px;
+    --topbar: 56px;
+    --gap: 1.25rem;
+    --card-padding: 1.25rem;
+    --control-h: 2.375rem;
 
-    --scrim: rgba(10, 18, 28, 0.55);
-    --track: #e4e6e0;
-    --shadow-card: 0 10px 30px rgba(20, 23, 31, 0.06);
-    --shadow-drawer: 0 24px 60px -24px rgba(10, 18, 28, 0.55);
-
-    --gap: 20px;
-    --control-h: 46px;
-
-    // Penyelarasan token Bootstrap dengan tema proyek.
-    --bs-body-color: var(--ink);
-    --bs-body-bg: var(--paper);
+    // Penyelarasan token Bootstrap dengan tema proyek
+    --bs-body-color: var(--text);
+    --bs-body-bg: var(--bg);
     --bs-border-color: var(--line);
     --bs-secondary-color: var(--muted);
-    --bs-emphasis-color: var(--ink);
-    --bs-link-color: var(--accent-strong);
-    --bs-link-hover-color: var(--accent);
+    --bs-emphasis-color: var(--text);
+    --bs-link-color: var(--primary-strong);
+    --bs-link-hover-color: var(--primary);
 }
+

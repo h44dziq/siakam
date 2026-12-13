@@ -1,53 +1,66 @@
 @props([
     'counts' => [],
-    'title' => 'Pengguna aktif',
-    'sub' => 'Jumlah akun aktif per peran pada sistem.',
+    'title' => 'Akun aktif',
+    'variant' => 'default',
 ])
 
 @php
-    $mahasiswa = (int) ($counts['mahasiswa'] ?? 0);
-    $admin = (int) ($counts['admin'] ?? 0);
-    $pemimpin = (int) ($counts['pemimpin'] ?? 0);
-    $total = $mahasiswa + $admin + $pemimpin;
-
     $items = [
-        ['label' => 'Mahasiswa', 'hint' => 'Pelapor', 'value' => $mahasiswa, 'tone' => 'info', 'icon' => 'users'],
-        ['label' => 'Admin', 'hint' => 'Petugas & verifikator', 'value' => $admin, 'tone' => 'warn', 'icon' => 'shield'],
-        ['label' => 'Pemimpin', 'hint' => 'Pengawas', 'value' => $pemimpin, 'tone' => 'success', 'icon' => 'chart'],
+        ['label' => 'Mahasiswa', 'value' => (int) ($counts['mahasiswa'] ?? 0), 'color' => 'var(--primary)'],
+        ['label' => 'Admin', 'value' => (int) ($counts['admin'] ?? 0), 'color' => 'var(--accent)'],
+        ['label' => 'Pemimpin', 'value' => (int) ($counts['pemimpin'] ?? 0), 'color' => 'var(--info)'],
     ];
+    $total = array_sum(array_column($items, 'value'));
 @endphp
 
 @if ($total > 0)
-    <div {{ $attributes->merge(['class' => 'card']) }}>
-        <div class="card-head">
-            <div>
+    @if ($variant === 'compact')
+        <div {{ $attributes->merge(['class' => 'card account-panel']) }}>
+            <div class="card-head">
+                <h3 class="card-title">
+                    <span class="card-title-icon"><x-icon name="users" :size="16" /></span>
+                    {{ $title }}
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="account-total">{{ $total }}</div>
+                <ul class="account-list">
+                    @foreach ($items as $item)
+                        <li>
+                            <span>{{ $item['label'] }}</span>
+                            <b>{{ $item['value'] }}</b>
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+        </div>
+    @else
+        <div {{ $attributes->merge(['class' => 'card']) }}>
+            <div class="card-head">
                 <h3 class="card-title">{{ $title }}</h3>
-                <p class="card-sub">{{ $sub }}</p>
+                <span class="muted">{{ $total }} akun</span>
             </div>
-            <span class="count-pill">{{ $total }} total</span>
-        </div>
-        <div class="card-body">
-            <div class="user-stats">
-                @foreach ($items as $item)
-                    <div class="user-stat tone-{{ $item['tone'] }}">
-                        <span class="user-stat-icon"><x-icon :name="$item['icon']" :size="18" /></span>
-                        <span class="user-stat-body">
-                            <span class="user-stat-label">{{ $item['label'] }}</span>
-                            <span class="user-stat-hint">{{ $item['hint'] }}</span>
-                        </span>
-                        <b class="user-stat-value">{{ $item['value'] }}</b>
-                    </div>
-                @endforeach
-
-                <div class="user-stat is-total">
-                    <span class="user-stat-icon"><x-icon name="activity" :size="18" /></span>
-                    <span class="user-stat-body">
-                        <span class="user-stat-label">Total</span>
-                        <span class="user-stat-hint">Seluruh pengguna</span>
-                    </span>
-                    <b class="user-stat-value">{{ $total }}</b>
+            <div class="card-body">
+                <div class="role-bar" role="img"
+                     aria-label="{{ collect($items)->map(fn ($i) => $i['label'].' '.$i['value'])->implode(', ') }}">
+                    @foreach ($items as $item)
+                        @if ($item['value'] > 0)
+                            <span style="flex: {{ $item['value'] }}; background: {{ $item['color'] }}"></span>
+                        @endif
+                    @endforeach
                 </div>
+
+                <ul class="role-list">
+                    @foreach ($items as $item)
+                        <li>
+                            <i class="role-dot" style="background: {{ $item['color'] }}"></i>
+                            <span class="role-name">{{ $item['label'] }}</span>
+                            <b class="role-count">{{ $item['value'] }}</b>
+                            <span class="role-pct">{{ round($item['value'] / $total * 100) }}%</span>
+                        </li>
+                    @endforeach
+                </ul>
             </div>
         </div>
-    </div>
+    @endif
 @endif

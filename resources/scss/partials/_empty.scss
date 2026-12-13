@@ -5,7 +5,7 @@
 .empty {
     display: flex;
     justify-content: center;
-    padding: 34px 0;
+    padding: 2.5rem 1rem;
     color: var(--muted);
 }
 
@@ -16,18 +16,19 @@
 }
 
 .empty-icon {
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
     display: grid;
     place-items: center;
     margin: 0 auto 12px;
+    border-radius: var(--r);
     background: var(--surface-3);
     color: var(--muted);
 }
 
 .empty b {
     display: block;
-    color: var(--ink);
+    color: var(--text);
     font-size: 14px;
 }
 

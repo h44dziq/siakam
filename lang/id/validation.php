@@ -5,9 +5,9 @@
 | memakai terjemahan bawaan Laravel (fallback en).
 */
 return [
-    'required' => 'Kolom :attribute wajib diisi.',
+    'required' => ':attribute wajib diisi.',
     'email' => 'Format :attribute tidak valid.',
-    'unique' => ':attribute sudah dipakai.',
+    'unique' => ':attribute sudah dipakai. Pakai nama lain.',
     'exists' => ':attribute yang dipilih tidak tersedia.',
     'confirmed' => 'Konfirmasi :attribute tidak sama.',
     'current_password' => 'Password saat ini salah.',
@@ -16,14 +16,14 @@ return [
     'string' => 'Kolom :attribute harus berupa teks.',
     'image' => 'Berkas :attribute harus berupa gambar.',
     'min' => [
-        'string' => 'Kolom :attribute minimal :min karakter.',
+        'string' => ':attribute minimal :min karakter.',
         'file' => 'Ukuran :attribute minimal :min kilobyte.',
-        'numeric' => 'Kolom :attribute minimal :min.',
+        'numeric' => ':attribute minimal :min.',
     ],
     'max' => [
-        'string' => 'Kolom :attribute maksimal :max karakter.',
+        'string' => ':attribute maksimal :max karakter.',
         'file' => 'Ukuran :attribute maksimal :max kilobyte.',
-        'numeric' => 'Kolom :attribute maksimal :max.',
+        'numeric' => ':attribute maksimal :max.',
     ],
 
     'attributes' => [

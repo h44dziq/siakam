@@ -19,18 +19,15 @@
 }
 
 .field label {
-    color: var(--muted);
-    font-family: var(--mono);
+    color: var(--text-2);
     font-size: 13px;
     font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
 }
 
 .field-hint,
 .hint {
     color: var(--muted);
-    font-size: 11.5px;
+    font-size: 12px;
 }
 
 // Kontrol legacy: semua input yang bukan .form-control milik Bootstrap.
@@ -38,13 +35,14 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not(.form-
 select:not(.form-control):not(.form-select),
 textarea:not(.form-control) {
     width: 100%;
-    padding: 13px 16px;
-    color: var(--ink);
+    min-height: var(--control-h);
+    padding: 0.5625rem 1rem;
+    color: var(--text);
     font-family: inherit;
-    font-size: 13.5px;
+    font-size: 14px;
     background-color: var(--surface-2);
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: var(--r);
     transition:
         border-color 0.14s ease,
         box-shadow 0.14s ease;
@@ -53,8 +51,8 @@ textarea:not(.form-control) {
 input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not(.form-control):not(.form-select):focus,
 select:not(.form-control):not(.form-select):focus,
 textarea:not(.form-control):focus {
-    border-color: var(--accent-bright);
-    box-shadow: 0 0 0 3px rgba(71, 168, 120, 0.18);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--focus-ring);
     outline: none;
 }
 
@@ -85,13 +83,13 @@ input[type="file"]:not(.form-control) {
     color: var(--muted);
     font-size: 13px;
     background: var(--surface-2);
-    border: 1.5px dashed #c9ccc6;
-    border-radius: 16px;
+    border: 1.5px dashed var(--line-strong);
+    border-radius: var(--r-lg);
     cursor: pointer;
 }
 
 input[type="file"]:not(.form-control):hover {
-    border-color: var(--accent-bright);
+    border-color: var(--primary);
 }
 
 input[type="file"]:not(.form-control)::file-selector-button {
@@ -99,8 +97,8 @@ input[type="file"]:not(.form-control)::file-selector-button {
     padding: 8px 16px;
     border: 0;
     border-radius: 99px;
-    background: var(--ink);
-    color: #fff;
+    background: var(--primary);
+    color: var(--on-primary);
     font: 500 12px var(--font);
     cursor: pointer;
 }
@@ -142,7 +140,7 @@ input.input-short {
 }
 
 .pw-toggle:hover {
-    color: var(--ink);
+    color: var(--text);
     background: var(--surface-3);
 }
 
@@ -165,11 +163,11 @@ input.input-short {
 
 // Filtr & toolbar
 .filters {
-    padding: 20px 24px;
+    padding: 1.25rem var(--card-padding);
     margin-bottom: var(--gap);
     background: var(--surface);
     border: 0;
-    border-radius: var(--r-xl);
+    border-radius: var(--r-lg);
     box-shadow: var(--shadow-card);
 }
 
@@ -186,13 +184,15 @@ input.input-short {
     gap: 8px;
 }
 
-.filters select,
 .filters .btn,
-.page-actions select,
 .page-actions .btn {
-    height: var(--control-h);
-    padding-top: 0;
-    padding-bottom: 0;
+    min-height: var(--control-h);
+}
+
+// Pembungkus field (.mb-3) tidak boleh menambah jarak di baris filter/aksi.
+.filters .mb-3,
+.page-actions .mb-3 {
+    margin-bottom: 0 !important;
 }
 
 .filters-grid .filter-grid {
@@ -222,7 +222,7 @@ input.input-short {
 .form-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+    gap: 0 1.25rem;
 }
 
 .form-grid .full {
@@ -232,22 +232,22 @@ input.input-short {
 .form-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 9px;
-    margin-top: 0;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
 }
 
 .check {
     display: flex;
     align-items: center;
     gap: 8px;
-    color: var(--ink-2);
+    color: var(--text-2);
     font-size: 12.5px;
 }
 
 .check input {
     width: 14px;
     height: 14px;
-    accent-color: var(--accent);
+    accent-color: var(--primary);
 }
 
 .inline-form {
@@ -277,8 +277,8 @@ input.input-short {
     color: var(--muted);
     font-size: 12.5px;
     background: var(--surface-2);
-    border: 1.5px dashed #c9ccc6;
-    border-radius: 16px;
+    border: 1.5px dashed var(--line-strong);
+    border-radius: var(--r-lg);
 }
 
 .photo-preview span {
@@ -290,4 +290,25 @@ input.input-short {
 .photo-preview img {
     display: block;
     max-height: 240px;
+}
+
+// Input group (pencarian dengan ikon)
+.input-group > .input-group-text {
+    color: var(--muted);
+    background: var(--surface-2);
+    border-color: var(--line);
+    border-radius: var(--r) 0 0 var(--r);
+}
+
+.input-group > .form-control {
+    border-radius: 0 var(--r) var(--r) 0;
+}
+
+.input-group:focus-within > .input-group-text {
+    background: var(--surface-2);
+    border-color: var(--primary);
+}
+
+.invalid-feedback {
+    font-size: 12px;
 }

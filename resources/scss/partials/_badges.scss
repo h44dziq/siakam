@@ -17,21 +17,21 @@
 }
 
 .badge-warn {
-    background: var(--amber-soft);
-    color: var(--amber);
+    background: var(--warning);
+    color: #fff;
 }
 
 .badge-info {
-    background: var(--blue-soft);
-    color: var(--blue);
+    background: var(--info);
+    color: #fff;
 }
 
 .badge-success {
-    background: var(--green-soft);
-    color: var(--green);
+    background: var(--success);
+    color: #fff;
 }
 
 .badge-neutral {
-    background: var(--surface-3);
-    color: var(--muted);
+    background: var(--text);
+    color: #fff;
 }

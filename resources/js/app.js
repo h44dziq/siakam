@@ -133,7 +133,8 @@ const room = document.querySelector('[data-room]');
 if (building && room) {
     const rooms = JSON.parse(room.dataset.rooms || '{}');
     const fill = () => {
-        const keep = room.dataset.selected;
+        // Pertahankan pilihan lama, baik dari data-selected maupun nilai awal hasil old()/data laporan.
+        const keep = room.dataset.selected ?? room.value;
         room.innerHTML = '<option value="">' + (building.value ? 'Pilih ruangan' : 'Pilih gedung dulu') + '</option>';
         (rooms[building.value] || []).forEach((r) => {
             const label = r.floor ? `Lantai ${r.floor} · ${r.name}` : r.name;
@@ -246,3 +247,11 @@ document.querySelectorAll('form').forEach((form) =>
         if (btn) setTimeout(() => { btn.disabled = true; btn.classList.add('is-disabled'); }, 0);
     })
 );
+
+// Baris tabel yang bisa diklik (tr[data-href]); abaikan klik pada tautan/tombol/form di dalamnya.
+document.querySelectorAll('tr[data-href]').forEach((row) => {
+    row.addEventListener('click', (e) => {
+        if (e.target.closest('a, button, form')) return;
+        window.location.href = row.dataset.href;
+    });
+});

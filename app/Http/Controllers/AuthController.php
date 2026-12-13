@@ -23,7 +23,7 @@ class AuthController extends Controller
 
         $user = User::where('email', $cred['email'])->first();
         if ($user && ! $user->is_active && Hash::check($cred['password'], $user->password)) {
-            return back()->withErrors(['email' => 'Akun Anda dinonaktifkan. Hubungi admin.'])->onlyInput('email');
+            return back()->withErrors(['email' => 'Akunmu dinonaktifkan. Hubungi admin.'])->onlyInput('email');
         }
 
         if (! Auth::attempt($cred, $request->boolean('remember'))) {

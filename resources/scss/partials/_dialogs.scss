@@ -6,11 +6,11 @@ dialog {
     width: calc(100% - 32px);
     max-width: 470px;
     padding: 0;
-    color: var(--ink);
+    color: var(--text);
     background: var(--surface);
-    border: 1px solid var(--ink);
-    border-radius: var(--r);
-    box-shadow: 0 24px 60px -24px rgba(10, 18, 28, 0.45);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-drawer);
 }
 
 dialog::backdrop {
@@ -22,15 +22,15 @@ dialog form {
     display: flex;
     flex-direction: column;
     gap: 14px;
-    padding: 24px;
+    padding: var(--card-padding);
 }
 
 dialog h2 {
     margin-bottom: 2px;
-    font-family: var(--display);
-    font-size: 22px;
+    font-family: var(--heading);
+    font-size: 18px;
     font-weight: 600;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.01em;
 }
 
 dialog .form-actions {

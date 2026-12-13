@@ -18,7 +18,7 @@ class RoleMiddleware
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 
-            return redirect()->route('login')->withErrors(['email' => 'Akun Anda dinonaktifkan. Hubungi admin.']);
+            return redirect()->route('login')->withErrors(['email' => 'Akunmu dinonaktifkan. Hubungi admin.']);
         }
 
         abort_unless($user && in_array($user->role, $roles), 403);

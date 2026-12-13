@@ -4,11 +4,11 @@
 
 .kicker {
     display: inline-block;
-    color: var(--accent);
+    color: var(--primary);
     font-family: var(--font);
     font-size: 12px;
-    font-weight: 400;
-    letter-spacing: 0.08em;
+    font-weight: 600;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
 }
 
@@ -23,25 +23,25 @@
     align-items: center;
     justify-content: space-between;
     gap: 24px;
-    padding: 4px 0 0;
-    margin-bottom: 20px;
+    padding: 0;
+    margin-bottom: var(--gap);
     border: 0;
 }
 
 .page-title {
-    margin-top: 6px;
+    margin-top: 4px;
     font-family: var(--heading);
-    font-size: clamp(32px, 3vw, 38px);
+    font-size: clamp(42px, 1.7vw, 26px);
     font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.03em;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
 }
 
 .page-sub {
     max-width: 720px;
-    margin-top: 10px;
+    margin-top: 5px;
     color: var(--muted);
-    font-size: 14px;
+    font-size: 13.5px;
 }
 
 .page-actions {
@@ -73,7 +73,7 @@
 .card-sub {
     margin-top: 3px;
     color: var(--muted);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 400;
 }
 

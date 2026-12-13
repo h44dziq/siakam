@@ -5,11 +5,19 @@
 @php
     $tabBase = array_filter($summaryFilters);
     $activeStatus = $f['status'] ?? '';
-    $period = ($f['from'] ?? null) || ($f['to'] ?? null)
-        ? trim(($f['from'] ?? 'awal') . ' – ' . ($f['to'] ?? 'kini'))
-        : 'seluruh periode';
-    $completion = $stats['total'] ? (int) round($stats['resolved'] / $stats['total'] * 100) : 0;
-    $pct = fn ($n) => $stats['total'] ? round($n / $stats['total'] * 100, 2) : 0;
+    $statusTabs = [
+        ['key' => 'all', 'label' => 'Semua', 'href' => route('admin.laporan.index', $tabBase), 'count' => $stats['total'], 'active' => $activeStatus === ''],
+    ];
+    foreach (\App\Models\Report::LABELS as $key => $label) {
+        $statusTabs[] = [
+            'key' => $key,
+            'label' => $label,
+            'href' => route('admin.laporan.index', array_merge($tabBase, ['status' => $key])),
+            'count' => $stats[$key],
+            'active' => $activeStatus === $key,
+            'tone' => $key === 'reported' ? 'warn' : ($key === 'in_progress' ? 'info' : 'success'),
+        ];
+    }
 @endphp
 
 <div class="page-head">
@@ -18,120 +26,112 @@
         <p class="page-sub">Satu tempat untuk memantau kondisi, memverifikasi, dan menangani seluruh laporan mahasiswa.</p>
     </div>
     <div class="page-actions">
-        <a class="btn" href="{{ route('admin.laporan.export', array_filter($f)) }}">
-            <x-icon name="download" :size="15" /> Unduh CSV
-        </a>
-    </div>
-</div>
-
-<div class="row g-3 u-mb-4">
-    <div class="col-6 col-md-3">
-        <div class="stat-card">
-            <span>Total laporan</span>
-            <b>{{ $stats['total'] }}</b>
-            <small>Sesuai filter berjalan</small>
-        </div>
-    </div>
-    <div class="col-6 col-md-3">
-        <div class="stat-card">
-            <span>Baru / belum ditangani</span>
-            <b class="text-warning">{{ $stats['reported'] }}</b>
-            <small>Perlu diverifikasi</small>
-        </div>
-    </div>
-    <div class="col-6 col-md-3">
-        <div class="stat-card">
-            <span>Sedang diproses</span>
-            <b class="text-info">{{ $stats['in_progress'] }}</b>
-            <small>Dalam penanganan</small>
-        </div>
-    </div>
-    <div class="col-6 col-md-3">
-        <div class="stat-card">
-            <span>Selesai</span>
-            <b class="text-success">{{ $stats['resolved'] }}</b>
-            <small>Sudah tuntas</small>
-        </div>
-    </div>
-</div>
-
-<x-user-stats :counts="$userCounts" title="Pengguna aktif" class="u-mt-4" />
-
-<nav class="status-tabs u-mt-4" role="navigation" aria-label="Filter status laporan">
-    <a class="status-tab {{ $activeStatus === '' ? 'on' : '' }}"
-       href="{{ route('admin.laporan.index', $tabBase) }}">
-        Semua <span>{{ $stats['total'] }}</span>
-    </a>
-    @foreach (\App\Models\Report::LABELS as $key => $label)
-        <a class="status-tab tone-{{ $key === 'reported' ? 'warn' : ($key === 'in_progress' ? 'info' : 'success') }} {{ $activeStatus === $key ? 'on' : '' }}"
-           href="{{ route('admin.laporan.index', array_merge($tabBase, ['status' => $key])) }}">
-            {{ $label }} <span>{{ $stats[$key] }}</span>
-        </a>
-    @endforeach
-</nav>
-
-<div class="card u-mt-4">
-    <div class="card-head">
-        <h3 class="card-title">Filter lanjutan</h3>
-    </div>
-    <div class="card-body">
-        <form method="GET" class="row g-3 align-items-end">
-            @if ($activeStatus)
-                <input type="hidden" name="status" value="{{ $activeStatus }}">
-            @endif
-            <div class="col-12 col-md-3">
-                <x-form.input name="q" label="Cari pelapor" :value="$f['q'] ?? ''"
-                    placeholder="Nama atau NIM mahasiswa" />
+        <form method="GET" class="d-flex gap-2 align-items-end">
+            <div class="col-auto">
+                <x-form.select name="year" label="Tahun analisis" id="year"
+                    :options="collect($years)->mapWithKeys(fn($y) => [$y => $y])->toArray()"
+                    :value="$year" data-auto />
             </div>
-            <div class="col-12 col-md-2">
-                <x-form.select name="building_id" label="Gedung" :options="['' => 'Semua gedung'] + $buildings->pluck('name', 'id')->toArray()"
-                    :selected="$f['building_id'] ?? ''" />
-            </div>
-            <div class="col-12 col-md-2">
-                <x-form.select name="floor" label="Lantai" :options="['' => 'Semua lantai'] + $floors->mapWithKeys(fn($f) => [$f => 'Lantai ' . $f])->toArray()"
-                    :selected="$f['floor'] ?? ''" />
-            </div>
-            <div class="col-12 col-md-2">
-                <x-form.select name="room_id" label="Ruangan" :options="['' => 'Semua ruangan'] + $rooms->pluck('label', 'id')->toArray()"
-                    :selected="$f['room_id'] ?? ''" />
-            </div>
-            <div class="col-12 col-md-2">
-                <x-form.select name="category_id" label="Kategori" :options="['' => 'Semua kategori'] + $categories->pluck('name', 'id')->toArray()"
-                    :selected="$f['category_id'] ?? ''" />
-            </div>
-            <div class="col-12 col-md-2">
-                <x-form.input name="from" type="date" label="Dari tanggal" :value="$f['from'] ?? ''" />
-            </div>
-            <div class="col-12 col-md-2">
-                <x-form.input name="to" type="date" label="Sampai tanggal" :value="$f['to'] ?? ''" />
-            </div>
-            <div class="col-12 col-md-2">
-                <x-form.select name="sort" label="Urutkan" :options="['latest' => 'Terbaru', 'oldest' => 'Terlama']"
-                    :selected="$f['sort'] ?? 'latest'" />
-            </div>
-            <div class="col-12">
-                <div class="d-flex gap-2">
-                    <a class="btn btn-ghost" href="{{ route('admin.laporan.index') }}">Reset</a>
-                    <x-button type="submit">Terapkan</x-button>
-                </div>
-            </div>
+            <x-button variant="primary" tag="a" href="{{ route('admin.laporan.export', array_filter($f)) }}">
+                <x-icon name="download" :size="15" /> Unduh CSV
+            </x-button>
         </form>
     </div>
 </div>
 
-<div class="toolbar u-mt-4">
-    <div class="toolbar-line">
-        <strong class="list-count">{{ $reports->total() }} laporan</strong>
-        <span class="muted small">ditampilkan</span>
-        @if ($stats['reported'] > 0)
-            <a class="badge text-bg-warning" href="{{ route('admin.laporan.index', array_merge($tabBase, ['status' => 'reported'])) }}">
-                <i class="dot"></i> {{ $stats['reported'] }} perlu verifikasi
-            </a>
-        @endif
+<div class="row g-4 mb-4">
+    <div class="col-6 col-md-3">
+        <x-stat-card label="Total laporan" :value="$dashboardStats['total']" />
+    </div>
+    <div class="col-6 col-md-3">
+        <x-stat-card label="Belum ditangani" :value="$dashboardStats['reported']"
+            tone="warn" icon="alert" class="is-alert" />
+    </div>
+    <div class="col-6 col-md-3">
+        <x-stat-card label="Sedang diproses" :value="$dashboardStats['in_progress']" tone="info" />
+    </div>
+    <div class="col-6 col-md-3">
+        <x-stat-card label="Selesai" :value="$dashboardStats['resolved']" tone="success" />
     </div>
 </div>
 
-<div class="card u-mt-4">
+<div class="row g-4 dash-row">
+    <div class="col-12 col-lg-8">
+        <x-card :title="'Tren laporan '.$year" class="h-100">
+            <div class="chart-key">
+                <span><i style="background: var(--text-2)"></i>Masuk</span>
+                <span><i style="background: var(--success)"></i>Selesai</span>
+            </div>
+            @if ($dashboardStats['total'] === 0)
+                <x-empty-state title="Belum ada data grafik"
+                    text="Tidak ada laporan masuk pada tahun {{ $year }}." icon="chart" />
+            @else
+                <x-chart-area :labels="$trend['labels']" :series="[
+                    ['name' => 'Laporan masuk', 'color' => 'var(--text-2)', 'data' => $trend['incoming']],
+                    ['name' => 'Laporan selesai', 'color' => 'var(--success)', 'data' => $trend['resolved']],
+                ]" :height="235" :ticks="2" :area="false" :dots="false" :legend="false" />
+            @endif
+        </x-card>
+    </div>
+
+    <div class="col-12 col-lg-4">
+        <x-user-stats :counts="$userCounts" variant="compact" class="h-100" />
+    </div>
+</div>
+
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mt-4">
+    <div class="d-flex align-items-center gap-3 flex-wrap">
+        <x-tabs variant="status" :tabs="$statusTabs" :active="$activeStatus ?: 'all'" aria-label="Filter status laporan" class="mb-0" />
+        <strong class="list-count d-none d-sm-inline-flex">{{ $reports->total() }} laporan</strong>
+    </div>
+    <x-button variant="ghost" type="button" data-bs-toggle="modal" data-bs-target="#dlg-filter-laporan">
+        <x-icon name="filter" :size="15" /> Filter
+    </x-button>
+</div>
+
+<x-modal id="dlg-filter-laporan" title="Filter laporan" size="modal-lg">
+    <form id="laporan-filter-form" method="GET" class="row g-3">
+        @if ($activeStatus)
+            <input type="hidden" name="status" value="{{ $activeStatus }}">
+        @endif
+        <div class="col-12 col-md-6">
+            <x-form.input name="q" label="Cari pelapor" :value="$f['q'] ?? ''"
+                placeholder="Nama atau NIM mahasiswa" />
+        </div>
+        <div class="col-12 col-md-6">
+            <x-form.select name="building_id" label="Gedung" :options="['' => 'Semua gedung'] + $buildings->pluck('name', 'id')->toArray()"
+                :value="$f['building_id'] ?? ''" />
+        </div>
+        <div class="col-12 col-md-6">
+            <x-form.select name="floor" label="Lantai" :options="['' => 'Semua lantai'] + $floors->mapWithKeys(fn ($v) => [$v => 'Lantai ' . $v])->toArray()"
+                :value="$f['floor'] ?? ''" />
+        </div>
+        <div class="col-12 col-md-6">
+            <x-form.select name="room_id" label="Ruangan" :options="['' => 'Semua ruangan'] + $rooms->mapWithKeys(fn ($r) => [$r->id => $r->label()])->toArray()"
+                :value="$f['room_id'] ?? ''" />
+        </div>
+        <div class="col-12 col-md-6">
+            <x-form.select name="category_id" label="Kategori" :options="['' => 'Semua kategori'] + $categories->pluck('name', 'id')->toArray()"
+                :value="$f['category_id'] ?? ''" />
+        </div>
+        <div class="col-12 col-md-6">
+            <x-form.select name="sort" label="Urutkan" :options="['latest' => 'Terbaru', 'oldest' => 'Terlama']"
+                :value="$f['sort'] ?? 'latest'" />
+        </div>
+        <div class="col-12 col-md-6">
+            <x-form.input name="from" type="date" label="Dari tanggal" :value="$f['from'] ?? ''" />
+        </div>
+        <div class="col-12 col-md-6">
+            <x-form.input name="to" type="date" label="Sampai tanggal" :value="$f['to'] ?? ''" />
+        </div>
+    </form>
+    <x-slot:footer>
+        <x-button variant="ghost" tag="a" href="{{ route('admin.laporan.index') }}">Reset</x-button>
+        <x-button type="submit" form="laporan-filter-form">Terapkan filter</x-button>
+    </x-slot:footer>
+</x-modal>
+
+<x-card class="mt-4">
     @if ($reports->isEmpty())
         <div class="card-body">
             <x-empty-state title="Tidak ada laporan yang cocok"
@@ -153,7 +153,7 @@
                 </thead>
                 <tbody>
                     @foreach ($reports as $report)
-                        <tr data-href="{{ route('laporan.show', $report) }}" style="cursor: pointer;">
+                        <tr data-href="{{ route('laporan.show', $report) }}">
                             <td>
                                 <span class="cell-title">{{ $report->category->name }}</span>
                                 <span class="cell-sub"><span class="id-pill">#{{ $report->id }}</span></span>
@@ -167,11 +167,11 @@
                                 <span class="cell-sub">{{ $report->room->building->name }}@if ($report->room->floor) · Lantai {{ $report->room->floor }}@endif</span>
                             </td>
                             <td class="d-none d-md-table-cell nowrap">{{ $report->created_at->translatedFormat('d M Y') }}</td>
-                            <td class="d-none d-md-table-cell nowrap {{ $report->daysOpen() > 3 && $report->status !== 'resolved' ? 'text-muted' : '' }}">{{ $report->daysOpen() }} hari</td>
+                            <td class="d-none d-md-table-cell nowrap {{ $report->daysOpen() > 3 && $report->status !== 'resolved' ? 'muted' : '' }}">{{ $report->daysOpen() }} hari</td>
                             <td><x-status-badge :status="$report->status" /></td>
                             <td class="text-end">
                                 <div class="table-actions d-flex gap-2 justify-content-end">
-                                    <a class="btn btn-sm" href="{{ route('admin.laporan.edit', $report) }}" onclick="event.stopPropagation()">Edit</a>
+                                    <x-button variant="ghost" size="sm" tag="a" href="{{ route('admin.laporan.edit', $report) }}" onclick="event.stopPropagation()">Ubah</x-button>
                                     <form method="POST" action="{{ route('laporan.destroy', $report) }}"
                                           data-confirm="Hapus laporan #{{ $report->id }}? Foto bukti dan riwayat penanganannya ikut terhapus.">
                                         @csrf
@@ -185,24 +185,9 @@
                 </tbody>
             </table>
         </div>
-        <div class="card-foot">
+        <x-slot:footer>
             {{ $reports->links() }}
-        </div>
+        </x-slot:footer>
     @endif
-</div>
-
-@push('scripts')
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            document.querySelectorAll('tr[data-href]').forEach(function (row) {
-                row.addEventListener('click', function (event) {
-                    if (event.target.closest('a, button, form')) {
-                        return;
-                    }
-                    window.location.href = row.dataset.href;
-                });
-            });
-        });
-    </script>
-@endpush
+</x-card>
 @endsection

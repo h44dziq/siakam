@@ -5,19 +5,16 @@
             ['mahasiswa.dashboard', 'Dashboard', 'dashboard', ['mahasiswa.dashboard']],
             ['mahasiswa.laporan.create', 'Buat Laporan', 'plus', ['mahasiswa.laporan.create']],
             ['mahasiswa.riwayat', 'Riwayat Laporan', 'list', ['mahasiswa.riwayat', 'laporan.show']],
-            ['profil.edit', 'Profil', 'user', ['profil.*']],
         ],
         'pemimpin' => [
             ['pemimpin.dashboard', 'Dashboard', 'dashboard', ['pemimpin.dashboard']],
             ['pemimpin.prediksi', 'Prediksi', 'trend-up', ['pemimpin.prediksi']],
             ['pemimpin.rekapitulasi', 'Rekapitulasi', 'chart', ['pemimpin.rekapitulasi', 'laporan.show']],
-            ['profil.edit', 'Profil', 'user', ['profil.*']],
         ],
         default => [
             ['admin.laporan.index', 'Laporan', 'inbox', ['admin.laporan.*', 'laporan.show']],
             ['admin.gedung.index', 'Data Fasilitas', 'building', ['admin.gedung.*', 'admin.ruangan.*', 'admin.kategori.*']],
             ['admin.users', 'Pengguna', 'users', ['admin.users*']],
-            ['profil.edit', 'Profil', 'user', ['profil.*']],
         ],
     };
 @endphp
@@ -25,9 +22,6 @@
 <html lang="id">
 <head>
 @include('layouts.head')
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <script>
     // Terapkan preferensi sidebar sebelum paint agar tidak berkedip.
     (function () {

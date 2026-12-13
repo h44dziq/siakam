@@ -22,8 +22,8 @@
 
 .chart-axis {
     fill: var(--muted);
-    font-family: var(--mono);
-    font-size: 10px;
+    font-family: var(--font);
+    font-size: 11px;
 }
 
 .chart-area {
@@ -49,6 +49,34 @@
     width: 8px;
     height: 8px;
     display: inline-block;
+}
+
+// Legenda ringkas di kepala kartu tren
+.chart-key {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    margin-top: 8px;
+}
+
+.chart-key span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.chart-key i {
+    width: 8px;
+    height: 8px;
+    display: inline-block;
+    border-radius: 50%;
+}
+
+.chart-key .chart-key-note {
+    color: var(--muted);
 }
 
 .donut-chart {
@@ -82,7 +110,7 @@
 
 .donut-center b {
     font-family: var(--heading);
-    font-size: 30px;
+    font-size: 28px;
     font-weight: 700;
     line-height: 1.1;
     letter-spacing: -0.02em;
@@ -92,7 +120,7 @@
 .donut-center span {
     margin-top: 5px;
     color: var(--muted);
-    font-family: var(--mono);
+    font-family: var(--font);
     font-size: 9.5px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -112,7 +140,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    color: var(--ink-2);
+    color: var(--text-2);
     font-size: 12.5px;
 }
 
@@ -123,8 +151,8 @@
 
 .donut-legend b {
     margin-left: auto;
-    font-family: var(--mono);
-    font-size: 11px;
+    font-family: var(--font);
+    font-size: 12px;
     font-weight: 500;
     font-variant-numeric: tabular-nums;
 }

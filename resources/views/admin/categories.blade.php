@@ -9,36 +9,26 @@
     </div>
 </div>
 
-@include('partials.master-nav')
+<x-master-nav :counts="$navCounts">
+    <x-button type="button" data-bs-toggle="modal" data-bs-target="#dlg-tambah-kategori">
+        <x-icon name="plus" :size="16" /> Tambah kategori
+    </x-button>
+</x-master-nav>
 
-<div class="card">
-    <div class="card-head">
-        <div>
-            <h3 class="card-title">Tambah kategori</h3>
-        </div>
-    </div>
-    <div class="card-body">
-        <form method="POST" action="{{ route('admin.kategori.store') }}" class="row g-3 align-items-end">
-            @csrf
-            <div class="col-12 col-md-8">
-                <x-form.input name="name" label="Nama kategori baru" required maxlength="100"
-                    placeholder="Contoh: Kebocoran atap" />
-            </div>
-            <div class="col-12 col-md-4">
-                <x-button type="submit"><x-icon name="plus" :size="16" /> Tambah kategori</x-button>
-            </div>
-        </form>
-    </div>
-</div>
+<x-modal id="dlg-tambah-kategori" title="Tambah kategori" :data-auto-open="$errors->any() ? '' : null">
+    <form id="kategori-create-form" method="POST" action="{{ route('admin.kategori.store') }}">
+        @csrf
+        <x-form.input name="name" label="Nama kategori baru" required maxlength="100"
+            placeholder="Contoh: Kebocoran atap" />
+    </form>
+    <x-slot:footer>
+        <x-button variant="ghost" type="button" data-bs-dismiss="modal">Batal</x-button>
+        <x-button type="submit" form="kategori-create-form">Simpan kategori</x-button>
+    </x-slot:footer>
+</x-modal>
+<button type="button" class="d-none" data-open-if-error data-bs-toggle="modal" data-bs-target="#dlg-tambah-kategori"></button>
 
-<div class="card u-mt-4">
-    <div class="card-head">
-        <div>
-            <h3 class="card-title">Daftar kategori</h3>
-            <p class="card-sub">{{ $categories->count() }} kategori terdaftar.</p>
-        </div>
-    </div>
-    <div class="card-body">
+<x-card title="Daftar kategori" sub="{{ $categories->count() }} kategori terdaftar." class="mt-4">
         @if ($categories->isEmpty())
             <x-empty-state title="Belum ada kategori" text="Tambahkan jenis masalah agar mahasiswa bisa melapor." icon="tag" />
         @else
@@ -66,7 +56,7 @@
                                     <div class="table-actions d-flex gap-2 justify-content-end">
                                         <x-button variant="ghost" size="sm" type="submit" form="kategori-update-{{ $category->id }}">Simpan</x-button>
                                         <form method="POST" action="{{ route('admin.kategori.destroy', $category) }}"
-                                              data-confirm="Hapus kategori {{ $category->name }}?">
+                                              data-confirm="Hapus kategori {{ $category->name }}?{{ $category->reports_count ? ' '.$category->reports_count.' laporan memakai kategori ini, jadi kategori ini tidak bisa dihapus.' : ' Kategori akan dihapus permanen.' }}">
                                             @csrf
                                             @method('DELETE')
                                             <x-button variant="danger" size="sm" type="submit">Hapus</x-button>
@@ -79,6 +69,5 @@
                 </table>
             </div>
         @endif
-    </div>
-</div>
+</x-card>
 @endsection

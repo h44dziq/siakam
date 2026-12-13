@@ -15,7 +15,7 @@
     align-items: center;
     padding: 16px 12px;
     border-bottom: 1px solid var(--line);
-    border-radius: 14px;
+    // border-radius: var(--r-lg);
     transition:
         background 0.12s ease,
         box-shadow 0.12s ease;
@@ -51,7 +51,7 @@
 
 .meta-ink {
     margin-top: 5px;
-    color: var(--ink-2);
+    color: var(--text-2);
 }
 
 .report-card-side {
@@ -62,7 +62,7 @@
 
 .report-card-side .when {
     color: var(--muted);
-    font-family: var(--mono);
-    font-size: 10px;
+    font-family: var(--font);
+    font-size: 12px;
     white-space: nowrap;
 }

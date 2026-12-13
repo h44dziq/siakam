@@ -5,7 +5,7 @@
 <div class="text-center mb-4">
     <span class="kicker">Pendaftaran mahasiswa</span>
     <h2>Daftar sebagai mahasiswa</h2>
-    <p class="text-muted">Gunakan email kampus. Email tidak bisa diubah setelah akun dibuat.</p>
+    <p class="muted">Gunakan email kampus. Email tidak bisa diubah setelah akun dibuat.</p>
 </div>
 
 @if ($errors->any())
@@ -18,11 +18,11 @@
 
 <form method="POST" action="{{ route('register') }}" class="needs-validation" novalidate>
     @csrf
-    <div class="row g-3">
+    <div class="row g-4">
         <div class="col-12">
             <x-form.input name="username" label="Username" required autofocus
                 :value="old('username')" autocomplete="username" maxlength="50"
-                placeholder="Nama tampilan Anda" />
+                placeholder="Nama tampilan" />
         </div>
         <div class="col-12">
             <x-form.input name="email" type="email" label="Email kampus" required

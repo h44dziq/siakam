@@ -18,19 +18,18 @@
 <div class="page-head">
     <div>
         <a class="link" href="{{ $back }}">← Kembali ke daftar</a>
-        <span class="kicker kicker-block">Laporan / #{{ $report->id }}</span>
-        <h2 class="page-title u-mt-4">{{ $report->category->name }}</h2>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <h2 class="page-title">{{ $report->category->name }}</h2>
+            <x-status-badge :status="$report->status" />
+        </div>
         <p class="page-sub">
-            Laporan <span class="badge text-bg-secondary">#{{ $report->id }}</span> · dikirim {{ $report->created_at->translatedFormat('d F Y, H:i') }}
+            Laporan <span class="badge badge-neutral">#{{ $report->id }}</span> · dikirim {{ $report->created_at->translatedFormat('d F Y, H:i') }}
         </p>
     </div>
     <div class="page-actions">
         <div class="action-group">
-            <x-status-badge :status="$report->status" />
-        </div>
-        <div class="action-group">
             @if ($u->role === 'admin')
-                <a class="btn" href="{{ route('admin.laporan.edit', $report) }}">Edit laporan</a>
+                <x-button variant="primary" tag="a" href="{{ route('admin.laporan.edit', $report) }}">Ubah laporan</x-button>
             @endif
             @if ($canDelete)
                 <form method="POST" action="{{ route('laporan.destroy', $report) }}"
@@ -46,15 +45,8 @@
 
 <div class="row g-4">
     <div class="col-12 col-lg-8">
-        <div class="card">
-            <div class="card-head">
-                <div>
-                    <h3 class="card-title">Informasi laporan</h3>
-                    <p class="card-sub">Detail lokasi, pelapor, dan deskripsi masalah.</p>
-                </div>
-            </div>
-            <div class="card-body">
-                <dl class="row g-3">
+        <x-card title="Informasi laporan" sub="Detail lokasi, pelapor, dan deskripsi masalah.">
+                <dl class="row g-4">
                     <div class="col-4"><dt>Gedung</dt></div>
                     <div class="col-8"><dd>{{ $report->room->building->name }}</dd></div>
                     <div class="col-4"><dt>Ruangan</dt></div>
@@ -63,7 +55,7 @@
                         <dt>Pelapor</dt>
                     </div>
                     <div class="col-8">
-                        <dd>{{ $report->user->name }}@if ($report->user->nim) <span class="text-muted small">({{ $report->user->nim }})</span>@endif</dd>
+                        <dd>{{ $report->user->name }}@if ($report->user->nim) <span class="muted small">({{ $report->user->nim }})</span>@endif</dd>
                     </div>
                     <div class="col-4"><dt>Jenis masalah</dt></div>
                     <div class="col-8"><dd>{{ $report->category->name }}</dd></div>
@@ -73,123 +65,104 @@
                     <div class="col-8"><dd>{{ $report->daysOpen() }} hari</dd></div>
                 </dl>
 
-                <div class="desc mt-3 p-3 bg-body-tertiary rounded">{{ $report->description }}</div>
+                <div class="desc">{{ $report->description }}</div>
 
                 @if ($report->photo_path)
-                    <div class="photo-wrap mt-3 position-relative">
-                        <img class="photo img-fluid rounded" src="{{ route('foto.show', $report) }}" alt="Foto bukti laporan #{{ $report->id }}">
+                    <div class="photo-wrap">
+                        <img class="photo" src="{{ route('foto.show', $report) }}" alt="Foto bukti laporan #{{ $report->id }}">
                         @if ($u->role === 'admin')
                             <form method="POST" action="{{ route('admin.laporan.foto.destroy', $report) }}"
-                                  data-confirm="Hapus foto bukti laporan #{{ $report->id }}? Laporan dan riwayat penanganannya tetap tersimpan."
-                                  class="position-absolute top-0 end-0 m-2">
+                                  data-confirm="Hapus foto bukti laporan #{{ $report->id }}? Laporan dan riwayat penanganannya tetap tersimpan.">
                                 @csrf
                                 @method('DELETE')
-                                <x-button variant="ghost" size="sm" type="submit" class="p-1" aria-label="Hapus foto">
+                                <button type="submit" class="photo-delete-btn" aria-label="Hapus foto">
                                     <x-icon name="trash" :size="14" />
-                                </x-button>
+                                </button>
                             </form>
                         @endif
                     </div>
                 @endif
-            </div>
-        </div>
+        </x-card>
 
         @if ($canHandle)
-            <form class="card u-mt-4" method="POST" action="{{ route('admin.laporan.status', $report) }}">
-                @csrf
-                @method('PATCH')
-                <input type="hidden" name="status" value="{{ $next }}">
-                <div class="card-head">
-                    <div>
-                        <h3 class="card-title">{{ $next === 'in_progress' ? 'Mulai tangani laporan' : 'Tandai laporan selesai' }}</h3>
-                        <p class="card-sub">Status hanya bisa maju satu tahap dan tidak bisa dikembalikan.</p>
-                    </div>
-                    <span class="badge text-bg-{{ $next === 'in_progress' ? 'info' : 'success' }}">{{ \App\Models\Report::LABELS[$next] }}</span>
-                </div>
-                <div class="card-body">
-                    <div class="row g-3">
+            <x-card :title="$next === 'in_progress' ? 'Mulai tangani laporan' : 'Tandai laporan selesai'" sub="Status hanya bisa maju satu tahap dan tidak bisa dikembalikan." class="mt-4">
+                <x-slot:header>
+                    <x-status-badge :status="$next" />
+                </x-slot:header>
+                <form method="POST" action="{{ route('admin.laporan.status', $report) }}" id="laporan-status-form">
+                    @csrf
+                    @method('PATCH')
+                    <input type="hidden" name="status" value="{{ $next }}">
+                    <div class="row g-4">
                         <div class="col-12">
-                            <x-form.textarea name="note" label="Catatan penanganan <span class='text-muted'>(opsional)</span>"
+                            <x-form.textarea name="note" label="Catatan penanganan (opsional)"
                                 maxlength="500"
                                 placeholder="{{ $next === 'in_progress' ? 'Contoh: petugas menuju lokasi sekarang.' : 'Contoh: kabel dipasang ulang, proyektor sudah menyala.' }}" />
                         </div>
                     </div>
-                </div>
-                <div class="card-foot">
-                    <x-button type="submit">
-                        <x-icon name="check" :size="16" />
-                        {{ $next === 'in_progress' ? 'Ubah ke Diproses' : 'Ubah ke Selesai' }}
-                    </x-button>
-                </div>
-            </form>
+                    <x-slot:footer>
+                        <x-button type="submit" form="laporan-status-form">
+                            <x-icon name="check" :size="16" />
+                            {{ $next === 'in_progress' ? 'Ubah ke Diproses' : 'Ubah ke Selesai' }}
+                        </x-button>
+                    </x-slot:footer>
+                </form>
+            </x-card>
         @elseif ($u->role === 'pemimpin')
-            <div class="card u-mt-4">
-                <div class="card-body">
-                    <div class="alert alert-info">
-                        Mode pengawasan: Pemimpin dapat melihat seluruh riwayat penanganan, tetapi tidak dapat mengubah status laporan.
-                    </div>
+            <x-card class="mt-4">
+                <div class="alert alert-info">
+                    Mode pengawasan: Pemimpin dapat melihat seluruh riwayat penanganan, tetapi tidak dapat mengubah status laporan.
                 </div>
-            </div>
+            </x-card>
         @endif
     </div>
 
     <div class="col-12 col-lg-4">
-        <div class="card">
-            <div class="card-head"><h3 class="card-title">Progres penanganan</h3></div>
-            <div class="card-body">
-                <div class="stepper d-flex gap-2">
-                    @foreach (\App\Models\Report::LABELS as $key => $label)
-                        @php $step = $loop->iteration; @endphp
-                        <div class="step flex-fill text-center {{ $step < $report->step() ? 'is-done' : ($step === $report->step() ? 'is-current' : '') }}">
-                            {{ $label }}
-                        </div>
-                    @endforeach
+        <x-card title="Progres penanganan">
+            <div class="stepper d-flex gap-2">
+                @foreach (\App\Models\Report::LABELS as $key => $label)
+                    @php $step = $loop->iteration; @endphp
+                    <div class="step flex-fill text-center {{ $step < $report->step() ? 'is-done' : ($step === $report->step() ? 'is-current' : '') }}">
+                        {{ $label }}
+                    </div>
+                @endforeach
+            </div>
+            <div class="mt-3">
+                <div class="d-flex justify-content-between mb-1">
+                    <span class="muted small">Langkah selesai</span>
+                    <b>{{ $report->step() }} / 3</b>
                 </div>
-                <div class="mt-3">
-                    <div class="d-flex justify-content-between mb-1">
-                        <span class="text-muted small">Langkah selesai</span>
-                        <b>{{ $report->step() }} / 3</b>
-                    </div>
-                    <div class="progress" style="height: 8px;">
-                        <div class="progress-bar" style="width: {{ (int) round($report->step() / 3 * 100) }}%"></div>
-                    </div>
+                <div class="progress">
+                    <div class="progress-bar" style="width: {{ (int) round($report->step() / 3 * 100) }}%"></div>
                 </div>
             </div>
-        </div>
+        </x-card>
 
-        <div class="card u-mt-4">
-            <div class="card-head">
-                <div>
-                    <h3 class="card-title">Riwayat penanganan</h3>
-                    <p class="card-sub">Semua perubahan status tercatat permanen.</p>
-                </div>
-            </div>
-            <div class="card-body">
-                <div class="timeline">
-                    @foreach ($report->histories->reverse() as $history)
-                        @php
-                            $tone = match ($history->to_status) {
-                                'resolved' => 'is-success',
-                                'in_progress' => 'is-info',
-                                default => 'is-warn',
-                            };
-                        @endphp
-                        <div class="timeline-item {{ $tone }}">
-                            <span class="timeline-dot"></span>
-                            <div class="timeline-body">
-                                <b>{{ \App\Models\Report::LABELS[$history->to_status] ?? $history->to_status }}</b>
-                                <div class="timeline-meta">
-                                    {{ $history->author->name }} · {{ $history->created_at->translatedFormat('d M Y, H:i') }}
-                                </div>
-                                @if ($history->note)
-                                    <div class="timeline-note small text-muted">{{ $history->note }}</div>
-                                @endif
+        <x-card title="Riwayat penanganan" sub="Semua perubahan status tercatat permanen." class="mt-4">
+            <div class="timeline">
+                @foreach ($report->histories->reverse() as $history)
+                    @php
+                        $tone = match ($history->to_status) {
+                            'resolved' => 'is-success',
+                            'in_progress' => 'is-info',
+                            default => 'is-warn',
+                        };
+                    @endphp
+                    <div class="timeline-item {{ $tone }}">
+                        <span class="timeline-dot"></span>
+                        <div class="timeline-body">
+                            <b>{{ \App\Models\Report::LABELS[$history->to_status] ?? $history->to_status }}</b>
+                            <div class="timeline-meta">
+                                {{ $history->author->name }} · {{ $history->created_at->translatedFormat('d M Y, H:i') }}
                             </div>
+                            @if ($history->note)
+                                <div class="timeline-note small muted">{{ $history->note }}</div>
+                            @endif
                         </div>
-                    @endforeach
-                </div>
+                    </div>
+                @endforeach
             </div>
-        </div>
+        </x-card>
     </div>
 </div>
 @endsection

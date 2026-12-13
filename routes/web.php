@@ -42,7 +42,7 @@ Route::middleware(['auth', 'role:mahasiswa,admin,pemimpin'])->group(function () 
 
 // Admin: satu pusat kerja "Laporan" (ringkasan + pengelolaan + rekap)
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/', fn () => redirect()->route('admin.laporan.index'))->name('dashboard');
+    Route::get('/', [Admin\ReportController::class, 'dashboard'])->name('dashboard');
 
     Route::get('/laporan', [Admin\ReportController::class, 'index'])->name('laporan.index');
     Route::get('/laporan/export', [Admin\ReportController::class, 'export'])->name('laporan.export');

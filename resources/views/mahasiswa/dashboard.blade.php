@@ -15,64 +15,43 @@
         <h2 class="page-title">Halo, {{ $u->name }}.</h2>
         <p class="page-sub">
             @if ($active > 0)
-                Ada {{ $active }} laporan Anda yang masih berjalan. Pantau perkembangannya di bawah.
+                Ada {{ $active }} laporanmu yang masih berjalan. Pantau perkembangannya di bawah.
             @elseif ($stats['total'] > 0)
-                Semua laporan Anda sudah selesai. Terima kasih sudah menjaga fasilitas kampus.
+                Semua laporanmu sudah selesai. Terima kasih sudah menjaga fasilitas kampus.
             @else
-                Menemukan fasilitas yang bermasalah? Kirim laporan pertama Anda dalam satu menit.
+                Menemukan fasilitas yang bermasalah? Kirim laporan pertamamu dalam satu menit.
             @endif
         </p>
     </div>
     <div class="page-actions">
-        <a class="btn btn-primary" href="{{ route('mahasiswa.laporan.create') }}">
+        <x-button variant="primary" tag="a" href="{{ route('mahasiswa.laporan.create') }}">
             <x-icon name="plus" :size="15" /> Buat laporan
-        </a>
+        </x-button>
     </div>
 </div>
 
-<div class="row g-3 u-mb-4">
+<div class="row g-4 mb-4">
     <div class="col-6 col-md-3">
-        <div class="stat-card">
-            <span>Total laporan</span>
-            <b>{{ $stats['total'] }}</b>
-            <small>Semua yang Anda kirim</small>
-        </div>
+        <x-stat-card label="Total laporan" :value="$stats['total']" />
     </div>
     <div class="col-6 col-md-3">
-        <div class="stat-card">
-            <span>Menunggu</span>
-            <b class="text-warning">{{ $stats['reported'] }}</b>
-            <small>Belum diverifikasi</small>
-        </div>
+        <x-stat-card label="Menunggu" :value="$stats['reported']" tone="warn" />
     </div>
     <div class="col-6 col-md-3">
-        <div class="stat-card">
-            <span>Diproses</span>
-            <b class="text-info">{{ $stats['in_progress'] }}</b>
-            <small>Sedang ditangani</small>
-        </div>
+        <x-stat-card label="Diproses" :value="$stats['in_progress']" tone="info" />
     </div>
     <div class="col-6 col-md-3">
-        <div class="stat-card">
-            <span>Selesai</span>
-            <b class="text-success">{{ $stats['resolved'] }}</b>
-            <small>Sudah tuntas</small>
-        </div>
+        <x-stat-card label="Selesai" :value="$stats['resolved']" tone="success" />
     </div>
 </div>
 
-<div class="card u-mt-4">
-    <div class="card-head">
-        <div>
-            <h3 class="card-title">Aktivitas laporan</h3>
-            <p class="card-sub">Enam laporan terakhir yang Anda kirim.</p>
-        </div>
+<x-card title="Aktivitas laporan" sub="Enam laporan terakhir yang kamu kirim." class="mt-4">
+    <x-slot:header>
         <a class="link" href="{{ route('mahasiswa.riwayat') }}">Lihat semua <x-icon name="chevron-right" :size="12" /></a>
-    </div>
-    <div class="card-body">
+    </x-slot:header>
         @if ($reports->isEmpty())
             <x-empty-state title="Belum ada laporan"
-                text="Menemukan fasilitas rusak atau pemborosan listrik? Kirim laporan pertama Anda."
+                text="Menemukan fasilitas rusak atau pemborosan listrik? Kirim laporan pertamamu."
                 icon="inbox">
                 <a class="btn btn-soft btn-sm" href="{{ route('mahasiswa.laporan.create') }}">Buat laporan</a>
             </x-empty-state>
@@ -83,7 +62,7 @@
                         <div class="report-card-main">
                             <div class="report-card-title">
                                 {{ $report->category->name }}
-                                <span class="badge text-bg-secondary">#{{ $report->id }}</span>
+                                <x-badge variant="neutral">#{{ $report->id }}</x-badge>
                             </div>
                             <div class="report-card-meta">
                                 {{ $report->room->label() }} · {{ $report->room->building->name }}
@@ -98,6 +77,5 @@
                 @endforeach
             </div>
         @endif
-    </div>
-</div>
+</x-card>
 @endsection

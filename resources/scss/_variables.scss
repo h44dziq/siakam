@@ -4,43 +4,54 @@
 // ==========================================================================
 
 // Tipografi
-$font-family-sans-serif: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-$font-family-monospace: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-$headings-font-family: "Manrope", "Inter", system-ui, -apple-system, sans-serif;
+$font-family-sans-serif:
+    "Inter",
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
+$font-family-monospace: ui-monospace, "SFMono-Regular", "Cascadia Mono",
+    "Segoe UI Mono", Consolas, monospace;
+$headings-font-family:
+    "Plus Jakarta Sans",
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
 $font-size-base: 0.875rem;
 $font-size-sm: 0.8125rem;
 $line-height-base: 1.6;
 $headings-font-weight: 600;
 $headings-margin-bottom: 0;
 $paragraph-margin-bottom: 0.75rem;
-$body-color: #15171c;
-$body-bg: #edefea;
+$body-color: #14171a; // nilai dasar; tema aktual dari --bs-body-* di _tokens.scss
+$body-bg: #f4f6f2;
 
 // Warna tema (WCAG AA terhadap body-bg/white)
-$primary: #2f7d57;
-$secondary: #7b818b;
-$success: #2f9468;
-$info: #4f74e3;
-$warning: #b86f10;
-$danger: #a33226;
-$light: #fbfbf9;
-$dark: #15171c;
+$primary: #398117;
+$secondary: #666c7a;
+$success: #227650;
+$info: #2f64ba;
+$warning: #9c5e08;
+$danger: #b42318;
+$light: #ffffff;
+$dark: #14171a;
 
-$link-color: #246349;
-$link-hover-color: #2f7d57;
+$link-color: #2a6310;
+$link-hover-color: #398117;
 $link-decoration: none;
-$link-hover-decoration: underline;
+$link-hover-decoration: none;
 
 // ===== TOKEN KONSISTEN (single source of truth) =====
 // Radius: 3 nilai saja
-$radius-control: 0.75rem;    // input, button, select (sama tinggi)
-$radius-card: 1rem;          // kartu, modal
-$radius-pill: 99rem;         // badge, tab, pill button
+$radius-control: 0.875rem; // input, button, select (sama tinggi)
+$radius-card: 1.5rem; // kartu, modal
+$radius-pill: 99rem; // badge, tab, pill button
 
-$border-color: #e6e8e3;
+$border-color: #e6e8e2;
 
 // Spacing: 1 nilai padding kartu untuk header/body/footer
-$card-padding: 1.25rem;
+$card-padding: 1.5rem;
 
 // Control height: input & button sama (min-height ~40px = 2.5rem)
 $control-height: 2.5rem;
@@ -48,16 +59,16 @@ $control-padding-y: 0.5625rem; // derived: (2.5rem - 14px * 1.6) / 2 ≈ 0.5625r
 $control-padding-x: 1rem;
 
 // Shadow: 2 level max
-$shadow-sm: 0 1px 2px rgba(21, 23, 28, 0.06);
-$shadow-md: 0 4px 12px rgba(21, 23, 28, 0.08);
+$shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+$shadow-md: 0 4px 12px rgba(16, 24, 40, 0.08);
 
 // Tipografi scale
-$fs-xs: 0.6875rem;   // 11px - caption
-$fs-sm: 0.8125rem;   // 13px - label, small
-$fs-base: 0.875rem;  // 14px - body
-$fs-lg: 1rem;        // 16px - card title
-$fs-xl: 1.125rem;    // 18px - page title
-$fs-2xl: 1.5rem;     // 24px - heading
+$fs-xs: 0.75rem; // 12px - caption (minimum, tidak ada teks di bawah ini)
+$fs-sm: 0.8125rem; // 13px - label, small
+$fs-base: 0.875rem; // 14px - body
+$fs-lg: 1rem; // 16px - card title
+$fs-xl: 1.125rem; // 18px - page title
+$fs-2xl: 1.5rem; // 24px - heading
 
 // ===== BOOTSTRAP VARIABLE OVERRIDES (derived from tokens) =====
 
@@ -69,52 +80,53 @@ $border-radius-xl: $radius-card;
 $border-radius-xxl: $radius-card;
 
 // Tombol — height sama dengan input
-$btn-padding-y: 0.5625rem;  // (2.5rem - 14px * 1.6) / 2 ≈ 0.5625rem
+$btn-padding-y: 0.5625rem; // (2.5rem - 14px * 1.6) / 2 ≈ 0.5625rem
 $btn-padding-x: 1rem;
 $btn-font-size: $fs-base;
 $btn-font-weight: 600;
-$btn-border-radius: $radius-pill;       // pill untuk tombol
-$btn-border-radius-sm: $radius-control; // sm pakai control radius
-$btn-border-radius-lg: $radius-control;
-$btn-focus-box-shadow: 0 0 0 0.1875rem rgba(71, 168, 120, 0.18);
+$btn-border-radius: $radius-pill; // tombol pil
+$btn-border-radius-sm: $radius-pill;
+$btn-border-radius-lg: $radius-pill;
+$btn-focus-box-shadow: 0 0 0 0.1875rem var(--focus-ring);
 $btn-disabled-opacity: 0.5;
 
 // Form — height sama dengan button
 $input-padding-y: 0.5625rem;
 $input-padding-x: 1rem;
 $input-font-size: $fs-base;
-$input-bg: #f3f4f0;
-$input-color: #15171c;
-$input-border-color: $border-color;
+$input-bg: var(--surface-2);
+$input-color: var(--text);
+$input-border-color: var(--line);
 $input-border-radius: $radius-control;
-$input-placeholder-color: #7b818b;
-$input-focus-bg: #fff;
-$input-focus-border-color: #47a878;
-$input-focus-color: #15171c;
-$input-focus-box-shadow: 0 0 0 0.1875rem rgba(71, 168, 120, 0.18);
-$input-disabled-bg: #f3f4f0;
-$input-disabled-color: #7b818b;
+$input-placeholder-color: var(--muted);
+$input-focus-bg: var(--surface-2);
+$input-focus-border-color: var(--primary);
+$input-focus-color: var(--text);
+$input-focus-box-shadow: 0 0 0 0.1875rem var(--focus-ring);
+$input-disabled-bg: var(--surface-2);
+$input-disabled-color: var(--muted);
 $form-label-margin-bottom: 0.375rem;
 $form-label-font-size: $fs-sm;
 $form-label-font-weight: 500;
-$form-label-color: #5c626a;
+$form-label-color: var(--text-2);
 $form-text-font-size: $fs-xs;
-$form-text-color: #7b818b;
+$form-text-color: var(--muted);
 $enable-validation-icons: false;
 
 // Tabel
 $table-cell-padding-y: 0.75rem;
 $table-cell-padding-x: 0.875rem;
 $table-border-color: $border-color;
-$table-hover-bg: #eaebe6;
+$table-hover-bg: var(--surface-2);
 $table-th-font-weight: 500;
-$table-color: #15171c;
+$table-color: var(--text);
 $table-bg: transparent;
 
 // Kartu — 1 padding untuk header/body/footer
 $card-border-width: 0;
+$card-border-color: $border-color;
 $card-border-radius: $radius-card;
-$card-bg: #fff;
+$card-bg: var(--surface);
 $card-spacer-y: $card-padding;
 $card-spacer-x: $card-padding;
 $card-cap-padding-y: $card-padding;
@@ -139,10 +151,10 @@ $pagination-padding-y: 0.375rem;
 $pagination-padding-x: 0.75rem;
 $pagination-font-size: $fs-sm;
 $pagination-border-radius: $radius-control;
-$pagination-color: #3c434d;
+$pagination-color: var(--text-2);
 $pagination-border-color: transparent;
-$pagination-hover-color: #15171c;
-$pagination-hover-bg: #f3f4f0;
+$pagination-hover-color: var(--text);
+$pagination-hover-bg: var(--surface-2);
 $pagination-hover-border-color: transparent;
 $pagination-active-bg: $primary;
 $pagination-active-border-color: $primary;
@@ -151,37 +163,20 @@ $pagination-disabled-border-color: transparent;
 
 // Modal
 $modal-inner-padding: $card-padding;
-$modal-content-bg: #fff;
+$modal-content-bg: var(--surface);
 $modal-content-border-width: 1px;
-$modal-content-border-color: #d3d6cf;
+$modal-content-border-color: var(--line-strong);
 $modal-content-border-radius: $radius-card;
 $modal-header-border-width: 0;
 $modal-footer-border-width: 0;
-$modal-backdrop-bg: #0a121c;
+$modal-backdrop-bg: #0b0c0e;
 $modal-backdrop-opacity: 0.55;
 
 // Fitur Bootstrap yang tidak dipakai (menekan ukuran CSS)
 $enable-dark-mode: false;
-$enable-gradients: false;
+$enable-ts: false;
 $enable-shadows: false;
 $enable-rfs: false;
 $enable-negative-margins: false;
 $enable-caret: false;
 $enable-smooth-scroll: false;
-
-// ===== CUSTOM CSS VARIABLES (untuk partials) =====
-$scss-custom-variables: (
-  "radius-control": $radius-control,
-  "radius-card": $radius-card,
-  "radius-pill": $radius-pill,
-  "card-padding": $card-padding,
-  "control-height": $control-height,
-  "shadow-sm": $shadow-sm,
-  "shadow-md": $shadow-md,
-  "fs-xs": $fs-xs,
-  "fs-sm": $fs-sm,
-  "fs-base": $fs-base,
-  "fs-lg": $fs-lg,
-  "fs-xl": $fs-xl,
-  "fs-2xl": $fs-2xl,
-);

@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Manajemen Pengguna')
+@section('title', 'Pengguna')
 
 @section('content')
 @php
@@ -8,7 +8,7 @@
 @endphp
 <div class="page-head">
     <div>
-        <h2 class="page-title">Manajemen pengguna</h2>
+        <h2 class="page-title">Pengguna</h2>
         <p class="page-sub">Akun tidak dihapus, hanya dinonaktifkan, agar riwayat laporan tetap utuh.</p>
     </div>
     @if ($tab === 'admin')
@@ -19,14 +19,10 @@
         </div>
     @endif
 </div>
-<nav class="tabs" aria-label="Jenis akun">
-    <a class="tab {{ $tab === 'mahasiswa' ? 'on' : '' }}" href="{{ route('admin.users', 'mahasiswa') }}">
-        Mahasiswa <span class="count-pill">{{ $counts['mahasiswa'] ?? 0 }}</span>
-    </a>
-    <a class="tab {{ $tab === 'admin' ? 'on' : '' }}" href="{{ route('admin.users', 'admin') }}">
-        Admin <span class="count-pill">{{ $counts['admin'] ?? 0 }}</span>
-    </a>
-</nav>
+<x-tabs :tabs="[
+    ['key' => 'mahasiswa', 'label' => 'Mahasiswa', 'href' => route('admin.users', 'mahasiswa'), 'count' => $counts['mahasiswa'] ?? 0, 'active' => $tab === 'mahasiswa'],
+    ['key' => 'admin', 'label' => 'Admin', 'href' => route('admin.users', 'admin'), 'count' => $counts['admin'] ?? 0, 'active' => $tab === 'admin'],
+]" :active="$tab" aria-label="Jenis akun" />
 
 <form class="filters" method="GET">
     <div class="row g-2 align-items-end">
@@ -34,10 +30,10 @@
             <x-form.input name="q" label="Cari akun" :value="request('q')"
                 placeholder="Nama, email{{ $tab === 'mahasiswa' ? ', atau NIM' : '' }}" />
         </div>
-        <div class="col-12 col-md-5 mb-3 d-flex align-items-center justify-content-start justify-content-md-end gap-2">
-            <x-button variant="soft" type="submit"><x-icon name="search" :size="15" /> Cari</x-button>
+        <div class="col-12 col-md-5 d-flex align-items-center justify-content-start justify-content-md-end gap-2">
+            <x-button type="submit"><x-icon name="search" :size="15" /> Cari</x-button>
             @if (request('q'))
-                <a class="btn btn-ghost" href="{{ route('admin.users', $tab) }}">Reset</a>
+                <x-button variant="ghost" tag="a" href="{{ route('admin.users', $tab) }}">Reset</x-button>
             @endif
         </div>
     </div>
@@ -59,7 +55,7 @@
                     <tr>
                         <td>
                             <span class="cell-title">{{ $user->name }}</span>
-                            @if ($user->id === $me)<span class="cell-sub">Akun Anda</span>@endif
+                            @if ($user->id === $me)<span class="cell-sub">Akunmu</span>@endif
                         </td>
                         <td class="d-none d-md-table-cell">{{ $user->email }}</td>
                         @if ($tab === 'mahasiswa')<td class="d-none d-md-table-cell">{{ $user->nim ?: '—' }}</td>@endif
@@ -88,7 +84,7 @@
                                         </x-button>
                                     </form>
                                 @else
-                                    <a class="btn btn-sm btn-ghost" href="{{ route('profil.edit') }}">Profil</a>
+                                    <x-button variant="ghost" size="sm" tag="a" href="{{ route('profil.edit') }}">Profil</x-button>
                                 @endif
                             </div>
                         </td>
@@ -123,7 +119,7 @@
             <x-form.input name="password_confirmation" label="Ulangi password" type="password" required minlength="8" autocomplete="new-password" />
         </form>
         <x-slot:footer>
-            <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Batal</button>
+            <x-button variant="ghost" tag="button" type="button" data-bs-dismiss="modal">Batal</x-button>
             <x-button type="submit" form="user-create-form">Simpan akun</x-button>
         </x-slot:footer>
     </x-modal>
@@ -144,7 +140,7 @@
             <x-form.select name="is_active" label="Status akun" :options="[1 => 'Aktif', 0 => 'Nonaktif']" />
         </form>
         <x-slot:footer>
-            <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Batal</button>
+            <x-button variant="ghost" tag="button" type="button" data-bs-dismiss="modal">Batal</x-button>
             <x-button type="submit" form="user-edit-form">Simpan perubahan</x-button>
         </x-slot:footer>
     </x-modal>
@@ -155,7 +151,3 @@
         data-bs-target="#dlg-edit" tabindex="-1" aria-hidden="true"></button>
 @endif
 @endsection
-
-@push('scripts')
-    @vite('resources/js/modal.js')
-@endpush

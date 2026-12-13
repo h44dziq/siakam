@@ -26,10 +26,8 @@
 
 .facts dt {
     color: var(--muted);
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 500;
 }
 
 .facts dd {
@@ -41,7 +39,7 @@
 .desc {
     margin-top: 22px;
     padding-top: 18px;
-    color: var(--ink-2);
+    color: var(--text-2);
     font-size: 13.5px;
     white-space: pre-line;
     border-top: 1px solid var(--line);
@@ -59,7 +57,7 @@
     margin-top: 20px;
     background: var(--surface-2);
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: var(--r);
 }
 
 .photo-delete-btn {
@@ -71,8 +69,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--red);
-    color: #fff;
+    background: var(--danger);
+    color: var(--on-primary);
     border: 0;
     border-radius: 50%;
     cursor: pointer;
@@ -87,7 +85,7 @@
 }
 
 .photo-delete-btn:hover {
-    background: var(--red);
+    background: var(--danger);
 }
 
 .stepper {
@@ -101,7 +99,7 @@
     background: transparent;
     color: var(--muted);
     font-family: var(--font);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-align: left;
@@ -115,10 +113,16 @@
 
 .step.is-done,
 .step.is-current {
-    color: var(--ink);
-    border-bottom-color: var(--accent);
+    color: var(--text);
+    border-bottom-color: var(--primary);
 }
 
 .step.is-current {
     font-weight: 600;
+}
+
+@media (hover: none) {
+    .photo-delete-btn {
+        opacity: 1;
+    }
 }

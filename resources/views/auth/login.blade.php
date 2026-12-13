@@ -5,7 +5,7 @@
 <div class="text-center mb-4">
     <span class="kicker">Portal SIAKAM</span>
     <h2>Selamat datang kembali</h2>
-    <p class="text-muted">Masuk untuk memantau laporan fasilitas kampus.</p>
+    <p class="muted">Masuk untuk memantau laporan fasilitas kampus.</p>
 </div>
 
 @if ($errors->any())
@@ -14,7 +14,7 @@
 
 <form method="POST" action="{{ route('login') }}" class="needs-validation" novalidate>
     @csrf
-    <div class="row g-3">
+    <div class="row g-4">
         <div class="col-12">
             <x-form.input name="email" type="email" label="Email" required autofocus
                 :value="old('email')" autocomplete="username"

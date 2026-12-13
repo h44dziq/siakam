@@ -12,7 +12,7 @@
     overflow-x: auto;
     background: var(--surface-3);
     border: 0;
-    border-radius: 14px;
+    border-radius: 99px;
 }
 
 .tab,
@@ -23,10 +23,10 @@
     padding: 8px 16px;
     margin: 0;
     border: 0;
-    border-radius: 11px;
+    border-radius: 99px;
     color: var(--muted);
     font-family: var(--font);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 500;
     letter-spacing: 0;
     text-transform: none;
@@ -35,38 +35,40 @@
 
 .tab:hover,
 .status-tab:hover {
-    color: var(--ink);
+    color: var(--text);
 }
 
 .tab.on,
 .status-tab.on {
-    background: #fff;
-    color: var(--ink);
+    background: var(--surface);
+    color: var(--text);
     font-weight: 600;
-    border: 0;
+    border: 1px solid var(--line);
+    box-shadow: none;
 }
 
-.status-tab > span {
+.count-pill,
+.tab-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 7px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 99px;
     color: var(--muted);
-    font-family: var(--mono);
-    font-size: 10.5px;
-    font-weight: 400;
+    font-size: 12px;
+    font-weight: 500;
     line-height: 1;
 }
 
-.status-tab.on > span {
-    color: var(--ink);
-}
-
-.count-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 0;
-    background: transparent;
-    color: var(--muted);
-    font-family: var(--mono);
-    font-size: 10px;
+.tab.on .count-pill,
+.status-tab.on .tab-count {
+    background: var(--primary-soft);
+    border-color: transparent;
+    color: var(--primary-strong);
 }
 
 // Filter riwayat: tab status + pencarian
@@ -86,25 +88,6 @@
 
 .list-tabs .status-tab {
     border-radius: 99px;
-}
-
-.list-tabs .tab-count {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 20px;
-    padding: 1px 7px;
-    color: var(--muted);
-    font-family: var(--mono);
-    font-size: 10px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 99px;
-}
-
-.list-tabs .status-tab.on .tab-count {
-    color: var(--accent-strong);
-    background: var(--accent-soft);
 }
 
 .report-search {
@@ -127,6 +110,6 @@
     width: 100%;
     height: var(--control-h);
     padding: 0 16px 0 40px;
-    font-size: 13px;
-    border-radius: 99px;
+    font-size: 14px;
+    border-radius: var(--r);
 }

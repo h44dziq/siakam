@@ -11,7 +11,7 @@
 }
 
 .mono {
-    font-family: var(--mono);
+    font-family: var(--font);
 }
 
 .nowrap {
@@ -44,7 +44,7 @@
 }
 
 .link:hover {
-    text-decoration: underline;
+    text-decoration: none;
 }
 
 .stack {
@@ -87,8 +87,7 @@
 }
 
 .meter-label b {
-    color: var(--ink);
-    font-family: var(--mono);
+    color: var(--text);
     font-size: 12px;
 }
 
@@ -102,16 +101,16 @@
 .progress i {
     display: block;
     height: 100%;
-    background: var(--ink);
+    background: var(--text);
     border-radius: inherit;
 }
 
 .progress.accent i {
-    background: var(--accent);
+    background: var(--primary);
 }
 
 .progress.gold i {
-    background: var(--gold);
+    background: var(--warning);
 }
 
 .data-note {
@@ -119,16 +118,13 @@
     align-items: center;
     gap: 7px;
     color: var(--muted);
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    font-size: 12px;
 }
 
 .data-note i {
     width: 6px;
     height: 6px;
-    background: var(--green);
+    background: var(--success);
 }
 
 .toolbar {
@@ -145,6 +141,31 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 10px;
+}
+
+.w-100 {
+    width: 100%;
+}
+
+.flex-fill {
+    flex: 1 1 auto;
+}
+
+.flex-shrink-0 {
+    flex-shrink: 0;
+}
+
+.list-loose {
+    padding-left: 1.25rem;
+    line-height: 1.9;
+    list-style: disc;
+}
+
+.progress-bar {
+    display: block;
+    height: 100%;
+    background: var(--primary);
+    border-radius: inherit;
 }
 
 .u-mt-20 {

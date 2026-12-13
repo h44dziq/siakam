@@ -15,6 +15,7 @@ class MasterDataController extends Controller
     {
         return view('admin.buildings', [
             'buildings' => Building::withCount(['rooms', 'reports'])->orderBy('name')->get(),
+            'navCounts' => $this->navCounts(),
         ]);
     }
 
@@ -33,6 +34,7 @@ class MasterDataController extends Controller
             'buildingId' => $f['building_id'] ?? null,
             'floor' => $f['floor'] ?? null,
             'q' => $f['q'] ?? null,
+            'navCounts' => $this->navCounts(),
         ]);
     }
 
@@ -40,7 +42,18 @@ class MasterDataController extends Controller
     {
         return view('admin.categories', [
             'categories' => Category::withCount('reports')->orderBy('name')->get(),
+            'navCounts' => $this->navCounts(),
         ]);
+    }
+
+    /** Jumlah tiap tab Data Fasilitas, dipakai sebagai pil angka di navigasi. */
+    private function navCounts(): array
+    {
+        return [
+            'gedung' => Building::count(),
+            'ruangan' => Room::count(),
+            'kategori' => Category::count(),
+        ];
     }
 
     public function storeBuilding(Request $request)
@@ -59,7 +72,7 @@ class MasterDataController extends Controller
 
     public function destroyBuilding(Building $building)
     {
-        return $this->safeDelete($building, 'Gedung masih punya ruangan atau laporan, jadi tidak bisa dihapus.');
+        return $this->safeDelete($building, 'Gedung masih punya ruangan atau laporan, jadi tidak bisa dihapus.', 'Gedung dihapus.');
     }
 
     public function storeRoom(Request $request)
@@ -88,7 +101,7 @@ class MasterDataController extends Controller
 
     public function destroyRoom(Room $room)
     {
-        return $this->safeDelete($room, 'Ruangan sudah dipakai di laporan, jadi tidak bisa dihapus.');
+        return $this->safeDelete($room, 'Ruangan sudah dipakai di laporan, jadi tidak bisa dihapus.', 'Ruangan dihapus.');
     }
 
     public function storeCategory(Request $request)
@@ -107,11 +120,11 @@ class MasterDataController extends Controller
 
     public function destroyCategory(Category $category)
     {
-        return $this->safeDelete($category, 'Kategori sudah dipakai di laporan, jadi tidak bisa dihapus.');
+        return $this->safeDelete($category, 'Kategori sudah dipakai di laporan, jadi tidak bisa dihapus.', 'Kategori dihapus.');
     }
 
     /** Foreign key restrict menjaga laporan lama tetap konsisten. */
-    private function safeDelete($model, string $blockedMessage)
+    private function safeDelete($model, string $blockedMessage, string $successMessage)
     {
         try {
             $model->delete();
@@ -119,6 +132,6 @@ class MasterDataController extends Controller
             return back()->withErrors(['delete' => $blockedMessage]);
         }
 
-        return back()->with('ok', 'Data dihapus.');
+        return back()->with('ok', $successMessage);
     }
 }
