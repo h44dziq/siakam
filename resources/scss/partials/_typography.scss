@@ -29,19 +29,19 @@
 }
 
 .page-title {
-    margin-top: 4px;
+    margin-top: 2px;
     font-family: var(--heading);
-    font-size: clamp(42px, 1.7vw, 26px);
-    font-weight: 700;
-    line-height: 1.25;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
     letter-spacing: -0.02em;
 }
 
 .page-sub {
     max-width: 720px;
-    margin-top: 5px;
+    margin-top: 4px;
     color: var(--muted);
-    font-size: 13.5px;
+    font-size: 13px;
 }
 
 .page-actions {
@@ -67,7 +67,7 @@
     font-size: 15px;
     font-weight: 600;
     line-height: 1.4;
-    letter-spacing: 0;
+    letter-spacing: -0.01em;
 }
 
 .card-sub {

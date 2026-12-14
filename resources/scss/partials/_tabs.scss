@@ -1,5 +1,5 @@
 // ==========================================================================
-// Tab & filter status
+// Tab & filter status — segmented control
 // ==========================================================================
 
 .tabs,
@@ -8,11 +8,11 @@
     gap: 4px;
     max-width: 100%;
     padding: 4px;
-    margin-bottom: 18px;
+    margin-bottom: var(--gap);
     overflow-x: auto;
     background: var(--surface-3);
     border: 0;
-    border-radius: 99px;
+    border-radius: var(--r-pill);
 }
 
 .tab,
@@ -20,10 +20,11 @@
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    padding: 8px 16px;
+    min-height: 36px;
+    padding: 0 14px;
     margin: 0;
-    border: 0;
-    border-radius: 99px;
+    border: 1px solid transparent;
+    border-radius: var(--r-pill);
     color: var(--muted);
     font-family: var(--font);
     font-size: 14px;
@@ -31,20 +32,25 @@
     letter-spacing: 0;
     text-transform: none;
     white-space: nowrap;
+    transition:
+        background 0.14s ease,
+        color 0.14s ease,
+        box-shadow 0.14s ease;
 }
 
 .tab:hover,
 .status-tab:hover {
+    background: var(--surface);
     color: var(--text);
 }
 
 .tab.on,
 .status-tab.on {
-    background: var(--surface);
-    color: var(--text);
+    background: linear-gradient(180deg, #05855f 0%, #047857 100%);
+    border-color: #34d399;
+    color: var(--on-primary);
     font-weight: 600;
-    border: 1px solid var(--line);
-    box-shadow: none;
+    box-shadow: 0 4px 10px rgba(4, 120, 87, 0.28);
 }
 
 .count-pill,
@@ -52,23 +58,20 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 20px;
-    height: 20px;
-    padding: 0 7px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 99px;
-    color: var(--muted);
+    padding: 3px 8px;
+    background: var(--neutral-solid);
+    border: 0;
+    border-radius: var(--r-badge);
+    color: #fff;
     font-size: 12px;
-    font-weight: 500;
-    line-height: 1;
+    font-weight: 600;
+    line-height: 1.4;
 }
 
 .tab.on .count-pill,
 .status-tab.on .tab-count {
-    background: var(--primary-soft);
-    border-color: transparent;
-    color: var(--primary-strong);
+    background: #fff;
+    color: var(--primary);
 }
 
 // Filter riwayat: tab status + pencarian
@@ -109,7 +112,8 @@
 .report-search input {
     width: 100%;
     height: var(--control-h);
-    padding: 0 16px 0 40px;
+    padding: 0 18px 0 42px;
     font-size: 14px;
-    border-radius: var(--r);
+    background: var(--surface-3);
+    border-radius: var(--r-pill);
 }

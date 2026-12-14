@@ -3,7 +3,7 @@
 <div {{ $attributes->class(['stat-card', 'tone-'.$tone => $tone, 'has-icon' => $icon]) }}>
     <span>
         @if ($icon)
-            <x-icon :name="$icon" :size="15" />
+            <x-icon :name="$icon" :size="17" />
         @endif
         {{ $label }}
     </span>

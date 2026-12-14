@@ -47,7 +47,7 @@
                 <span class="brand-text"><b>SIAKAM</b><small>FIK UPN Veteran Jakarta</small></span>
             </a>
             <button class="sidebar-close" type="button" data-nav-close aria-label="Tutup menu navigasi">
-                <x-icon name="x" :size="18" />
+                <x-icon name="x" :size="17" />
             </button>
         </div>
 
@@ -56,7 +56,7 @@
                 <a class="side-link {{ request()->routeIs(...$patterns) ? 'on' : '' }}" href="{{ route($route) }}"
                    title="{{ $label }}"
                    @if (request()->routeIs(...$patterns)) aria-current="page" @endif>
-                    <span class="side-icon"><x-icon :name="$icon" :size="18" /></span>
+                    <span class="side-icon"><x-icon :name="$icon" :size="17" /></span>
                     <span class="side-label">{{ $label }}</span>
                 </a>
             @endforeach
@@ -74,12 +74,12 @@
             </button>
             <div class="account-menu" id="account-menu" hidden>
                 <a class="account-item" href="{{ route('profil.edit') }}">
-                    <x-icon name="user" :size="16" /> Profil
+                    <x-icon name="user" :size="17" /> Profil
                 </a>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button class="account-item" type="submit">
-                        <x-icon name="logout" :size="16" /> Keluar
+                        <x-icon name="logout" :size="17" /> Keluar
                     </button>
                 </form>
             </div>
@@ -87,7 +87,7 @@
 
         <button class="side-collapse" type="button" data-side-collapse aria-controls="sidebar"
                 aria-expanded="true" aria-label="Ciutkan sidebar">
-            <span class="side-collapse-arrow"><x-icon name="chevron-left" :size="15" /></span>
+            <span class="side-collapse-arrow"><x-icon name="chevron-left" :size="17" /></span>
         </button>
     </aside>
 
@@ -95,7 +95,7 @@
         <header class="topbar">
             <div class="topbar-inner">
                 <button class="nav-toggle" type="button" data-nav-toggle aria-controls="sidebar" aria-expanded="false" aria-label="Buka menu navigasi">
-                    <x-icon name="menu" :size="19" />
+                    <x-icon name="menu" :size="17" />
                 </button>
                 <span class="topbar-context"><x-icon name="map-pin" :size="13" /> FIK UPN Veteran Jakarta</span>
                 <div class="topbar-meta">

@@ -30,17 +30,23 @@
     font-size: 12px;
 }
 
+// Semua kontrol Bootstrap setinggi 44px
+.form-control,
+.form-select {
+    min-height: var(--control-h);
+}
+
 // Kontrol legacy: semua input yang bukan .form-control milik Bootstrap.
 input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not(.form-control):not(.form-select),
 select:not(.form-control):not(.form-select),
 textarea:not(.form-control) {
     width: 100%;
     min-height: var(--control-h);
-    padding: 0.5625rem 1rem;
+    padding: 0.625rem 1rem;
     color: var(--text);
     font-family: inherit;
     font-size: 14px;
-    background-color: var(--surface-2);
+    background-color: var(--surface-3);
     border: 1px solid var(--line);
     border-radius: var(--r);
     transition:
@@ -73,7 +79,7 @@ textarea:not(.form-control) {
 select:not(.form-control):not(.form-select) {
     padding-right: 40px;
     appearance: none;
-    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2369707a' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23555b61' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 14px center;
 }
@@ -92,14 +98,37 @@ input[type="file"]:not(.form-control):hover {
     border-color: var(--primary);
 }
 
+// File input berbasis .form-control tetap memakai bentuk kontrol 44px
+.form-control[type="file"] {
+    min-height: var(--control-h);
+    padding: 8px;
+    color: var(--muted);
+    font-size: 13px;
+    background: var(--surface-3);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    cursor: pointer;
+}
+
+.form-control[type="file"]::file-selector-button {
+    margin-right: 14px;
+    padding: 8px 16px;
+    border: 0;
+    border-radius: var(--r-pill);
+    background: var(--primary);
+    color: var(--on-primary);
+    font: 600 12px var(--font);
+    cursor: pointer;
+}
+
 input[type="file"]:not(.form-control)::file-selector-button {
     margin-right: 14px;
     padding: 8px 16px;
     border: 0;
-    border-radius: 99px;
+    border-radius: var(--r-pill);
     background: var(--primary);
     color: var(--on-primary);
-    font: 500 12px var(--font);
+    font: 600 12px var(--font);
     cursor: pointer;
 }
 
@@ -161,14 +190,14 @@ input.input-short {
     display: inline-flex;
 }
 
-// Filtr & toolbar
+// Filtr & toolbar — kartu putih di dalam panel
 .filters {
-    padding: 1.25rem var(--card-padding);
+    padding: var(--card-padding);
     margin-bottom: var(--gap);
     background: var(--surface);
-    border: 0;
-    border-radius: var(--r-lg);
-    box-shadow: var(--shadow-card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    box-shadow: 0 1px 4px rgba(20, 24, 28, 0.06);
 }
 
 .filter-grid {
@@ -292,10 +321,10 @@ input.input-short {
     max-height: 240px;
 }
 
-// Input group (pencarian dengan ikon)
+// Input group (pencarian dengan ikon) — pill dengan latar input
 .input-group > .input-group-text {
     color: var(--muted);
-    background: var(--surface-2);
+    background: var(--surface-3);
     border-color: var(--line);
     border-radius: var(--r) 0 0 var(--r);
 }
@@ -305,8 +334,37 @@ input.input-short {
 }
 
 .input-group:focus-within > .input-group-text {
-    background: var(--surface-2);
+    background: var(--surface-3);
     border-color: var(--primary);
+}
+
+// Pencarian berbentuk pill
+.filters input[name="q"],
+.filters input[type="search"] {
+    padding-left: 18px;
+    border-radius: var(--r-pill);
+}
+
+.search-form .input-group,
+.search-form .form-control {
+    border-radius: var(--r-pill);
+}
+
+.search-form .input-group-text {
+    padding-left: 15px;
+    padding-right: 4px;
+    background: transparent;
+    border-color: transparent;
+    border-radius: var(--r-pill) 0 0 var(--r-pill);
+}
+
+.search-form .form-control {
+    padding-left: 6px;
+    background: var(--surface-3);
+}
+
+.search-form:focus-within .input-group-text {
+    border-color: transparent;
 }
 
 .invalid-feedback {

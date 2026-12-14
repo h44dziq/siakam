@@ -11,10 +11,10 @@
 
 <x-master-nav :counts="$navCounts">
     <x-button variant="ghost" type="button" data-bs-toggle="modal" data-bs-target="#dlg-filter-ruangan">
-        <x-icon name="filter" :size="15" /> Filter
+        <x-icon name="filter" :size="17" /> Filter
     </x-button>
     <x-button type="button" data-bs-toggle="modal" data-bs-target="#dlg-tambah-ruangan">
-        <x-icon name="plus" :size="16" /> Tambah ruangan
+        <x-icon name="plus" :size="17" /> Tambah ruangan
     </x-button>
 </x-master-nav>
 

@@ -4,29 +4,17 @@
 
 .app {
     display: flex;
-    gap: 1rem;
+    gap: 12px;
     height: 100vh;
     height: 100dvh;
     min-height: 0;
-    padding: 1rem;
+    padding: 12px;
+    background: var(--bg);
     overflow: hidden;
 }
 
 .sidebar {
-    // Tema gelap khusus sidebar: kontras tinggi terhadap latar halaman terang,
-    // sementara teks tetap terang dan mudah dibaca.
-    --surface: #18331f;
-    --surface-2: rgba(255, 255, 255, 0.08);
-    --surface-3: rgba(255, 255, 255, 0.14);
-    --text: #f4f8f1;
-    --text-2: #dbe5d8;
-    --muted: #aabcaa;
-    --line: rgba(255, 255, 255, 0.14);
-    --line-strong: rgba(255, 255, 255, 0.24);
-    --primary-strong: #cdebb7;
-    --nav-on-bg: #d8efc4;
-    --nav-on-fg: #18330f;
-
+    // Lapis 2: panel — #F7F7F8, border 1px, radius 22px, padding 12px.
     position: relative;
     z-index: 50;
     flex: 0 0 var(--sidebar-w);
@@ -35,23 +23,23 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
-    padding: 1.25rem 0.875rem;
-    background: var(--surface);
+    padding: var(--panel-padding);
+    background: var(--surface-2);
     color: var(--muted);
-    border: 0;
+    border: 1px solid var(--line);
     border-radius: var(--r-lg);
-    box-shadow: 0 18px 44px -22px rgba(9, 24, 13, 0.55);
+    box-shadow: none;
 }
 
 .sidebar :focus-visible {
-    outline-color: #b9e59c;
+    outline-color: var(--primary);
 }
 
 .sidebar-head {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 0 0.25rem 1.25rem;
+    padding: 4px 6px 12px;
     border: 0;
 }
 
@@ -62,16 +50,15 @@
 
 .sidebar-close {
     display: none;
-    width: 34px;
-    height: 34px;
-    flex: 0 0 34px;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
     place-items: center;
-    background: transparent;
+    background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--r);
     color: var(--muted);
     cursor: pointer;
-    border-color: var(--line);
 }
 
 .sidebar-close:hover {
@@ -116,17 +103,17 @@
 .brand-text b {
     color: var(--text);
     font-family: var(--font);
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
 }
 
 .brand-text small {
-    margin-top: 5px;
+    margin-top: 4px;
     color: var(--muted);
     font-family: var(--font);
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 0;
     text-transform: none;
 }
@@ -142,39 +129,67 @@
     position: relative;
     display: flex;
     align-items: center;
-    gap: 11px;
-    padding: 0.55rem 0.8rem;
+    gap: 12px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid transparent;
     border-radius: var(--r);
-    color: var(--text-2);
-    font-size: 13.5px;
+    color: var(--muted);
+    font-size: 14px;
     font-weight: 500;
     transition:
         background 0.15s ease,
-        color 0.15s ease;
+        color 0.15s ease,
+        box-shadow 0.15s ease;
 }
 
 .side-link:hover {
-    background: var(--surface-2);
+    background: var(--surface-3);
     color: var(--text);
 }
 
 .side-link.on {
-    background: var(--nav-on-bg);
-    color: var(--nav-on-fg);
+    background: linear-gradient(180deg, #05855f 0%, #047857 100%);
+    border-color: #34d399;
+    color: var(--on-primary);
     font-weight: 600;
+    box-shadow: 0 4px 10px rgba(4, 120, 87, 0.28);
 }
 
 .side-icon {
     display: grid;
     place-items: center;
-    width: 20px;
-    flex: 0 0 20px;
-    opacity: 0.85;
+    width: 17px;
+    flex: 0 0 17px;
+    opacity: 0.9;
+}
+
+.side-link:hover .side-icon {
+    opacity: 1;
 }
 
 .side-link.on .side-icon {
-    color: var(--nav-on-fg);
+    color: var(--on-primary);
     opacity: 1;
+}
+
+.side-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    padding: 3px 8px;
+    border-radius: var(--r-badge);
+    background: var(--neutral-solid);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.side-link.on .side-badge {
+    background: #fff;
+    color: var(--primary);
 }
 
 .side-label {
@@ -211,8 +226,8 @@
 }
 
 .side-collapse:hover {
-    color: var(--text);
-    border-color: var(--text);
+    color: var(--primary);
+    border-color: var(--primary-line);
 }
 
 .side-collapse-arrow {
@@ -223,7 +238,7 @@
 html.side-compact .sidebar {
     flex-basis: var(--sidebar-rail);
     width: var(--sidebar-rail);
-    padding: 1.25rem 0.625rem;
+    padding: 12px 10px;
 }
 
 html.side-compact .side-collapse-arrow {
@@ -330,6 +345,7 @@ html.side-compact .sidebar .account-menu {
 }
 
 .shell {
+    // Lapis 2: panel area konten — kartu-kartu putih berada di dalamnya.
     display: flex;
     flex-direction: column;
     flex: 1 1 0;
@@ -337,7 +353,10 @@ html.side-compact .sidebar .account-menu {
     min-height: 0;
     height: 100%;
     overflow-y: auto;
-    padding: 0;
+    padding: var(--panel-padding);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
     scrollbar-width: thin;
     scrollbar-color: var(--line-strong) transparent;
 }
@@ -347,8 +366,9 @@ html.side-compact .sidebar .account-menu {
     top: 0;
     z-index: 30;
     display: none;
-    background: var(--bg);
+    background: var(--surface-2);
     border-bottom: 1px solid var(--line);
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
 }
 
 .topbar-inner {
@@ -364,11 +384,11 @@ html.side-compact .sidebar .account-menu {
 
 .nav-toggle {
     display: none;
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
     place-items: center;
-    background: transparent;
-    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    border: 1px solid var(--line);
     border-radius: var(--r);
     color: var(--text-2);
     cursor: pointer;
@@ -376,7 +396,8 @@ html.side-compact .sidebar .account-menu {
 
 .nav-toggle:hover {
     color: var(--text);
-    border-color: var(--text);
+    border-color: var(--line-strong);
+    background: var(--surface-3);
 }
 
 .topbar-context {
@@ -414,13 +435,13 @@ html.side-compact .sidebar .account-menu {
     width: 100%;
     max-width: var(--content-max);
     margin: 0 auto;
-    padding: 0 0 28px;
+    padding: 0 0 12px;
 }
 
 .account {
     position: relative;
     margin-top: auto;
-    padding-top: 14px;
+    padding-top: 12px;
     border-top: 0;
 }
 
@@ -429,7 +450,8 @@ html.side-compact .sidebar .account-menu {
     align-items: center;
     gap: 10px;
     width: 100%;
-    padding: 8px;
+    min-height: 44px;
+    padding: 6px 8px;
     background: transparent;
     border: 1px solid transparent;
     border-radius: var(--r);
@@ -443,7 +465,7 @@ html.side-compact .sidebar .account-menu {
 
 .account-btn:hover,
 .account-btn[aria-expanded="true"] {
-    background: var(--surface-2);
+    background: var(--surface-3);
     border-color: transparent;
 }
 
@@ -509,13 +531,14 @@ html.side-compact .sidebar .account-menu {
     align-items: center;
     gap: 9px;
     width: 100%;
-    padding: 9px 10px;
+    min-height: 44px;
+    padding: 8px 12px;
     background: none;
     border: 0;
     border-radius: var(--r);
     color: var(--text-2);
     font-family: inherit;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 500;
     text-align: left;
     cursor: pointer;
@@ -537,18 +560,18 @@ html.side-compact .sidebar .account-menu {
     display: grid;
     place-items: center;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--primary), var(--accent));
+    background: linear-gradient(180deg, #05855f 0%, #047857 100%);
     color: var(--on-primary);
     font-family: var(--font);
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .avatar.lg {
     width: 58px;
     height: 58px;
     flex-basis: 58px;
-    background: var(--primary);
+    background: linear-gradient(180deg, #05855f 0%, #047857 100%);
     color: var(--on-primary);
     font-size: 23px;
     font-weight: 600;

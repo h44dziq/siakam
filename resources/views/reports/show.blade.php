@@ -102,7 +102,7 @@
                     </div>
                     <x-slot:footer>
                         <x-button type="submit" form="laporan-status-form">
-                            <x-icon name="check" :size="16" />
+                            <x-icon name="check" :size="17" />
                             {{ $next === 'in_progress' ? 'Ubah ke Diproses' : 'Ubah ke Selesai' }}
                         </x-button>
                     </x-slot:footer>

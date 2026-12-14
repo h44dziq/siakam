@@ -46,7 +46,7 @@
                             accept="image/*" data-photo-input />
                         <span class="form-text">JPG atau PNG, maksimal 4 MB.</span>
                         <div class="photo-preview mt-2" data-photo-preview>
-                            <span class="muted d-flex align-items-center gap-2"><x-icon name="camera" :size="22" /> Pratinjau foto akan muncul di sini.</span>
+                            <span class="muted d-flex align-items-center gap-2"><x-icon name="camera" :size="17" /> Pratinjau foto akan muncul di sini.</span>
                         </div>
                     </div>
                 </div>

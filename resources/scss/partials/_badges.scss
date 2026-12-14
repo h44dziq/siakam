@@ -6,7 +6,13 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    padding: 3px 8px;
+    border: 0;
+    border-radius: var(--r-badge);
     white-space: nowrap;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
 }
 
 .badge .dot {
@@ -22,16 +28,16 @@
 }
 
 .badge-info {
-    background: var(--info);
+    background: var(--neutral-solid);
     color: #fff;
 }
 
 .badge-success {
-    background: var(--success);
+    background: var(--primary);
     color: #fff;
 }
 
 .badge-neutral {
-    background: var(--text);
+    background: var(--neutral-solid);
     color: #fff;
 }

@@ -25,7 +25,7 @@
     </div>
     <div class="page-actions">
         <x-button variant="primary" tag="a" href="{{ route('mahasiswa.laporan.create') }}">
-            <x-icon name="plus" :size="15" /> Buat laporan
+            <x-icon name="plus" :size="17" /> Buat laporan
         </x-button>
     </div>
 </div>

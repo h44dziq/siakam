@@ -183,3 +183,17 @@
 .u-mb-2 {
     margin-bottom: 2px;
 }
+
+// Jarak antar kartu mengikuti token --gap (12px)
+.page .row.g-4 {
+    --bs-gutter-x: var(--gap);
+    --bs-gutter-y: var(--gap);
+}
+
+.page .mt-4 {
+    margin-top: var(--gap) !important;
+}
+
+.page .mb-4 {
+    margin-bottom: var(--gap) !important;
+}

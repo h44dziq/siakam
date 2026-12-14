@@ -5,9 +5,16 @@
 
 .card {
     --bs-card-border-width: 1px;
-    --bs-card-border-color: var(--card-border);
+    --bs-card-border-color: var(--line);
     min-width: 0;
-    box-shadow: var(--shadow-card);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    box-shadow: 0 1px 4px rgba(20, 24, 28, 0.06);
+}
+
+.card-body {
+    padding: var(--card-padding);
 }
 
 .card-head {
@@ -19,7 +26,7 @@
 }
 
 .card-head + .card-body {
-    padding-top: 1rem;
+    padding-top: 12px;
 }
 
 .card-foot {
@@ -31,7 +38,8 @@
 }
 
 .card-soft {
-    background: var(--primary-soft);
+    background: var(--surface);
+    border-color: var(--primary-line);
 }
 
 .card > .table-wrap,
@@ -73,4 +81,34 @@
     --bs-pagination-active-bg: var(--primary);
     --bs-pagination-active-color: var(--on-primary);
     --bs-pagination-active-border-color: var(--primary);
+}
+
+// Ringkasan profil & laporan: pasangan label–nilai tanpa kolom sempit
+.card dl.row {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 10px 14px;
+    margin: 0;
+}
+
+.card dl.row > [class*="col-"] {
+    width: auto;
+    max-width: 100%;
+    padding: 0;
+}
+
+.card dl.row dt {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+.card dl.row dd {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: normal;
+    word-break: normal;
 }

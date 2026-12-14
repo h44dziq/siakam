@@ -51,7 +51,7 @@
     </div>
 
     <div class="col-12 col-lg-4">
-        <x-card>
+        <x-card class="profile-summary">
             <div class="d-flex gap-3">
                 <span class="avatar lg">{{ $u->initials() }}</span>
                 <div>

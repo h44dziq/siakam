@@ -32,17 +32,16 @@
 
 .facts dd {
     margin: 4px 0 0;
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 600;
 }
 
 .desc {
-    margin-top: 22px;
-    padding-top: 18px;
+    margin-top: 20px;
+    padding-top: 4px;
     color: var(--text-2);
-    font-size: 13.5px;
+    font-size: 14px;
     white-space: pre-line;
-    border-top: 1px solid var(--line);
 }
 
 .photo-wrap {
@@ -95,15 +94,15 @@
 }
 
 .step {
-    padding: 0 0 12px;
+    padding: 0 4px 10px 0;
     background: transparent;
     color: var(--muted);
     font-family: var(--font);
     font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
+    font-weight: 500;
+    letter-spacing: 0;
     text-align: left;
-    text-transform: uppercase;
+    text-transform: none;
     border-top: 0;
     border-bottom: 2px solid var(--line);
     transition:

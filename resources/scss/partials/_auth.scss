@@ -4,118 +4,34 @@
 
 .auth {
     --a-bg: var(--bg);
-    --a-card: var(--surface);
+    --a-card: var(--surface-2);
     --a-ink: var(--text);
     --a-muted: var(--muted);
     --a-line: var(--line);
-    --a-input: var(--surface-2);
+    --a-input: var(--surface-3);
     --a-accent: var(--primary); // nama lama dipertahankan; kini warna primary
     --a-accent-soft: var(--primary-soft);
     --a-shadow: var(--shadow-card);
 
     min-height: 100vh;
     display: flex;
-    gap: 24px;
+    align-items: center;
+    justify-content: center;
     padding: 24px;
     background: var(--a-bg);
     color: var(--a-ink);
     font-family: var(--font);
 }
 
-.auth-visual {
-    position: relative;
-    overflow: hidden;
-    flex: 1 1 0;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    padding: 48px;
-    background: var(--a-card);
-    color: var(--a-muted);
-    border: 0;
-    border-radius: var(--r-lg);
-    box-shadow: var(--a-shadow);
-}
-
-.auth-visual::after {
-    content: "";
-    position: absolute;
-    right: -100px;
-    bottom: -130px;
-    width: 520px;
-    height: 520px;
-    background: linear-gradient(
-        135deg,
-        var(--primary-soft),
-        var(--accent-soft)
-    );
-    border-radius: 50%;
-    pointer-events: none;
-}
-
-.auth-brand,
-.auth-brand:hover {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: var(--a-ink);
-}
-
-.auth-visual .brand-text b {
-    color: var(--a-ink);
-    font-family: inherit;
-    font-size: 18px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-}
-
-.auth-visual .brand-text small {
-    color: var(--a-muted);
-    font-family: inherit;
-    font-size: 12px;
-    letter-spacing: 0;
-    text-transform: none;
-}
-
-.auth-copy {
-    position: relative;
-    z-index: 1;
-    max-width: 600px;
-    margin-top: auto;
-}
-
-.auth-copy h1 {
-    color: var(--a-ink);
-    font-family: inherit;
-    font-size: clamp(34px, 3.8vw, 54px);
-    font-weight: 700;
-    line-height: 1.08;
-    letter-spacing: -0.03em;
-}
-
-.auth-copy h1 em {
-    color: var(--a-accent);
-    font-style: normal;
-}
-
-.auth-copy p {
-    max-width: 520px;
-    margin-top: 20px;
-    color: var(--a-muted);
-    font-size: 15px;
-    line-height: 1.6;
-}
-
 .auth-form {
-    flex: 0 0 520px;
+    width: 100%;
+    max-width: 520px;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 48px;
     background: var(--a-card);
+    border: 1px solid var(--a-line);
     border-radius: var(--r-lg);
     box-shadow: var(--a-shadow);
 }
@@ -138,9 +54,9 @@
 .auth-card h2 {
     color: var(--a-ink);
     font-family: inherit;
-    font-size: 32px;
-    font-weight: 700;
-    line-height: 1.1;
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.15;
     letter-spacing: -0.03em;
 }
 
@@ -167,7 +83,8 @@
 .auth input[type="text"],
 .auth input[type="email"],
 .auth input[type="password"] {
-    padding: 14px 16px;
+    min-height: var(--control-h);
+    padding: 0.625rem 1rem;
     color: var(--a-ink);
     font-size: 14px;
     background: var(--a-input);
@@ -215,11 +132,5 @@
 }
 
 .auth .alert {
-    border: 0;
     border-radius: var(--r);
-}
-
-.auth .alert-err {
-    color: var(--danger);
-    background: var(--danger-soft);
 }

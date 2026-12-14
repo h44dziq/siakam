@@ -25,7 +25,7 @@
     </div>
     <div class="page-actions">
         <x-button variant="primary" tag="a" href="{{ route('mahasiswa.laporan.create') }}">
-            <x-icon name="plus" :size="15" /> Buat laporan
+            <x-icon name="plus" :size="17" /> Buat laporan
         </x-button>
     </div>
 </div>
@@ -40,7 +40,7 @@
                 placeholder="Jenis masalah, ruangan, gedung, atau nomor laporan" />
         </div>
         <div class="col-12 col-md-5 d-flex align-items-center justify-content-start justify-content-md-end gap-2">
-            <x-button type="submit"><x-icon name="search" :size="15" /> Cari</x-button>
+            <x-button type="submit"><x-icon name="search" :size="17" /> Cari</x-button>
             @if ($q !== '')
                 <x-button variant="ghost" tag="a" href="{{ route('mahasiswa.riwayat', $status ? ['status' => $status] : []) }}">Reset</x-button>
             @endif

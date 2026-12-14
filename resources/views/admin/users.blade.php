@@ -14,7 +14,7 @@
     @if ($tab === 'admin')
         <div class="page-actions">
             <x-button type="button" data-bs-toggle="modal" data-bs-target="#dlg-create">
-                <x-icon name="plus" :size="16" /> Tambah admin
+                <x-icon name="plus" :size="17" /> Tambah admin
             </x-button>
         </div>
     @endif
@@ -31,7 +31,7 @@
                 placeholder="Nama, email{{ $tab === 'mahasiswa' ? ', atau NIM' : '' }}" />
         </div>
         <div class="col-12 col-md-5 d-flex align-items-center justify-content-start justify-content-md-end gap-2">
-            <x-button type="submit"><x-icon name="search" :size="15" /> Cari</x-button>
+            <x-button type="submit"><x-icon name="search" :size="17" /> Cari</x-button>
             @if (request('q'))
                 <x-button variant="ghost" tag="a" href="{{ route('admin.users', $tab) }}">Reset</x-button>
             @endif

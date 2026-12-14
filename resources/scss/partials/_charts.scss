@@ -14,10 +14,10 @@
 }
 
 .chart-grid {
-    stroke: var(--line);
+    stroke: var(--surface-3);
     stroke-width: 1;
     stroke-dasharray: none;
-    opacity: 0.7;
+    opacity: 1;
 }
 
 .chart-axis {
@@ -49,6 +49,7 @@
     width: 8px;
     height: 8px;
     display: inline-block;
+    border-radius: 999px;
 }
 
 // Legenda ringkas di kepala kartu tren
@@ -147,6 +148,7 @@
 .donut-legend i {
     width: 8px;
     height: 8px;
+    border-radius: 999px;
 }
 
 .donut-legend b {

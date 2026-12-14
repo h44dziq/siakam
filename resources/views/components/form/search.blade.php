@@ -17,7 +17,7 @@
 
     <label for="{{ $id }}" class="sr-only">{{ $label }}</label>
     <div class="input-group">
-        <span class="input-group-text" aria-hidden="true"><x-icon name="search" :size="16" /></span>
+        <span class="input-group-text" aria-hidden="true"><x-icon name="search" :size="17" /></span>
         <input
             type="text"
             id="{{ $id }}"

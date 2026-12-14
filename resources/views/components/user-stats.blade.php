@@ -6,9 +6,9 @@
 
 @php
     $items = [
-        ['label' => 'Mahasiswa', 'value' => (int) ($counts['mahasiswa'] ?? 0), 'color' => 'var(--primary)'],
-        ['label' => 'Admin', 'value' => (int) ($counts['admin'] ?? 0), 'color' => 'var(--accent)'],
-        ['label' => 'Pemimpin', 'value' => (int) ($counts['pemimpin'] ?? 0), 'color' => 'var(--info)'],
+        ['label' => 'Mahasiswa', 'value' => (int) ($counts['mahasiswa'] ?? 0), 'color' => '#047857'],
+        ['label' => 'Admin', 'value' => (int) ($counts['admin'] ?? 0), 'color' => '#3d4349'],
+        ['label' => 'Pemimpin', 'value' => (int) ($counts['pemimpin'] ?? 0), 'color' => '#555b61'],
     ];
     $total = array_sum(array_column($items, 'value'));
 @endphp
@@ -18,7 +18,7 @@
         <div {{ $attributes->merge(['class' => 'card account-panel']) }}>
             <div class="card-head">
                 <h3 class="card-title">
-                    <span class="card-title-icon"><x-icon name="users" :size="16" /></span>
+                    <span class="card-title-icon"><x-icon name="users" :size="17" /></span>
                     {{ $title }}
                 </h3>
             </div>

@@ -42,7 +42,7 @@
                     $line = $points->map(fn ($p, $i) => ($i === 0 ? 'M' : 'L').round($p[0], 1).' '.round($p[1], 1))->implode(' ');
                     $areaPath = $line.' L'.round($xAt(count($labels) - 1), 1).' '.($padT + $innerH)
                         .' L'.round($xAt(0), 1).' '.($padT + $innerH).' Z';
-                    $color = $s['color'] ?? 'var(--warning)';
+                    $color = $s['color'] ?? 'var(--primary)';
                     $solidEnd = $partial !== null && $partial > 0 ? $partial - 1 : count($labels) - 1;
                     $solidLine = $points->take($solidEnd + 1)
                         ->map(fn ($p, $i) => ($i === 0 ? 'M' : 'L').round($p[0], 1).' '.round($p[1], 1))
@@ -79,7 +79,7 @@
     @if ($legend)
         <div class="chart-legend">
             @foreach ($series as $s)
-                <span><i style="background: {{ $s['color'] ?? 'var(--warning)' }}"></i>{{ $s['name'] ?? '' }}</span>
+                <span><i style="background: {{ $s['color'] ?? 'var(--primary)' }}"></i>{{ $s['name'] ?? '' }}</span>
             @endforeach
         </div>
     @endif

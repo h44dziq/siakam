@@ -11,7 +11,7 @@
 
 <x-master-nav :counts="$navCounts">
     <x-button type="button" data-bs-toggle="modal" data-bs-target="#dlg-tambah-kategori">
-        <x-icon name="plus" :size="16" /> Tambah kategori
+        <x-icon name="plus" :size="17" /> Tambah kategori
     </x-button>
 </x-master-nav>
 

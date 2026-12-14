@@ -1,12 +1,15 @@
 // ==========================================================================
-// Alert: komponen Bootstrap + status proyek
+// Alert: solid, mengikuti palet
 // ==========================================================================
 
 .alert {
     display: flex;
     align-items: flex-start;
     gap: 0.75rem;
+    padding: 12px 16px;
     font-size: 14px;
+    border: 1px solid transparent;
+    border-radius: var(--r);
 }
 
 .alert ul {
@@ -15,14 +18,32 @@
     list-style: disc;
 }
 
-.alert-ok {
-    color: var(--primary-strong);
-    background: var(--primary-soft);
-    border-left: 3px solid var(--success);
+.alert a {
+    color: inherit;
+    text-decoration: underline;
 }
 
-.alert-err {
-    color: var(--danger);
-    background: var(--danger-soft);
-    border-left: 3px solid var(--danger);
+.alert-ok,
+.alert-success {
+    color: #fff;
+    background: var(--primary);
+    border-color: #34d399;
+}
+
+.alert-err,
+.alert-danger,
+.alert-warning {
+    color: #fff;
+    background: var(--warning);
+    border-color: var(--warning);
+}
+
+.alert-info {
+    color: #fff;
+    background: var(--neutral-solid);
+    border-color: var(--neutral-solid);
+}
+
+.alert .btn-close {
+    filter: invert(1) grayscale(1) brightness(2);
 }

@@ -34,9 +34,9 @@
 .stat-value {
     margin-top: 9px;
     font-family: var(--heading);
-    font-size: clamp(30px, 3vw, 36px);
-    font-weight: 700;
-    line-height: 1.1;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.15;
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
 }
@@ -90,8 +90,9 @@
     height: 100%;
     padding: var(--card-padding);
     background: var(--surface);
-    border-radius: var(--r-lg);
-    box-shadow: var(--shadow-card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    box-shadow: 0 1px 4px rgba(20, 24, 28, 0.06);
 }
 
 .stat-card span {
@@ -102,10 +103,10 @@
 
 .stat-card b {
     font-family: var(--heading);
-    font-size: 32px;
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
 }
 
@@ -117,7 +118,7 @@
 .stat-card span {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
 }
 
 // Kartu yang perlu perhatian (belum ditangani)
@@ -157,14 +158,17 @@
 
 .account-total {
     font-family: var(--heading);
-    font-size: 32px;
-    font-weight: 700;
-    line-height: 1.1;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.15;
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
 }
 
 .account-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
     margin: 10px 0 0;
     padding: 0;
     list-style: none;
@@ -175,13 +179,15 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 9px 0;
-    border-top: 1px solid var(--line);
-    font-size: 13px;
+    min-height: 44px;
+    padding: 8px 12px;
+    background: var(--surface-2);
+    border-radius: var(--r);
+    font-size: 14px;
 }
 
 .account-list li:last-child {
-    padding-bottom: 0;
+    padding-bottom: 8px;
 }
 
 .account-list li span {
@@ -208,6 +214,9 @@
 }
 
 .role-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
     margin-top: 0.75rem;
 }
 
@@ -215,13 +224,14 @@
     display: flex;
     align-items: center;
     gap: 0.625rem;
-    padding: 0.625rem 0;
-    border-bottom: 1px solid var(--line);
+    min-height: 44px;
+    padding: 8px 12px;
+    background: var(--surface-2);
+    border-radius: var(--r);
 }
 
 .role-list li:last-child {
-    padding-bottom: 0;
-    border-bottom: 0;
+    padding-bottom: 8px;
 }
 
 .role-dot {
@@ -273,23 +283,19 @@
 }
 
 .flow-num.is-warn {
-    background: var(--warning-soft);
-    color: var(--warning);
+    background: var(--warning);
+    color: #fff;
 }
 
 .flow-num.is-info {
-    background: var(--info-soft);
-    color: var(--info);
+    background: var(--neutral-solid);
+    color: #fff;
 }
 
-.flow-num.is-success {
-    background: var(--success-soft);
-    color: var(--success);
-}
-
+.flow-num.is-success,
 .flow-num.is-accent {
-    background: var(--primary-soft);
-    color: var(--primary);
+    background: var(--primary);
+    color: #fff;
 }
 
 .flow-step b {

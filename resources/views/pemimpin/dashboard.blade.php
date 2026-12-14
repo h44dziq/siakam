@@ -19,7 +19,7 @@
                     :value="$year" data-auto />
             </div>
             <x-button variant="primary" tag="a" href="{{ route('pemimpin.export', ['year' => $year]) }}">
-                <x-icon name="download" :size="15" /> Unduh CSV
+                <x-icon name="download" :size="17" /> Unduh CSV
             </x-button>
         </form>
     </div>
@@ -45,16 +45,16 @@
     <div class="col-12 col-lg-8">
         <x-card :title="'Tren laporan '.$year" class="h-100">
             <div class="chart-key">
-                <span><i style="background: var(--text-2)"></i>Masuk</span>
-                <span><i style="background: var(--success)"></i>Selesai</span>
+                <span><i style="background: var(--primary)"></i>Masuk</span>
+                <span><i style="background: var(--text-2)"></i>Selesai</span>
             </div>
             @if ($stats['total'] === 0)
                 <x-empty-state title="Belum ada data grafik"
                     text="Tidak ada laporan masuk pada tahun {{ $year }}." icon="chart" />
             @else
                 <x-chart-area :labels="$trend['labels']" :series="[
-                    ['name' => 'Laporan masuk', 'color' => 'var(--text-2)', 'data' => $trend['incoming']],
-                    ['name' => 'Laporan selesai', 'color' => 'var(--success)', 'data' => $trend['resolved']],
+                    ['name' => 'Laporan masuk', 'color' => 'var(--primary)', 'data' => $trend['incoming']],
+                    ['name' => 'Laporan selesai', 'color' => 'var(--text-2)', 'data' => $trend['resolved']],
                 ]" :height="235" :ticks="2" :area="false" :dots="false" :legend="false" />
             @endif
         </x-card>

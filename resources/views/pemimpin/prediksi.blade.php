@@ -81,7 +81,7 @@
         </x-slot:header>
         <x-chart-area :labels="$d['labels']" :series="[
             ['name' => 'Aktual', 'color' => 'var(--primary)', 'data' => $d['actual']],
-            ['name' => 'Prediksi', 'color' => 'var(--accent)', 'data' => $d['predicted']],
+            ['name' => 'Prediksi', 'color' => 'var(--text-2)', 'data' => $d['predicted']],
         ]" :height="200" />
     </x-card>
 

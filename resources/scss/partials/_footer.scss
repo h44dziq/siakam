@@ -3,10 +3,10 @@
 // ==========================================================================
 
 .site-footer {
-    background: var(--inv);
-    color: var(--on-inv-2);
+    background: var(--surface-2);
+    color: var(--muted);
     font-size: 12.8px;
-    border-top: 0;
+    border-top: 1px solid var(--line);
 }
 
 .main > .site-footer {
@@ -19,11 +19,11 @@
 }
 
 .site-footer a {
-    color: var(--on-inv-2);
+    color: var(--text-2);
 }
 
 .site-footer a:hover {
-    color: var(--on-inv);
+    color: var(--primary);
 }
 
 .footer-main {
@@ -63,7 +63,7 @@
 }
 
 .footer-kicker {
-    color: var(--primary-hover);
+    color: var(--primary);
     font-family: var(--font);
     font-size: 12px;
     letter-spacing: 0.11em;
@@ -72,7 +72,7 @@
 
 .footer-univ {
     margin-top: 4px;
-    color: var(--on-inv);
+    color: var(--text);
     font-family: var(--font);
     font-size: 17px;
     font-weight: 600;
@@ -83,14 +83,14 @@
 .footer-note {
     max-width: 280px;
     margin-top: 10px;
-    color: var(--on-inv-3);
+    color: var(--muted);
     font-size: 12px;
     line-height: 1.65;
 }
 
 .footer-col h4 {
     margin-bottom: 13px;
-    color: var(--on-inv-3);
+    color: var(--muted);
     font-family: var(--font);
     font-size: 12px;
     font-weight: 500;
@@ -100,7 +100,7 @@
 
 .footer-col p {
     margin-bottom: 8px;
-    color: var(--on-inv-2);
+    color: var(--text-2);
     line-height: 1.65;
 }
 
@@ -126,7 +126,7 @@
 .hours-day {
     display: block;
     margin-bottom: 3px;
-    color: var(--on-inv-3);
+    color: var(--muted);
     font-family: var(--font);
     font-size: 12px;
     letter-spacing: 0.08em;
@@ -135,13 +135,13 @@
 
 .hours-group p {
     margin: 0;
-    color: var(--on-inv);
+    color: var(--text);
     line-height: 1.55;
 }
 
 .hours-break {
     display: block;
-    color: var(--on-inv-3);
+    color: var(--muted);
     font-size: 12px;
 }
 
@@ -160,12 +160,12 @@
     max-width: 1440px;
     margin: 0 auto;
     padding: 16px 36px;
-    color: var(--on-inv-3);
+    color: var(--muted);
     font-family: var(--font);
     font-size: 12px;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    border-top: 1px solid var(--inv-3);
+    border-top: 1px solid var(--line);
 }
 
 .site-footer.is-compact .footer-main {

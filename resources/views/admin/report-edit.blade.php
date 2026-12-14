@@ -50,7 +50,7 @@
             <x-slot:footer>
                 <div class="d-flex gap-2">
                     <x-button variant="ghost" tag="a" href="{{ route('laporan.show', $report) }}">Batal</x-button>
-                    <x-button type="submit" form="laporan-edit-form"><x-icon name="check" :size="16" /> Simpan perubahan</x-button>
+                    <x-button type="submit" form="laporan-edit-form"><x-icon name="check" :size="17" /> Simpan perubahan</x-button>
                 </div>
             </x-slot:footer>
         </form>

@@ -33,7 +33,7 @@
                     :value="$year" data-auto />
             </div>
             <x-button variant="primary" tag="a" href="{{ route('admin.laporan.export', array_filter($f)) }}">
-                <x-icon name="download" :size="15" /> Unduh CSV
+                <x-icon name="download" :size="17" /> Unduh CSV
             </x-button>
         </form>
     </div>
@@ -67,8 +67,8 @@
                     text="Tidak ada laporan masuk pada tahun {{ $year }}." icon="chart" />
             @else
                 <x-chart-area :labels="$trend['labels']" :series="[
-                    ['name' => 'Laporan masuk', 'color' => 'var(--text-2)', 'data' => $trend['incoming']],
-                    ['name' => 'Laporan selesai', 'color' => 'var(--success)', 'data' => $trend['resolved']],
+                    ['name' => 'Laporan masuk', 'color' => 'var(--primary)', 'data' => $trend['incoming']],
+                    ['name' => 'Laporan selesai', 'color' => 'var(--text-2)', 'data' => $trend['resolved']],
                 ]" :height="235" :ticks="2" :area="false" :dots="false" :legend="false" />
             @endif
         </x-card>
@@ -85,7 +85,7 @@
         <strong class="list-count d-none d-sm-inline-flex">{{ $reports->total() }} laporan</strong>
     </div>
     <x-button variant="ghost" type="button" data-bs-toggle="modal" data-bs-target="#dlg-filter-laporan">
-        <x-icon name="filter" :size="15" /> Filter
+        <x-icon name="filter" :size="17" /> Filter
     </x-button>
 </div>
 

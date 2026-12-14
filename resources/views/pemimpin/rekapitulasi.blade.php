@@ -10,10 +10,10 @@
     </div>
     <div class="page-actions">
         <x-button variant="ghost" type="button" data-bs-toggle="modal" data-bs-target="#dlg-filter-rekap">
-            <x-icon name="filter" :size="15" /> Filter
+            <x-icon name="filter" :size="17" /> Filter
         </x-button>
         <x-button variant="primary" tag="a" href="{{ route('pemimpin.rekapitulasi.export', array_filter($f)) }}">
-            <x-icon name="download" :size="15" /> Unduh CSV
+            <x-icon name="download" :size="17" /> Unduh CSV
         </x-button>
     </div>
 </div>

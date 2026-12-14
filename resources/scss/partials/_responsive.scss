@@ -31,33 +31,13 @@
     }
 }
 
-@media (max-width: 1100px) {
-    .auth-form {
-        flex-basis: 440px;
-    }
-}
-
 @media (max-width: 900px) {
     .auth {
-        flex-direction: column;
-        gap: 16px;
         padding: 16px;
     }
 
     .auth-form {
-        flex: none;
         padding: 32px 24px;
-    }
-
-    .auth-visual {
-        flex: none;
-    }
-
-    .auth-visual::after {
-        right: -80px;
-        bottom: -100px;
-        width: 300px;
-        height: 300px;
     }
 }
 
@@ -66,22 +46,24 @@
         display: block;
         height: auto;
         min-height: 100vh;
-        padding: 0;
+        padding: 8px;
         overflow: visible;
     }
 
     .sidebar {
         position: fixed;
-        top: 0;
-        bottom: 0;
-        left: 0;
+        top: 8px;
+        bottom: 8px;
+        left: 8px;
         z-index: 60;
         width: min(84vw, 300px);
-        height: 100dvh;
+        height: auto;
+        padding: var(--panel-padding);
+        border: 1px solid var(--line);
         box-shadow: var(--shadow-drawer);
-        border-radius: 0 var(--r-lg) var(--r-lg) 0;
+        border-radius: var(--r-lg);
         visibility: hidden;
-        transform: translateX(-100%);
+        transform: translateX(-120%);
         transition:
             transform 0.22s ease,
             visibility 0.22s;
@@ -90,6 +72,70 @@
     .app.nav-open .sidebar {
         visibility: visible;
         transform: none;
+    }
+
+    // Di layar sempit sidebar selalu tampil sebagai drawer penuh, apa pun
+    // preferensi compact dari desktop. Tanpa ini logo dan label ikut terpotong.
+    html.side-compact .sidebar {
+        flex-basis: min(84vw, 300px);
+        width: min(84vw, 300px);
+        padding: var(--panel-padding);
+    }
+
+    html.side-compact .sidebar-head .brand {
+        flex-direction: row;
+        gap: 12px;
+        text-align: left;
+    }
+
+    html.side-compact .brand-seal {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+    }
+
+    html.side-compact .brand-text {
+        align-items: flex-start;
+    }
+
+    html.side-compact .brand-text b {
+        font-size: 16px;
+        letter-spacing: 0.14em;
+    }
+
+    html.side-compact .brand-text small {
+        max-width: none;
+        margin-top: 5px;
+        font-size: 12px;
+        letter-spacing: 0;
+        line-height: inherit;
+    }
+
+    html.side-compact .side-label {
+        display: block;
+    }
+
+    html.side-compact .side-link {
+        justify-content: flex-start;
+        padding: 0 14px;
+    }
+
+    html.side-compact .sidebar .account-btn {
+        justify-content: flex-start;
+        padding: 6px 8px;
+    }
+
+    html.side-compact .sidebar .account-meta {
+        display: flex;
+    }
+
+    html.side-compact .sidebar .account-chevron {
+        display: grid;
+    }
+
+    html.side-compact .sidebar .account-menu {
+        right: 0;
+        min-width: 0;
     }
 
     .sidebar-scrim {
@@ -126,19 +172,21 @@
     .shell {
         height: auto;
         overflow: visible;
-        padding: 0;
+        padding: var(--panel-padding);
     }
 
     .topbar {
         display: block;
+        margin: 0 calc(var(--panel-padding) * -1) var(--gap);
+        padding: 0 var(--panel-padding);
     }
 
     .topbar-inner {
-        padding: 0 16px;
+        padding: 0 4px;
     }
 
     .page {
-        padding: 26px 16px 52px;
+        padding: 12px 4px 28px;
     }
 
     .filters-grid .filter-grid {
@@ -161,13 +209,13 @@
     }
 
     .page {
-        padding: 24px 16px 46px;
+        padding: 12px 4px 28px;
     }
 
     .page-head {
         align-items: flex-start;
-        padding-bottom: 18px;
-        margin-bottom: 24px;
+        padding-bottom: 0;
+        margin-bottom: var(--gap);
     }
 
     .page-actions {
@@ -183,7 +231,7 @@
     }
 
     .filters {
-        padding: 16px 20px;
+        padding: var(--card-padding);
     }
 
     .filter-grid {
@@ -250,25 +298,10 @@
     }
 
     .auth {
-        gap: 16px;
         padding: 16px;
     }
 
-    .auth-visual {
-        gap: 22px;
-        padding: 28px 22px;
-    }
-
-    .auth-copy {
-        margin-top: 4px;
-    }
-
-    .auth-copy h1 {
-        font-size: clamp(30px, 8vw, 40px);
-    }
-
     .auth-form {
-        flex: none;
         padding: 34px 18px 48px;
     }
 }
