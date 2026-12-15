@@ -5,10 +5,10 @@ namespace App\Http\Controllers;
 use App\Models\Building;
 use App\Models\Category;
 use App\Models\Report;
+use App\Support\PhotoDisk;
 use App\Support\ReportStats;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 class ReportController extends Controller
@@ -89,31 +89,52 @@ class ReportController extends Controller
             'room_id' => ['required', Rule::exists('rooms', 'id')->where('building_id', $request->input('building_id'))],
             'category_id' => ['required', 'exists:categories,id'],
             'description' => ['required', 'string', 'min:10', 'max:1000'],
-            'photo' => ['nullable', 'image', 'max:4096'],
+            'photo' => ['nullable', 'image', 'max:3072'],
         ], [
             'room_id.exists' => 'Ruangan tidak sesuai dengan gedung yang dipilih.',
             'description.min' => 'Deskripsi minimal 10 karakter.',
             'photo.image' => 'File harus berupa gambar.',
-            'photo.max' => 'Ukuran foto maksimal 4 MB.',
+            'photo.max' => 'Ukuran foto maksimal 3 MB.',
         ]);
 
-        $report = DB::transaction(function () use ($request, $data) {
-            $report = Report::create([
-                'user_id' => $request->user()->id,
-                'room_id' => $data['room_id'],
-                'category_id' => $data['category_id'],
-                'description' => $data['description'],
-                'photo_path' => $request->file('photo')?->store('reports'), // disk private
-                'status' => 'reported',
-            ]);
-            $report->histories()->create([
-                'changed_by' => $request->user()->id,
-                'from_status' => null,
-                'to_status' => 'reported',
-            ]);
+        $photoPath = null;
 
-            return $report;
-        });
+        try {
+            $photoPath = $request->file('photo')?->store('reports', PhotoDisk::name());
+        } catch (\Throwable $e) {
+            report($e);
+
+            return back()->withInput()->withErrors([
+                'photo' => 'Foto gagal diunggah. Silakan coba lagi.',
+            ]);
+        }
+
+        try {
+            $report = DB::transaction(function () use ($request, $data, $photoPath) {
+                $report = Report::create([
+                    'user_id' => $request->user()->id,
+                    'room_id' => $data['room_id'],
+                    'category_id' => $data['category_id'],
+                    'description' => $data['description'],
+                    'photo_path' => $photoPath,
+                    'status' => 'reported',
+                ]);
+                $report->histories()->create([
+                    'changed_by' => $request->user()->id,
+                    'from_status' => null,
+                    'to_status' => 'reported',
+                ]);
+
+                return $report;
+            });
+        } catch (\Throwable $e) {
+            // Jangan tinggalkan file yatim bila penyimpanan laporan gagal.
+            if ($photoPath) {
+                PhotoDisk::disk()->delete($photoPath);
+            }
+
+            throw $e;
+        }
 
         return redirect()->route('laporan.show', $report)->with('ok', 'Laporan terkirim. Petugas akan segera menanganinya.');
     }
@@ -134,9 +155,11 @@ class ReportController extends Controller
     {
         $user = $request->user();
         abort_if($user->role === 'mahasiswa' && $report->user_id !== $user->id, 403);
-        abort_unless($report->photo_path && Storage::exists($report->photo_path), 404);
 
-        return Storage::response($report->photo_path);
+        $disk = PhotoDisk::disk();
+        abort_unless($report->photo_path && $disk->exists($report->photo_path), 404);
+
+        return $disk->response($report->photo_path);
     }
 
     /** Hapus laporan. Admin bebas, mahasiswa hanya laporan miliknya yang belum diproses. */
@@ -149,15 +172,18 @@ class ReportController extends Controller
         abort_if($user->role === 'mahasiswa' && $report->status !== 'reported', 403);
 
         $id = $report->id;
+        $photoPath = $report->photo_path;
 
         DB::transaction(function () use ($report) {
-            if ($report->photo_path) {
-                Storage::delete($report->photo_path);
-            }
-
             // Riwayat status ikut terhapus lewat foreign key cascade.
             $report->delete();
         });
+
+        // Hapus objek setelah transaksi sukses agar tidak ada referensi rusak
+        // bila penghapusan laporan dibatalkan.
+        if ($photoPath) {
+            PhotoDisk::disk()->delete($photoPath);
+        }
 
         $to = $user->role === 'mahasiswa'
             ? route('mahasiswa.riwayat')

@@ -165,7 +165,7 @@ class DashboardTest extends TestCase
             'description' => 'Lampu di koridor padam.',
             'status' => 'reported',
         ]);
-        Report::create([
+        $other = Report::create([
             'user_id' => $user->id,
             'room_id' => $room->id,
             'category_id' => $category->id,
@@ -177,16 +177,16 @@ class DashboardTest extends TestCase
         $this->actingAs($user)
             ->get(route('mahasiswa.riwayat', ['q' => 'koridor']))
             ->assertOk()
-            ->assertSee('Lampu di koridor padam.')
-            ->assertDontSee('Keran wastafel bocor.')
+            ->assertSee(route('laporan.show', $match))
+            ->assertDontSee(route('laporan.show', $other))
             ->assertSee('Semua <span class="tab-count">2</span>', false);
 
         // Nomor laporan dengan format "#117" juga bisa dicari.
         $this->actingAs($user)
             ->get(route('mahasiswa.riwayat', ['q' => '#'.$match->id]))
             ->assertOk()
-            ->assertSee('Lampu di koridor padam.')
-            ->assertDontSee('Keran wastafel bocor.');
+            ->assertSee(route('laporan.show', $match))
+            ->assertDontSee(route('laporan.show', $other));
     }
 
     public function test_monitoring_year_filter_ids_are_unique(): void

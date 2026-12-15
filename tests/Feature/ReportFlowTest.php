@@ -59,6 +59,40 @@ class ReportFlowTest extends TestCase
         Storage::assertExists($report->photo_path);
     }
 
+    public function test_photo_follows_configured_photo_disk(): void
+    {
+        config(['filesystems.photo_disk' => 'photos']);
+        Storage::fake('photos');
+
+        $user = User::factory()->create();
+        $building = Building::create(['name' => 'Gedung A']);
+        $room = $building->rooms()->create(['name' => 'Lab 1']);
+        $category = Category::create(['name' => 'Lampu mati']);
+
+        $this->actingAs($user)->post(route('mahasiswa.laporan.store'), [
+            'building_id' => $building->id,
+            'room_id' => $room->id,
+            'category_id' => $category->id,
+            'description' => 'Lampu di koridor mati sejak kemarin.',
+            'photo' => UploadedFile::fake()->create('bukti.jpg', 120, 'image/jpeg'),
+        ])->assertRedirect();
+
+        $report = Report::firstOrFail();
+        $path = $report->photo_path;
+        Storage::disk('photos')->assertExists($path);
+
+        // Foto disajikan lewat controller dari disk yang dikonfigurasi.
+        $this->actingAs($user)->get(route('foto.show', $report))->assertOk();
+
+        // Menghapus foto juga menghapus objek di disk tersebut.
+        $this->actingAs(User::factory()->create(['role' => 'admin']))
+            ->delete(route('admin.laporan.foto.destroy', $report))
+            ->assertRedirect();
+
+        Storage::disk('photos')->assertMissing($path);
+        $this->assertNull($report->fresh()->photo_path);
+    }
+
     public function test_mahasiswa_only_sees_their_own_report(): void
     {
         $owner = User::factory()->create();

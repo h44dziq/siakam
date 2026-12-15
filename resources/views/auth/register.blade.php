@@ -32,12 +32,12 @@
         </div>
         <div class="col-12">
             <x-form.input name="password" type="password" label="Password" required
-                autocomplete="new-password" data-password-toggle />
+                autocomplete="new-password" />
             <span class="form-text">Minimal 8 karakter.</span>
         </div>
         <div class="col-12">
             <x-form.input name="password_confirmation" type="password" label="Ulangi password" required
-                autocomplete="new-password" data-password-toggle />
+                autocomplete="new-password" />
         </div>
         <div class="col-12">
             <x-button type="submit" class="w-100">Buat akun</x-button>

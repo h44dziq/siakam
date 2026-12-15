@@ -112,10 +112,10 @@
         <form id="user-create-form" method="POST" action="{{ route('admin.users.store') }}">
             @csrf
             <input type="hidden" name="role" value="admin">
-            <x-form.input name="name" label="Nama lengkap" required maxlength="100" />
-            <x-form.input name="email" label="Email" type="email" required />
-            <x-form.input name="password" label="Password" type="password" required minlength="8" autocomplete="new-password" />
-            <x-form.input name="password_confirmation" label="Ulangi password" type="password" required minlength="8" autocomplete="new-password" />
+            <x-form.input id="create-name" name="name" label="Nama lengkap" required maxlength="100" />
+            <x-form.input id="create-email" name="email" label="Email" type="email" required />
+            <x-form.input id="create-password" name="password" label="Password" type="password" required minlength="8" autocomplete="new-password" />
+            <x-form.input id="create-password-confirmation" name="password_confirmation" label="Ulangi password" type="password" required minlength="8" autocomplete="new-password" />
         </form>
         <x-slot:footer>
             <x-button variant="ghost" tag="button" type="button" data-bs-dismiss="modal">Batal</x-button>
@@ -130,13 +130,13 @@
             @csrf
             @method('PUT')
             <input type="hidden" name="user_id" value="{{ old('user_id') }}">
-            <x-form.input name="name" label="Nama lengkap" required maxlength="100" />
-            <x-form.input name="email" label="Email" type="email" required />
-            <x-form.input name="password" label="Reset password" type="password" minlength="8"
+            <x-form.input id="edit-name" name="name" label="Nama lengkap" required maxlength="100" />
+            <x-form.input id="edit-email" name="email" label="Email" type="email" required />
+            <x-form.input id="edit-password" name="password" label="Reset password" type="password" minlength="8"
                 autocomplete="new-password" hint="Kosongkan jika tidak diganti." />
-            <x-form.input name="password_confirmation" label="Ulangi password baru" type="password"
+            <x-form.input id="edit-password-confirmation" name="password_confirmation" label="Ulangi password baru" type="password"
                 minlength="8" autocomplete="new-password" />
-            <x-form.select name="is_active" label="Status akun" :options="[1 => 'Aktif', 0 => 'Nonaktif']" />
+            <x-form.select id="edit-is_active" name="is_active" label="Status akun" :options="[1 => 'Aktif', 0 => 'Nonaktif']" />
         </form>
         <x-slot:footer>
             <x-button variant="ghost" tag="button" type="button" data-bs-dismiss="modal">Batal</x-button>
