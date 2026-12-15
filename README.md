@@ -1,145 +1,367 @@
+
+<div align="center">
+
 # SIAKAM
+### SISTEM INFORMASI PELAPORAN FASILITAS KAMPUS
 
-Sistem Informasi Pelaporan Fasilitas Kampus (FIK UPN Veteran Jakarta).
-Dibangun dengan Laravel + Blade, tanpa Breeze, Livewire, atau React.
+**Platform Digital Pelaporan dan Monitoring Fasilitas Kampus**
 
-## Stack
+<p>
+  <a href="https://siakamm.vercel.app/">
+    <img src="https://img.shields.io/badge/LIVE%20DEMO-Visit%20Application-2563EB?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo">
+  </a>
+  <a href="https://github.com/h44dziq/siakam">
+    <img src="https://img.shields.io/badge/GITHUB-Source%20Code-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub">
+  </a>
+</p>
 
-- PHP 8.4+, Laravel 13, MySQL
-- Vite untuk CSS/JS
-- Blade components untuk tabel, badge, chart, dan form
+<p>
+  <img src="https://img.shields.io/badge/PHP-8.4%2B-777BB4?style=flat-square&logo=php&logoColor=white">
+  <img src="https://img.shields.io/badge/Laravel-13-FF2D20?style=flat-square&logo=laravel&logoColor=white">
+  <img src="https://img.shields.io/badge/Bootstrap-5-7952B3?style=flat-square&logo=bootstrap&logoColor=white">
+  <img src="https://img.shields.io/badge/Vite-Build%20Tool-646CFF?style=flat-square&logo=vite&logoColor=white">
+</p>
 
-## Pasang
+**Fakultas Ilmu Komputer**  
+Universitas Pembangunan Nasional "Veteran" Jakarta  
+2026
+
+</div>
+
+---
+
+## Daftar Isi
+
+- [Tentang Proyek](#tentang-proyek)
+- [Latar Belakang](#latar-belakang)
+- [Fitur Sistem](#fitur-sistem)
+- [Alur Kerja Sistem](#alur-kerja-sistem)
+- [Teknologi](#teknologi)
+- [Instalasi dan Konfigurasi](#instalasi-dan-konfigurasi)
+- [Struktur Proyek](#struktur-proyek)
+- [Database](#database)
+- [Pengujian](#pengujian)
+- [Tim Pengembang](#tim-pengembang)
+- [Informasi Akademik](#informasi-akademik)
+
+---
+
+## Tentang Proyek
+
+**SIAKAM (Sistem Informasi Pelaporan Fasilitas Kampus)** merupakan aplikasi berbasis web yang dikembangkan untuk mendukung proses pelaporan, pengelolaan, dan pemantauan permasalahan fasilitas di lingkungan Fakultas Ilmu Komputer Universitas Pembangunan Nasional "Veteran" Jakarta.
+
+SIAKAM menyediakan platform terintegrasi yang memungkinkan mahasiswa menyampaikan laporan permasalahan fasilitas kampus secara digital. Laporan tersebut selanjutnya dapat dikelola dan ditindaklanjuti oleh admin, sementara pemimpin dapat memantau perkembangan laporan melalui dashboard, statistik, rekapitulasi, dan fitur prediksi.
+
+Melalui sistem ini, proses pelaporan diharapkan menjadi lebih terstruktur, transparan, dan mudah dipantau.
+
+## Latar Belakang
+
+Pengelolaan fasilitas kampus membutuhkan proses pelaporan dan pemantauan yang terorganisasi agar setiap permasalahan dapat ditindaklanjuti dengan baik.
+
+Beberapa kebutuhan yang menjadi dasar pengembangan SIAKAM meliputi:
+
+- **Pelaporan Terpusat** — Menyediakan media pelaporan fasilitas dalam satu platform.
+- **Pengelolaan Laporan** — Mempermudah admin dalam memeriksa dan menindaklanjuti laporan.
+- **Transparansi Status** — Memungkinkan mahasiswa mengetahui perkembangan laporan.
+- **Monitoring Data** — Menyediakan informasi statistik dan rekapitulasi untuk mendukung pemantauan oleh pemimpin.
+
+## Fitur Sistem
+
+SIAKAM memiliki tiga kelompok hak akses pengguna dengan fungsi yang disesuaikan berdasarkan kebutuhan masing-masing.
+
+### 01. Mahasiswa
+
+Fasilitas bagi mahasiswa untuk menyampaikan dan memantau laporan permasalahan kampus.
+
+- Registrasi dan autentikasi pengguna.
+- Membuat laporan permasalahan fasilitas.
+- Memilih gedung, ruangan, dan kategori laporan.
+- Mengunggah foto bukti permasalahan.
+- Melihat daftar dan detail laporan.
+- Memantau status dan riwayat penanganan laporan.
+
+### 02. Admin
+
+Fasilitas pengelolaan laporan dan data pendukung operasional sistem.
+
+- Dashboard ringkasan laporan.
+- Melihat dan mengelola laporan masuk.
+- Pencarian dan filter laporan.
+- Memperbarui status penanganan.
+- Pengelolaan data gedung dan ruangan.
+- Pengelolaan kategori permasalahan.
+- Pengelolaan akun admin.
+- Ekspor data laporan sesuai fitur yang tersedia.
+
+### 03. Pemimpin
+
+Fasilitas monitoring dan analisis data untuk melihat perkembangan pelaporan fasilitas kampus.
+
+- Dashboard monitoring laporan.
+- Statistik dan visualisasi tren laporan.
+- Rekapitulasi data laporan.
+- Filter data berdasarkan kriteria yang tersedia.
+- Ekspor data rekapitulasi.
+- Prediksi jumlah laporan menggunakan metode Regresi Linear Sederhana.
+
+## Alur Kerja Sistem
+
+Proses pelaporan fasilitas pada SIAKAM berlangsung melalui tahapan berikut:
+
+```mermaid
+flowchart TD
+    A([Mahasiswa Login]) --> B[Mengisi Formulir Laporan]
+    B --> C[Menambahkan Informasi dan Foto]
+    C --> D[(Data Laporan Tersimpan)]
+    D --> E[Admin Memeriksa Laporan]
+    E --> F[Proses Penanganan]
+    F --> G[Admin Memperbarui Status]
+    G --> H[Mahasiswa Memantau Laporan]
+    G --> I[Dashboard Monitoring Pemimpin]
+    I --> J[Statistik dan Rekapitulasi]
+    J --> K[Prediksi Regresi Linear]
+```
+
+Status laporan digunakan untuk menggambarkan perkembangan penanganan, mulai dari laporan diterima hingga penyelesaian.
+
+## Teknologi
+
+SIAKAM dikembangkan menggunakan beberapa teknologi berikut:
+
+| Komponen | Teknologi |
+|---|---|
+| Bahasa Backend | PHP |
+| Framework Backend | Laravel 13 |
+| Template Engine | Laravel Blade |
+| Frontend | HTML, CSS, JavaScript |
+| CSS Framework | Bootstrap 5 |
+| Build Tool | Vite |
+| JavaScript Runtime | Node.js |
+| Package Manager | Composer dan npm |
+| Database Lokal | SQLite |
+
+## Instalasi dan Konfigurasi
+
+Ikuti langkah berikut untuk menjalankan SIAKAM di lingkungan pengembangan lokal.
+
+### 1. Persyaratan Sistem
+
+Pastikan perangkat telah memiliki:
+
+- PHP 8.4 atau lebih baru.
+- Composer.
+- Node.js dan npm.
+- Ekstensi PHP yang dibutuhkan Laravel.
+- Driver SQLite apabila menggunakan SQLite.
+
+### 2. Clone Repository
+
+```bash
+git clone https://github.com/h44dziq/siakam.git
+```
+
+Masuk ke direktori proyek:
+
+```bash
+cd siakam
+```
+
+### 3. Instalasi Dependensi Backend
 
 ```bash
 composer install
+```
+
+### 4. Konfigurasi Environment
+
+Salin file `.env.example` menjadi `.env`.
+
+**Windows PowerShell:**
+
+```powershell
+Copy-Item .env.example .env
+```
+
+**Linux / macOS:**
+
+```bash
 cp .env.example .env
+```
+
+Generate application key:
+
+```bash
 php artisan key:generate
 ```
 
-Atur koneksi database di `.env`, lalu:
+### 5. Persiapan Database
+
+Untuk menjalankan konfigurasi lokal menggunakan SQLite, buat file database:
+
+**Windows PowerShell:**
+
+```powershell
+New-Item -ItemType File -Path database/database.sqlite -Force
+```
+
+**Linux / macOS:**
+
+```bash
+touch database/database.sqlite
+```
+
+Pastikan konfigurasi database lokal pada `.env` menggunakan:
+
+```env
+DB_CONNECTION=sqlite
+```
+
+Jalankan migration dan seeder:
 
 ```bash
 php artisan migrate --seed
+```
+
+### 6. Instalasi Dependensi Frontend
+
+```bash
 npm install
+```
+
+### 7. Build Aset Frontend
+
+```bash
 npm run build
+```
+
+### 8. Jalankan Aplikasi
+
+```bash
 php artisan serve
 ```
 
-> **Catatan**: Aplikasi memerlukan **PHP 8.4.1+** karena dependency `symfony/http-foundation` v8.1.11.
+Aplikasi dapat diakses melalui:
 
-Untuk pengembangan frontend, jalankan `npm run dev` di terminal terpisah.
+```text
+http://127.0.0.1:8000
+```
 
-`.env.example` memakai SQLite. Untuk MySQL, ubah `DB_CONNECTION=mysql` beserta
-`DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD`.
+Untuk menjalankan Vite dalam mode pengembangan, buka terminal terpisah:
 
-## Deploy ke Vercel (TiDB Cloud)
+```bash
+npm run dev
+```
 
-Aplikasi berjalan sebagai PHP serverless function (`api/index.php`) dengan database
-MySQL TiDB Cloud Serverless. Konfigurasi deploy ada di `vercel.json`.
+## Struktur Proyek
 
-1. Import repository di Vercel (**Add New → Project**, branch `main`). Framework
-   biarkan **Other**; build dan output sudah diatur `vercel.json`.
-2. Isi **Environment Variables**:
+Berikut merupakan gambaran struktur direktori utama SIAKAM:
 
-   ```env
-   APP_NAME=SIAKAM
-   APP_ENV=production
-   APP_DEBUG=false
-   APP_KEY=base64:...            # hasil `php artisan key:generate --show`
-   APP_URL=https://domain-anda   # domain dari Vercel
-   APP_LOCALE=id
-   APP_TIMEZONE=Asia/Jakarta
-   CAMPUS_EMAIL_DOMAIN=mahasiswa.upnvj.ac.id
+```text
+siakam/
+│
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   └── Middleware/
+│   ├── Models/
+│   └── Support/
+│
+├── bootstrap/
+├── config/
+│
+├── database/
+│   ├── factories/
+│   ├── migrations/
+│   └── seeders/
+│
+├── public/
+│
+├── resources/
+│   └── views/
+│
+├── routes/
+│   └── web.php
+│
+├── tests/
+│
+├── artisan
+├── composer.json
+├── package.json
+└── vite.config.js
+```
 
-   LOG_CHANNEL=stderr
-   LOG_LEVEL=warning
+## Database
 
-   DB_CONNECTION=mysql
-   DB_HOST=gateway01.ap-southeast-1.prod.aws.tidbcloud.com
-   DB_PORT=4000
-   DB_DATABASE=siakam
-   DB_USERNAME=...
-   DB_PASSWORD=...
-   MYSQL_ATTR_SSL_CA=/etc/pki/tls/certs/ca-bundle.crt
+Pengelolaan struktur database dilakukan menggunakan fitur migration dan seeder dari Laravel.
 
-   SESSION_DRIVER=database
-   SESSION_LIFETIME=120
-   CACHE_STORE=database
-   QUEUE_CONNECTION=database
+**Migration**
 
-   # Foto bukti disimpan permanen di Cloudflare R2 (bucket privat).
-   PHOTO_DISK=photos
-   R2_ACCESS_KEY_ID=...
-   R2_SECRET_ACCESS_KEY=...
-   R2_BUCKET=siakam-photos
-   R2_ENDPOINT=https://<account_id>.r2.cloudflarestorage.com
-   R2_REGION=auto
-   ```
+Digunakan untuk mendefinisikan dan mengelola struktur tabel database.
 
-3. Jalankan migrasi sekali dari lokal: arahkan `.env` ke TiDB, lalu
-   `php artisan migrate --force` (tambahkan `php artisan db:seed --force` bila
-   butuh data demo). Kembalikan `.env` ke database lokal setelah selesai.
-4. Deploy. Setiap `git push` ke `main` otomatis menjalankan `npm run build` dan
-   menerbitkan ulang function PHP.
+Lokasi:
 
-Catatan Vercel:
+```text
+database/migrations/
+```
 
-- Runtime `vercel-php@0.8.0` memakai **PHP 8.4** (cocok dengan Laravel 13).
-- `MYSQL_ATTR_SSL_CA` memakai CA bawaan Amazon Linux 2023
-  (`/etc/pki/tls/certs/ca-bundle.crt`). Bila koneksi TiDB ditolak, coba
-  `/etc/ssl/certs/ca-certificates.crt`.
-- Filesystem Vercel read-only. `api/index.php` mengarahkan storage Laravel ke
-  `/tmp`, jadi file lokal tidak bertahan antar cold start. Karena itu **foto bukti
-  wajib memakai object storage** (`PHOTO_DISK=photos` → Cloudflare R2); disk
-  default tetap lokal untuk cache, log, dan view.
-- Batas body request Vercel ±4,5 MB. Validasi foto saat ini 4 MB; bila pengguna
-  sering gagal upload, turunkan `max` di `ReportController::store` (mis. 3072)
-  atau kompres foto di sisi browser.
-- Ganti atau hapus akun demo (password semuanya `password`) sebelum dipakai publik.
-- Jangan commit `.env`; seluruh konfigurasi produksi cukup lewat Environment
-  Variables Vercel.
+**Seeder**
 
-### Cloudflare R2 (foto permanen)
+Digunakan untuk memasukkan data awal ke dalam database sesuai kebutuhan aplikasi.
 
-1. Di dashboard Cloudflare buka **R2** → **Create bucket** `siakam-photos`.
-   Biarkan **public access** nonaktif — foto tidak boleh punya URL publik.
-2. **Manage R2 API Tokens** → **Create API token**, izin **Object Read & Write**,
-   scope hanya bucket tersebut.
-3. Catat **Access Key ID**, **Secret Access Key**, dan endpoint
-   `https://<account_id>.r2.cloudflarestorage.com`.
-4. Isi Environment Variables `PHOTO_DISK=photos` dan `R2_*` di atas, lalu redeploy.
+Lokasi:
 
-Cara kerjanya: upload ditulis ke bucket, foto dibaca lewat `/foto/{id}` yang
-memeriksa peran pengguna lalu mengalirkan objek dari R2, dan menghapus laporan
-atau foto juga menghapus objek di bucket. Untuk pengembangan lokal cukup
-`PHOTO_DISK=local`; file tersimpan di `storage/app/private/reports`.
+```text
+database/seeders/
+```
 
-## Peran dan halaman
+Untuk menjalankan migration dan seeder:
 
-- **Mahasiswa**: dashboard pribadi, buat laporan (gedung, ruangan, kategori, deskripsi, foto), riwayat, detail laporan.
-- **Admin**: `/admin/laporan` untuk ringkasan, pencarian, filter, verifikasi, perubahan status, dan ekspor CSV; CRUD gedung, ruangan, kategori, serta manajemen pengguna.
-- **Pemimpin**: `/pemimpin` (executive dashboard), `/pemimpin/rekapitulasi` (rincian dan ekspor), dan profil.
+```bash
+php artisan migrate --seed
+```
 
-Semua peran memakai `/profil` untuk mengubah data akun dan password.
+## Pengujian
 
-## Akun demo
+Pengujian dilakukan untuk memastikan fungsi aplikasi berjalan sesuai kebutuhan sistem.
 
-Dibuat oleh `database/seeders/DatabaseSeeder.php`, hanya untuk pengembangan lokal.
+Untuk menjalankan pengujian menggunakan Laravel:
 
-| Peran | Email | Password |
-|---|---|---|
-| Pemimpin | pemimpin@siakam.test | password |
-| Admin | admin@siakam.test | password |
-| Mahasiswa | 2510512022@mahasiswa.upnvj.ac.id | password |
-| Mahasiswa | 2510512030@mahasiswa.upnvj.ac.id | password |
-| Mahasiswa | 2510512031@mahasiswa.upnvj.ac.id | password |
+```bash
+php artisan test
+```
 
-## Catatan teknis
+## Tim Pengembang
 
-- Status laporan hanya maju: Dilaporkan → Diproses → Selesai. Setiap perubahan dicatat di `report_status_histories`.
-- Foto bukti disimpan di disk privat (`PHOTO_DISK`: `local` saat dev, `photos`
-  atau Cloudflare R2 saat produksi) dan hanya dapat dibuka lewat `/foto/{id}`
-  setelah login.
-- Lokasi resmi: Gedung Dewi Sartika (Ruang 201–404) dan Gedung Ki Hajar Dewantara (FIKLAB 201–404).
-- Filter gedung, lantai, dan ruangan tersedia di halaman admin dan pemimpin.
+SIAKAM dikembangkan secara kolaboratif oleh tiga mahasiswa Program Studi S1 Sistem Informasi, Fakultas Ilmu Komputer, Universitas Pembangunan Nasional "Veteran" Jakarta.
+
+Seluruh anggota terlibat secara bersama-sama dalam proses pengembangan, mulai dari analisis kebutuhan, perancangan sistem, pembangunan database, pengembangan backend dan frontend, desain antarmuka, integrasi, pengujian, hingga penyusunan dokumentasi proyek.
+
+| No. | Nama | NIM | Kontribusi |
+|---|---|---|---|
+| 1 | Moh Candra Ahnaf Fadhila | 2510512030 | Berpartisipasi dalam analisis kebutuhan, perancangan sistem, penyusunan database, pengembangan backend dan frontend, desain antarmuka, integrasi fitur, pengujian, serta penyusunan laporan dan presentasi bersama anggota kelompok. |
+| 2 | Muhammad Hadziq | 2510512031 | Berpartisipasi dalam analisis kebutuhan, perancangan sistem, penyusunan database, pengembangan backend dan frontend, desain antarmuka, integrasi fitur, pengujian, serta penyusunan laporan dan presentasi bersama anggota kelompok. |
+| 3 | Radhitya Fadlurrahman | 2510512022 | Berpartisipasi dalam analisis kebutuhan, perancangan sistem, penyusunan database, pengembangan backend dan frontend, desain antarmuka, integrasi fitur, pengujian, serta penyusunan laporan dan presentasi bersama anggota kelompok. |
+
+## Informasi Akademik
+
+| Keterangan | Informasi |
+|---|---|
+| Nama Proyek | SIAKAM |
+| Mata Kuliah | Praktikum Pemrograman Web |
+| Dosen Pengampu | Dr. Susanto, M.Kom |
+| Program Studi | S1 Sistem Informasi |
+| Fakultas | Ilmu Komputer |
+| Universitas | UPN "Veteran" Jakarta |
+| Tahun | 2026 |
+
+---
+
+<div align="center">
+
+**SIAKAM — Sistem Informasi Pelaporan Fasilitas Kampus**
+
+_Dikembangkan sebagai proyek akademik Praktikum Pemrograman Web._
+
+Universitas Pembangunan Nasional "Veteran" Jakarta
+
+</div>
