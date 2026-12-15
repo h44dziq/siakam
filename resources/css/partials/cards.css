@@ -1,0 +1,114 @@
+/* ========================================================================== */
+/* Kartu & tata letak panel */
+/* Satu nilai padding (--card-padding) untuk head, body, foot, dan tabel. */
+/* ========================================================================== */
+
+.card {
+    --bs-card-border-width: 1px;
+    --bs-card-border-color: var(--line);
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    box-shadow: 0 1px 4px rgba(20, 24, 28, 0.06);
+}
+
+.card-body {
+    padding: var(--card-padding);
+}
+
+.card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: var(--card-padding) var(--card-padding) 0;
+}
+
+.card-head + .card-body {
+    padding-top: 12px;
+}
+
+.card-foot {
+    padding: 0 var(--card-padding) var(--card-padding);
+}
+
+.card-clip {
+    overflow: hidden;
+}
+
+.card-soft {
+    background: var(--surface);
+    border-color: var(--primary-line);
+}
+
+.card > .table-wrap,
+.card > .table-responsive,
+.card > .pagination {
+    margin: 0 var(--card-padding) var(--card-padding);
+}
+
+.dash-equal {
+    align-items: stretch;
+}
+
+.dash-equal > .card {
+    display: flex;
+    flex-direction: column;
+}
+
+.dash-equal > .card > .card-body {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+}
+
+.dash-equal > .card > .card-body > * {
+    flex: 1 1 auto;
+}
+
+.dash-equal .donut-chart {
+    justify-content: center;
+}
+
+/* Baris dashboard: kartu mengisi tinggi baris agar sejajar */
+.dash-row > [class*="col-"] > .card {
+    height: 100%;
+}
+
+/* Pagination: item aktif memakai primary (teks gelap di tema gelap) */
+.pagination {
+    --bs-pagination-active-bg: var(--primary);
+    --bs-pagination-active-color: var(--on-primary);
+    --bs-pagination-active-border-color: var(--primary);
+}
+
+/* Ringkasan profil & laporan: pasangan label–nilai tanpa kolom sempit */
+.card dl.row {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 10px 14px;
+    margin: 0;
+}
+
+.card dl.row > [class*="col-"] {
+    width: auto;
+    max-width: 100%;
+    padding: 0;
+}
+
+.card dl.row dt {
+    color: var(--muted);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+.card dl.row dd {
+    margin: 0;
+    font-size: var(--fs-base);
+    font-weight: 600;
+    overflow-wrap: normal;
+    word-break: normal;
+}

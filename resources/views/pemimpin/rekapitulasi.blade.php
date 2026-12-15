@@ -6,101 +6,75 @@
 <div class="page-head">
     <div>
         <h2 class="page-title">Rekapitulasi laporan</h2>
-        <p class="page-sub">Rincian laporan per periode, lokasi, kategori, dan status sesuai filter.</p>
     </div>
     <div class="page-actions">
-        <a class="btn" href="{{ route('pemimpin.rekapitulasi.export', array_filter($f)) }}">
-            <x-icon name="download" :size="15" /> Unduh CSV
-        </a>
+        <x-button variant="ghost" type="button" data-bs-toggle="modal" data-bs-target="#dlg-filter-rekap">
+            <x-icon name="filter" :size="17" /> Filter
+        </x-button>
+        <x-button variant="primary" tag="a" href="{{ route('pemimpin.rekapitulasi.export', array_filter($f)) }}">
+            <x-icon name="download" :size="17" /> Unduh CSV
+        </x-button>
     </div>
 </div>
 
-
-<form class="filters filters-grid" method="GET">
-    <div class="filter-grid">
-        <div class="field">
-            <label for="month">Periode</label>
-            <div class="field-pair">
-                <select id="month" name="month" aria-label="Bulan">
-                    <option value="">Semua bulan</option>
-                    @foreach (\App\Support\ReportStats::MONTHS as $number => $name)
-                        <option value="{{ $number }}" @selected(($f['month'] ?? '') == $number)>{{ $name }}</option>
-                    @endforeach
-                </select>
-                <select id="filter-year" name="year" aria-label="Tahun">
-                    <option value="">Semua tahun</option>
-                    @foreach ($years as $option)
-                        <option value="{{ $option }}" @selected(($f['year'] ?? '') == $option)>{{ $option }}</option>
-                    @endforeach
-                </select>
+<x-modal id="dlg-filter-rekap" title="Filter rekapitulasi" size="modal-lg">
+    <form id="rekap-filter-form" method="GET" class="row g-3">
+        <div class="col-12 col-md-6">
+            <span class="form-label d-block">Periode</span>
+            <div class="row g-2">
+                <div class="col-6">
+                    <x-form.select name="month" aria-label="Bulan"
+                        :options="['' => 'Semua bulan'] + \App\Support\ReportStats::MONTHS"
+                        :value="$f['month'] ?? ''" />
+                </div>
+                <div class="col-6">
+                    <x-form.select name="year" aria-label="Tahun"
+                        :options="['' => 'Semua tahun'] + collect($years)->mapWithKeys(fn ($y) => [$y => $y])->toArray()"
+                        :value="$f['year'] ?? ''" />
+                </div>
             </div>
         </div>
-        <div class="field">
-            <label for="building_id">Gedung</label>
-            <select id="building_id" name="building_id">
-                <option value="">Semua gedung</option>
-                @foreach ($buildings as $building)
-                    <option value="{{ $building->id }}" @selected(($f['building_id'] ?? '') == $building->id)>{{ $building->name }}</option>
-                @endforeach
-            </select>
+        <div class="col-12 col-md-6">
+            <x-form.select name="building_id" label="Gedung"
+                :options="['' => 'Semua gedung'] + $buildings->pluck('name', 'id')->toArray()"
+                :value="$f['building_id'] ?? ''" />
         </div>
-        <div class="field">
-            <label for="floor">Lantai</label>
-            <select id="floor" name="floor">
-                <option value="">Semua lantai</option>
-                @foreach ($floors as $option)
-                    <option value="{{ $option }}" @selected(($f['floor'] ?? '') == $option)>Lantai {{ $option }}</option>
-                @endforeach
-            </select>
+        <div class="col-12 col-md-6">
+            <x-form.select name="floor" label="Lantai"
+                :options="['' => 'Semua lantai'] + $floors->mapWithKeys(fn ($v) => [$v => 'Lantai ' . $v])->toArray()"
+                :value="$f['floor'] ?? ''" />
         </div>
-        <div class="field">
-            <label for="room_id">Ruangan</label>
-            <select id="room_id" name="room_id">
-                <option value="">Semua ruangan</option>
-                @foreach ($rooms as $room)
-                    <option value="{{ $room->id }}" @selected(($f['room_id'] ?? '') == $room->id)>{{ $room->label() }} — {{ $room->building->name }}</option>
-                @endforeach
-            </select>
+        <div class="col-12 col-md-6">
+            <x-form.select name="room_id" label="Ruangan"
+                :options="['' => 'Semua ruangan'] + $rooms->mapWithKeys(fn ($r) => [$r->id => $r->label()])->toArray()"
+                :value="$f['room_id'] ?? ''" />
         </div>
-        <div class="field">
-            <label for="category_id">Kategori</label>
-            <select id="category_id" name="category_id">
-                <option value="">Semua kategori</option>
-                @foreach ($categories as $category)
-                    <option value="{{ $category->id }}" @selected(($f['category_id'] ?? '') == $category->id)>{{ $category->name }}</option>
-                @endforeach
-            </select>
+        <div class="col-12 col-md-6">
+            <x-form.select name="category_id" label="Kategori"
+                :options="['' => 'Semua kategori'] + $categories->pluck('name', 'id')->toArray()"
+                :value="$f['category_id'] ?? ''" />
         </div>
-        <div class="field">
-            <label for="status">Status</label>
-            <select id="status" name="status">
-                <option value="">Semua status</option>
-                @foreach (\App\Models\Report::LABELS as $key => $label)
-                    <option value="{{ $key }}" @selected(($f['status'] ?? '') === $key)>{{ $label }}</option>
-                @endforeach
-            </select>
+        <div class="col-12 col-md-6">
+            <x-form.select name="status" label="Status"
+                :options="['' => 'Semua status'] + \App\Models\Report::LABELS"
+                :value="$f['status'] ?? ''" />
         </div>
-        <div class="filter-actions">
-            <a class="btn btn-ghost" href="{{ route('pemimpin.rekapitulasi') }}">Reset</a>
-            <button class="btn btn-primary">Terapkan</button>
-        </div>
-    </div>
-</form>
+    </form>
+    <x-slot:footer>
+        <x-button variant="ghost" tag="a" href="{{ route('pemimpin.rekapitulasi') }}">Reset</x-button>
+        <x-button type="submit" form="rekap-filter-form">Terapkan filter</x-button>
+    </x-slot:footer>
+</x-modal>
 
-<div class="toolbar">
+<div class="toolbar mt-4">
     <div class="toolbar-line">
         <strong class="list-count">{{ $reports->total() }} laporan</strong>
-        <span class="muted small">sesuai filter</span>
-        <span class="badge badge-warn">{{ $recapStats['reported'] }} baru</span>
-        <span class="badge badge-info">{{ $recapStats['in_progress'] }} diproses</span>
-        <span class="badge badge-success">{{ $recapStats['resolved'] }} selesai</span>
     </div>
 </div>
 
-<div class="card card-clip">
+<x-card class="mt-4">
     <x-report-table :reports="$reports" :show-age="true"
         empty-title="Belum ada laporan" empty-text="Ubah filter periode, lokasi, atau kategori." />
-</div>
-
+</x-card>
 
 @endsection

@@ -16,6 +16,7 @@
                 @endphp
                 @if ($length > 0)
                     <circle cx="70" cy="70" r="54" fill="none" stroke="{{ $item['color'] }}" stroke-width="16"
+                            stroke-linecap="round"
                             stroke-dasharray="{{ round($length, 2) }} {{ round($circumference - $length, 2) }}"
                             stroke-dashoffset="{{ round(-$offset, 2) }}"
                             transform="rotate(-90 70 70)" />

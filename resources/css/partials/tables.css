@@ -1,0 +1,96 @@
+/* ========================================================================== */
+/* Tabel: baris di dalam kartu menjadi item #F6F8F3 radius 14px */
+/* ========================================================================== */
+
+.table {
+    font-size: var(--fs-sm);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    border-collapse: separate;
+    border-spacing: 0 4px;
+    margin-bottom: 0;
+}
+
+.table > thead th {
+    padding: 4px 12px 6px;
+    color: var(--muted);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    background: transparent;
+    border: 0;
+}
+
+.table > tbody > tr > td {
+    height: var(--control-h);
+    padding: 10px 12px;
+    background: var(--surface-2);
+    border: 0;
+    vertical-align: middle;
+}
+
+.table > tbody > tr > td:first-child {
+    border-radius: var(--r) 0 0 var(--r);
+}
+
+.table > tbody > tr > td:last-child {
+    border-radius: 0 var(--r) var(--r) 0;
+}
+
+.table > tbody > tr:hover > td {
+    background: var(--surface-3);
+}
+
+.table > tbody > tr[data-href] {
+    cursor: pointer;
+}
+
+.table > tbody > tr:last-child > * {
+    border-bottom-width: 0;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table .num {
+    text-align: right;
+}
+
+.cell-title {
+    display: block;
+    color: var(--text);
+    font-weight: 600;
+}
+
+.cell-sub {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: var(--fs-xs);
+}
+
+.id-pill {
+    display: inline-block;
+    color: var(--muted);
+    font-size: var(--fs-xs);
+    font-weight: 400;
+}
+
+.table-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+.table-actions form {
+    display: inline-flex;
+}
+
+/* Header tabel ringan: tanpa latar, hanya teks redup */
+.table > thead > tr > * {
+    background: transparent;
+}

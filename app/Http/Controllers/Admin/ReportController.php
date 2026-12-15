@@ -42,9 +42,26 @@ class ReportController extends Controller
             ->groupBy('role')
             ->pluck('total', 'role');
 
+        // Data dashboard untuk tab laporan
+        $years = range(now()->year, now()->year - 3);
+        $year = $request->integer('year');
+        if (! in_array($year, $years, true)) {
+            $year = now()->year;
+        }
+        $dashboardBase = ReportStats::period(null, $year);
+        $dashboardStats = ReportStats::statuses($dashboardBase);
+        $trend = ReportStats::trend($year);
+
         return view('admin.reports', $this->filterData() + compact(
-            'reports', 'f', 'stats', 'completion', 'summaryFilters', 'userCounts'
+            'reports', 'f', 'stats', 'summaryFilters', 'userCounts',
+            'year', 'years', 'dashboardStats', 'trend'
         ));
+    }
+
+    /** Dashboard admin: redirect ke halaman laporan yang sudah berisi elemen dashboard. */
+    public function dashboard(Request $request)
+    {
+        return redirect()->route('admin.laporan.index', $request->only('year'));
     }
 
     public function export(Request $request)

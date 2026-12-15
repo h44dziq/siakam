@@ -1,4 +1,5 @@
 // SIAKAM — interaksi UI ringan tanpa framework.
+// Modal Bootstrap dimuat lewat resources/js/modal.js pada halaman yang memakai modal.
 
 // Navigasi sidebar: drawer di layar kecil, rail di tablet, tetap di desktop.
 const app = document.querySelector('[data-app]');
@@ -106,19 +107,6 @@ document.addEventListener('keydown', (e) => {
     }
 });
 
-// Dialog (modal)
-document.querySelectorAll('[data-open]').forEach((btn) =>
-    btn.addEventListener('click', () => document.getElementById(btn.dataset.open)?.showModal())
-);
-document.querySelectorAll('dialog').forEach((dlg) => {
-    dlg.addEventListener('click', (e) => {
-        if (e.target === dlg) dlg.close();
-    });
-});
-document.querySelectorAll('[data-close]').forEach((btn) =>
-    btn.addEventListener('click', () => btn.closest('dialog')?.close())
-);
-
 // Isi dialog "ubah akun" dari atribut data-* pada tombol
 const setField = (form, name, value) => {
     const el = form.querySelector(`[name="${name}"]`);
@@ -130,12 +118,12 @@ document.querySelectorAll('[data-edit]').forEach((btn) =>
         if (!dlg) return;
         const form = dlg.querySelector('form');
         form.action = btn.dataset.action;
+        setField(form, 'user_id', btn.dataset.id);
         setField(form, 'name', btn.dataset.name);
         setField(form, 'email', btn.dataset.email);
         setField(form, 'is_active', btn.dataset.active);
         setField(form, 'password', '');
         setField(form, 'password_confirmation', '');
-        dlg.showModal();
     })
 );
 
@@ -145,7 +133,8 @@ const room = document.querySelector('[data-room]');
 if (building && room) {
     const rooms = JSON.parse(room.dataset.rooms || '{}');
     const fill = () => {
-        const keep = room.dataset.selected;
+        // Pertahankan pilihan lama, baik dari data-selected maupun nilai awal hasil old()/data laporan.
+        const keep = room.dataset.selected ?? room.value;
         room.innerHTML = '<option value="">' + (building.value ? 'Pilih ruangan' : 'Pilih gedung dulu') + '</option>';
         (rooms[building.value] || []).forEach((r) => {
             const label = r.floor ? `Lantai ${r.floor} · ${r.name}` : r.name;
@@ -207,6 +196,22 @@ document.querySelectorAll('[data-auto]').forEach((el) =>
     el.addEventListener('change', () => el.closest('form')?.submit())
 );
 
+// Pencarian laporan: kirim form setelah 300 ms tanpa mengetik (debounce).
+const searchInput = document.querySelector('[data-search]');
+if (searchInput) {
+    let timer;
+    searchInput.addEventListener('input', () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => searchInput.form?.requestSubmit(), 300);
+    });
+
+    // Kembalikan fokus ke kolom pencarian setelah halaman dimuat ulang.
+    if (new URLSearchParams(location.search).has('q')) {
+        searchInput.focus({ preventScroll: true });
+        searchInput.setSelectionRange(searchInput.value.length, searchInput.value.length);
+    }
+}
+
 // Anchor aktif mengikuti posisi scroll (halaman Monitoring).
 const spy = document.querySelector('[data-spy]');
 if (spy) {
@@ -242,3 +247,11 @@ document.querySelectorAll('form').forEach((form) =>
         if (btn) setTimeout(() => { btn.disabled = true; btn.classList.add('is-disabled'); }, 0);
     })
 );
+
+// Baris tabel yang bisa diklik (tr[data-href]); abaikan klik pada tautan/tombol/form di dalamnya.
+document.querySelectorAll('tr[data-href]').forEach((row) => {
+    row.addEventListener('click', (e) => {
+        if (e.target.closest('a, button, form')) return;
+        window.location.href = row.dataset.href;
+    });
+});

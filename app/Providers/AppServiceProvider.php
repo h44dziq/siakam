@@ -20,7 +20,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Paginator::defaultView('partials.pagination');
-        Paginator::defaultSimpleView('partials.pagination');
+        Paginator::useBootstrapFive();
     }
 }

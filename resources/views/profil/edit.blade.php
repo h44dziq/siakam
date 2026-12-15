@@ -7,79 +7,74 @@
 <div class="page-head">
     <div>
         <h2 class="page-title">Profil pengguna</h2>
-        <p class="page-sub">Kelola nama tampilan dan password akun Anda.</p>
     </div>
 </div>
 
-<div class="split split-side">
-    <form class="card" method="POST" action="{{ route('profil.update') }}">
-        @csrf
-        @method('PUT')
-        <div class="card-head">
-            <div>
-                <h3 class="card-title">Informasi akun</h3>
-                <p class="card-sub">Email tidak dapat diubah setelah akun dibuat.</p>
-            </div>
-        </div>
-        <div class="card-body">
-            <div class="form-grid">
-                <div class="field full">
-                    <label for="name">Nama</label>
-                    <input id="name" type="text" name="name" value="{{ old('name', $u->name) }}" required maxlength="100">
+<div class="row g-4">
+    <div class="col-12 col-lg-8">
+        <x-card title="Informasi akun" sub="Email tidak dapat diubah setelah akun dibuat.">
+            <form id="profil-form" method="POST" action="{{ route('profil.update') }}">
+                @csrf
+                @method('PUT')
+                <div class="row g-4">
+                    <div class="col-12">
+                        <x-form.input name="name" label="Nama" required maxlength="100"
+                            :value="old('name', $u->name)" />
+                    </div>
+                    <div class="col-12">
+                        <x-form.input name="email" type="email" label="Email"
+                            :value="$u->email" disabled />
+                    </div>
+                    <div class="col-12">
+                        <h4 class="mt-4 mb-3">Ganti password</h4>
+                        <p class="form-text">Kosongkan jika tidak ingin mengganti password.</p>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <x-form.input name="current_password" type="password" label="Password saat ini"
+                            autocomplete="current-password" />
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <x-form.input name="password" type="password" label="Password baru"
+                            autocomplete="new-password" />
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <x-form.input name="password_confirmation" type="password" label="Ulangi password baru"
+                            autocomplete="new-password" />
+                    </div>
                 </div>
-                <div class="field full">
-                    <label for="email">Email</label>
-                    <input id="email" type="email" value="{{ $u->email }}" disabled>
-                </div>
-                <div class="field full">
-                    <h3 class="card-title u-mt-8 u-mb-2">Ganti password</h3>
-                    <span class="field-hint">Kosongkan jika tidak ingin mengganti password.</span>
-                </div>
-                <div class="field full">
-                    <label for="current_password">Password saat ini</label>
-                    <input id="current_password" type="password" name="current_password" autocomplete="current-password">
-                </div>
-                <div class="field">
-                    <label for="password">Password baru</label>
-                    <input id="password" type="password" name="password" autocomplete="new-password">
-                </div>
-                <div class="field">
-                    <label for="password_confirmation">Ulangi password baru</label>
-                    <input id="password_confirmation" type="password" name="password_confirmation" autocomplete="new-password">
-                </div>
-            </div>
-        </div>
-        <div class="card-foot">
-            <button class="btn btn-primary">Simpan profil</button>
-        </div>
-    </form>
+                <x-slot:footer>
+                    <x-button type="submit" form="profil-form">Simpan profil</x-button>
+                </x-slot:footer>
+            </form>
+        </x-card>
+    </div>
 
-    <div class="stack">
-        <div class="card">
-            <div class="meta-row">
+    <div class="col-12 col-lg-4">
+        <x-card class="profile-summary">
+            <div class="d-flex gap-3">
                 <span class="avatar lg">{{ $u->initials() }}</span>
                 <div>
-                    <div class="cell-title text-16">{{ $u->name }}</div>
+                    <div class="cell-title">{{ $u->name }}</div>
                     <div class="cell-sub">{{ $u->email }}</div>
-                    <div class="u-mt-8"><span class="badge badge-info"><i class="dot"></i>{{ $u->roleLabel() }}</span></div>
+                    <div class="mt-2"><x-badge variant="info"><i class="dot"></i>{{ $u->roleLabel() }}</x-badge></div>
                 </div>
             </div>
             <div class="divider"></div>
-            <dl class="facts cols-1">
+            <dl class="row g-4">
                 @if ($u->nim)
-                    <div><dt>NIM</dt><dd>{{ $u->nim }}</dd></div>
+                    <div class="col-4"><dt>NIM</dt></div>
+                    <div class="col-8"><dd>{{ $u->nim }}</dd></div>
                 @endif
-                <div><dt>Status akun</dt><dd>{{ $u->is_active ? 'Aktif' : 'Nonaktif' }}</dd></div>
-                <div><dt>Bergabung</dt><dd>{{ $u->created_at->locale('id')->translatedFormat('d F Y') }}</dd></div>
+                <div class="col-4"><dt>Status akun</dt></div>
+                <div class="col-8"><dd>{{ $u->is_active ? 'Aktif' : 'Nonaktif' }}</dd></div>
+                <div class="col-4"><dt>Bergabung</dt></div>
+                <div class="col-8"><dd>{{ $u->created_at->locale('id')->translatedFormat('d F Y') }}</dd></div>
             </dl>
-        </div>
+        </x-card>
 
-        <div class="card card-soft">
-            <div class="card-head"><h3 class="card-title">Keamanan akun</h3></div>
-            <div class="card-body">
-                <p class="muted small">Gunakan password minimal 8 karakter dan jangan bagikan akun Anda. Perubahan password akan langsung berlaku pada sesi berikutnya.</p>
-            </div>
-        </div>
+        <x-card title="Keamanan akun" class="card-soft mt-4">
+            <p class="muted small">Gunakan password minimal 8 karakter dan jangan bagikan akunmu. Perubahan password berlaku pada sesi berikutnya.</p>
+        </x-card>
     </div>
 </div>
 @endsection

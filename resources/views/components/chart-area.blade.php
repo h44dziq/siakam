@@ -1,4 +1,13 @@
-@props(['labels' => [], 'series' => [], 'height' => 240])
+@props([
+    'labels' => [],
+    'series' => [],
+    'height' => 240,
+    'ticks' => 4,
+    'area' => true,
+    'dots' => true,
+    'partial' => null,
+    'legend' => true,
+])
 
 @php
     $w = 760;
@@ -14,7 +23,8 @@
     $count = max(count($labels), 2);
     $xAt = fn (int $i) => $padL + ($i * $innerW / max($count - 1, 1));
     $yAt = fn ($v) => $padT + $innerH - ((float) $v / $max * $innerH);
-    $ticks = 4;
+    $ticks = max(1, (int) $ticks);
+    $partial = is_numeric($partial) ? max(0, min((int) $partial, count($labels) - 1)) : null;
 @endphp
 
 <div class="chart">
@@ -30,15 +40,34 @@
                 @php
                     $points = collect($s['data'] ?? [])->map(fn ($v, $i) => [$xAt($i), $yAt($v)]);
                     $line = $points->map(fn ($p, $i) => ($i === 0 ? 'M' : 'L').round($p[0], 1).' '.round($p[1], 1))->implode(' ');
-                    $area = $line.' L'.round($xAt(count($labels) - 1), 1).' '.($padT + $innerH)
+                    $areaPath = $line.' L'.round($xAt(count($labels) - 1), 1).' '.($padT + $innerH)
                         .' L'.round($xAt(0), 1).' '.($padT + $innerH).' Z';
-                    $color = $s['color'] ?? '#a87a22';
+                    $color = $s['color'] ?? 'var(--primary)';
+                    $solidEnd = $partial !== null && $partial > 0 ? $partial - 1 : count($labels) - 1;
+                    $solidLine = $points->take($solidEnd + 1)
+                        ->map(fn ($p, $i) => ($i === 0 ? 'M' : 'L').round($p[0], 1).' '.round($p[1], 1))
+                        ->implode(' ');
+                    $last = $points->last();
+                    $dashFrom = $partial !== null && $partial > 0 ? $points[$partial - 1] : null;
+                    $dashTo = $partial !== null && $partial > 0 ? $points[$partial] : null;
                 @endphp
-                <path d="{{ $area }}" fill="{{ $color }}" class="chart-area" />
-                <path d="{{ $line }}" fill="none" stroke="{{ $color }}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-                @foreach ($points as $p)
-                    <circle cx="{{ $p[0] }}" cy="{{ $p[1] }}" r="3" fill="#fff" stroke="{{ $color }}" stroke-width="2" />
-                @endforeach
+                @if ($area)
+                    <path d="{{ $areaPath }}" fill="{{ $color }}" class="chart-area" />
+                @endif
+                <path d="{{ $solidLine }}" fill="none" stroke="{{ $color }}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                @if ($dashFrom && $dashTo)
+                    <line x1="{{ round($dashFrom[0], 1) }}" y1="{{ round($dashFrom[1], 1) }}"
+                          x2="{{ round($dashTo[0], 1) }}" y2="{{ round($dashTo[1], 1) }}"
+                          stroke="{{ $color }}" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 5" />
+                @endif
+                @if ($dots)
+                    @foreach ($points->take($solidEnd + 1) as $p)
+                        <circle cx="{{ $p[0] }}" cy="{{ $p[1] }}" r="3" fill="var(--surface)" stroke="{{ $color }}" stroke-width="2" />
+                    @endforeach
+                    @if ($dashTo)
+                        <circle cx="{{ $last[0] }}" cy="{{ $last[1] }}" r="3" fill="var(--surface)" stroke="{{ $color }}" stroke-width="2" stroke-dasharray="2 2" />
+                    @endif
+                @endif
             @endforeach
 
             @foreach ($labels as $i => $label)
@@ -47,9 +76,11 @@
         @endif
     </svg>
 
-    <div class="chart-legend">
-        @foreach ($series as $s)
-            <span><i style="background: {{ $s['color'] ?? '#a87a22' }}"></i>{{ $s['name'] ?? '' }}</span>
-        @endforeach
-    </div>
+    @if ($legend)
+        <div class="chart-legend">
+            @foreach ($series as $s)
+                <span><i style="background: {{ $s['color'] ?? 'var(--primary)' }}"></i>{{ $s['name'] ?? '' }}</span>
+            @endforeach
+        </div>
+    @endif
 </div>

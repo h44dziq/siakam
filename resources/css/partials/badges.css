@@ -1,0 +1,43 @@
+/* ========================================================================== */
+/* Badge: komponen Bootstrap + tone proyek */
+/* ========================================================================== */
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px;
+    border: 0;
+    border-radius: var(--r-badge);
+    white-space: nowrap;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.badge .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.badge-warn {
+    background: var(--warning);
+    color: #fff;
+}
+
+.badge-info {
+    background: var(--neutral-solid);
+    color: #fff;
+}
+
+.badge-success {
+    background: var(--primary);
+    color: #fff;
+}
+
+.badge-neutral {
+    background: var(--neutral-solid);
+    color: #fff;
+}

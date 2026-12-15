@@ -1,0 +1,160 @@
+/* ========================================================================== */
+/* Grafik SVG (tanpa library chart) */
+/* ========================================================================== */
+
+.chart {
+    width: 100%;
+}
+
+.chart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.chart-grid {
+    stroke: var(--surface-3);
+    stroke-width: 1;
+    stroke-dasharray: none;
+    opacity: 1;
+}
+
+.chart-axis {
+    fill: var(--muted);
+    font-family: var(--font);
+    font-size: var(--fs-2xs);
+}
+
+.chart-area {
+    opacity: 0.09;
+}
+
+.chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.chart-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: var(--fs-xs);
+}
+
+.chart-legend i {
+    width: 8px;
+    height: 8px;
+    display: inline-block;
+    border-radius: 999px;
+}
+
+/* Legenda ringkas di kepala kartu tren */
+.chart-key {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    margin-top: 8px;
+}
+
+.chart-key span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: var(--fs-xs);
+}
+
+.chart-key i {
+    width: 8px;
+    height: 8px;
+    display: inline-block;
+    border-radius: 50%;
+}
+
+.chart-key .chart-key-note {
+    color: var(--muted);
+}
+
+.donut-chart {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+}
+
+.donut-wrap {
+    position: relative;
+    width: 148px;
+    height: 148px;
+    flex: 0 0 148px;
+}
+
+.donut {
+    width: 100%;
+    height: 100%;
+}
+
+.donut-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.donut-center b {
+    font-family: var(--heading);
+    font-size: var(--fs-2xl);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+.donut-center span {
+    margin-top: 5px;
+    color: var(--muted);
+    font-family: var(--font);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.donut-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 150px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.donut-legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-2);
+    font-size: var(--fs-xs);
+}
+
+.donut-legend i {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+}
+
+.donut-legend b {
+    margin-left: auto;
+    font-family: var(--font);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}

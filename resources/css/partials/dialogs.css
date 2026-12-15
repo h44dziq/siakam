@@ -1,0 +1,44 @@
+/* ========================================================================== */
+/* Dialog native (<dialog>) untuk halaman yang belum memakai modal Bootstrap */
+/* ========================================================================== */
+
+dialog {
+    width: calc(100% - 32px);
+    max-width: 470px;
+    padding: 0;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-pop);
+}
+
+dialog::backdrop {
+    background: var(--scrim);
+}
+
+dialog form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: var(--card-padding);
+}
+
+dialog h2 {
+    margin-bottom: 2px;
+    font-family: var(--heading);
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+dialog .form-actions {
+    margin-top: 6px;
+}
+
+.modal-title {
+    font-family: var(--heading);
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}

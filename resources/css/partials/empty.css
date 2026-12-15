@@ -1,0 +1,42 @@
+/* ========================================================================== */
+/* Kondisi kosong */
+/* ========================================================================== */
+
+.empty {
+    display: flex;
+    justify-content: center;
+    padding: 2.5rem 1rem;
+    color: var(--muted);
+}
+
+.empty-inner {
+    max-width: 440px;
+    margin: 0;
+    text-align: center;
+}
+
+.empty-icon {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 12px;
+    border-radius: var(--r);
+    background: var(--surface-3);
+    color: var(--muted);
+}
+
+.empty b {
+    display: block;
+    color: var(--text);
+    font-size: var(--fs-base);
+}
+
+.empty p {
+    margin-top: 4px;
+    font-size: var(--fs-xs);
+}
+
+.empty .btn {
+    margin-top: 14px;
+}

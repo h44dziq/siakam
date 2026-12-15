@@ -1,0 +1,320 @@
+/* ========================================================================== */
+/* Statistik & panel pengguna */
+/* ========================================================================== */
+
+.stat {
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+}
+
+.stat-head {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.stat-icon {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: var(--r);
+    background: var(--surface-3);
+    color: var(--text-2);
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+}
+
+.stat-value {
+    margin-top: 9px;
+    font-family: var(--heading);
+    font-size: var(--fs-2xl);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    min-height: 18px;
+    margin-top: 4px;
+}
+
+.stat-hint {
+    color: var(--muted);
+    font-size: var(--fs-xs);
+}
+
+.delta {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: var(--fs-xs);
+    font-weight: 500;
+}
+
+.delta.up {
+    color: var(--success);
+}
+
+.delta.down {
+    color: var(--danger);
+}
+
+.delta.flat {
+    color: var(--muted);
+}
+
+/* Kartu ringkasan empat kolom */
+.stat-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--gap);
+    margin-top: 20px;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: 100%;
+    padding: var(--card-padding);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    box-shadow: 0 1px 4px rgba(20, 24, 28, 0.06);
+}
+
+.stat-card span {
+    color: var(--muted);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+}
+
+.stat-card b {
+    font-family: var(--heading);
+    font-size: var(--fs-2xl);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-card small {
+    color: var(--muted);
+    font-size: var(--fs-xs);
+}
+
+.stat-card span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Kartu yang perlu perhatian (belum ditangani) */
+/* .stat-card.is-alert { */
+/* box-shadow: */
+/* inset 0 0 0 1.5px var(--warning-line), */
+/* var(--shadow-card); */
+/* } */
+
+.stat-card.is-alert > span {
+    color: var(--warning);
+}
+
+.stat-card.tone-warn {
+    --tone: var(--warning);
+}
+
+.stat-card.tone-info {
+    --tone: var(--info);
+}
+
+.stat-card.tone-success {
+    --tone: var(--success);
+}
+
+/* Panel akun aktif versi ringkas (dashboard) */
+.account-panel .card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.card-title-icon {
+    display: inline-flex;
+    color: var(--muted);
+}
+
+.account-total {
+    font-family: var(--heading);
+    font-size: var(--fs-2xl);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+.account-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.account-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+    padding: 8px 12px;
+    background: var(--surface-2);
+    border-radius: var(--r);
+    font-size: var(--fs-base);
+}
+
+.account-list li:last-child {
+    padding-bottom: 8px;
+}
+
+.account-list li span {
+    color: var(--muted);
+}
+
+.account-list li b {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Komposisi akun aktif per peran */
+.role-bar {
+    display: flex;
+    gap: 2px;
+    height: 8px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: var(--track);
+}
+
+.role-bar > span {
+    min-width: 4px;
+}
+
+.role-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 0.75rem;
+}
+
+.role-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 44px;
+    padding: 8px 12px;
+    background: var(--surface-2);
+    border-radius: var(--r);
+}
+
+.role-list li:last-child {
+    padding-bottom: 8px;
+}
+
+.role-dot {
+    width: 8px;
+    height: 8px;
+    flex: 0 0 8px;
+    border-radius: 50%;
+}
+
+.role-name {
+    flex: 1 1 auto;
+}
+
+.role-count {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.role-pct {
+    min-width: 2.5rem;
+    color: var(--muted);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Alur langkah (dashboard) */
+.flow-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 14px;
+}
+
+.flow-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.flow-num {
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: var(--fs-xs);
+    font-weight: 700;
+}
+
+.flow-num.is-warn {
+    background: var(--warning);
+    color: #fff;
+}
+
+.flow-num.is-info {
+    background: var(--neutral-solid);
+    color: #fff;
+}
+
+.flow-num.is-success,
+.flow-num.is-accent {
+    background: var(--primary);
+    color: #fff;
+}
+
+.flow-step b {
+    display: block;
+    font-size: var(--fs-base);
+    font-weight: 600;
+}
+
+.flow-step p {
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: var(--fs-xs);
+    line-height: 1.5;
+}
+
+/* Kartu ringkasan utama: aksen gradien lembut di pojok */
+/* .stat-card:not([class*="tone-"]) { */
+/* background: */
+/* radial-gradient(circle at 92% 8%, var(--glow-2), transparent 42%), */
+/* radial-gradient(circle at 78% 0%, var(--glow-1), transparent 50%), */
+/* var(--surface); */
+/* } */

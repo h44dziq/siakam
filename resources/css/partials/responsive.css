@@ -1,0 +1,380 @@
+/* ========================================================================== */
+/* Responsif */
+/* ========================================================================== */
+
+@media (max-width: 1180px) {
+    .split,
+    .split-wide {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--gap);
+    }
+
+    .split-side {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stat-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-identity {
+        grid-column: span 2;
+    }
+
+    .topbar-inner {
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+}
+
+@media (max-width: 900px) {
+    .auth {
+        padding: 16px;
+    }
+
+    .auth-form {
+        padding: 32px 24px;
+    }
+}
+
+@media (max-width: 860px) {
+    .app {
+        display: block;
+        height: auto;
+        min-height: 100vh;
+        padding: 0;
+        overflow: visible;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 8px;
+        bottom: 8px;
+        left: 8px;
+        z-index: 60;
+        width: min(84vw, 300px);
+        height: auto;
+        padding: var(--panel-padding);
+        border: 0;
+        box-shadow: var(--shadow-drawer);
+        border-radius: var(--r-lg);
+        visibility: hidden;
+        transform: translateX(-120%);
+        transition:
+            transform 0.22s ease,
+            visibility 0.22s;
+    }
+
+    .app.nav-open .sidebar {
+        visibility: visible;
+        transform: none;
+    }
+
+    /* Di layar sempit sidebar selalu tampil sebagai drawer penuh, apa pun */
+    /* preferensi compact dari desktop. Tanpa ini logo dan label ikut terpotong. */
+    html.side-compact .sidebar {
+        flex-basis: min(84vw, 300px);
+        width: min(84vw, 300px);
+        padding: var(--panel-padding);
+    }
+
+    html.side-compact .sidebar-head .brand {
+        flex-direction: row;
+        gap: 12px;
+        text-align: left;
+    }
+
+    html.side-compact .brand-seal {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+    }
+
+    html.side-compact .brand-text {
+        align-items: flex-start;
+    }
+
+    html.side-compact .brand-text b {
+        font-size: var(--fs-md);
+        letter-spacing: 0.14em;
+    }
+
+    html.side-compact .brand-text small {
+        display: block;
+        max-width: none;
+        margin-top: 5px;
+        font-size: var(--fs-xs);
+        letter-spacing: 0;
+        line-height: inherit;
+    }
+
+    html.side-compact .side-label {
+        display: block;
+    }
+
+    html.side-compact .side-link {
+        justify-content: flex-start;
+        padding: 0 14px;
+    }
+
+    html.side-compact .sidebar .account-btn {
+        justify-content: flex-start;
+        padding: 6px 8px;
+    }
+
+    html.side-compact .sidebar .account-meta {
+        display: flex;
+    }
+
+    html.side-compact .sidebar .account-chevron {
+        display: grid;
+    }
+
+    html.side-compact .sidebar .account-menu {
+        right: 0;
+        min-width: 0;
+    }
+
+    .sidebar-scrim {
+        position: fixed;
+        inset: 0;
+        z-index: 55;
+        display: block;
+        background: var(--scrim);
+        opacity: 0;
+        visibility: hidden;
+        transition:
+            opacity 0.18s ease,
+            visibility 0.18s;
+    }
+
+    .app.nav-open .sidebar-scrim {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .sidebar-close,
+    .nav-toggle {
+        display: grid;
+    }
+
+    .side-collapse {
+        display: none;
+    }
+
+    body.nav-lock {
+        overflow: hidden;
+    }
+
+    .shell {
+        height: auto;
+        overflow: visible;
+        padding: var(--panel-padding);
+    }
+
+    .topbar {
+        display: block;
+        margin: 0 calc(var(--panel-padding) * -1) var(--gap);
+        padding: 0 var(--panel-padding);
+    }
+
+    .topbar-inner {
+        padding: 0 4px;
+    }
+
+    .page {
+        padding: 12px 4px 28px;
+    }
+
+    .filters-grid .filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .topbar-context,
+    .topbar-date {
+        display: none;
+    }
+
+    .account-meta b {
+        max-width: 120px;
+    }
+
+    .topbar-meta {
+        gap: 8px;
+    }
+
+    .page {
+        padding: 12px 4px 28px;
+    }
+
+    .page-head {
+        align-items: flex-start;
+        padding-bottom: 0;
+        margin-bottom: var(--gap);
+    }
+
+    .page-actions {
+        width: 100%;
+    }
+
+    .page-actions .btn {
+        flex: 1 1 auto;
+    }
+
+    .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .filters {
+        padding: var(--card-padding);
+    }
+
+    .filter-grid {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-grid .field,
+    .filter-grid .field.grow {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+
+    .filter-actions {
+        justify-content: flex-start;
+    }
+
+    .facts {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .donut-chart {
+        justify-content: flex-start;
+    }
+
+    .hide-sm {
+        display: none;
+    }
+
+    .report-card {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .report-card-side {
+        justify-content: space-between;
+    }
+
+    .report-search {
+        flex-basis: 100%;
+        margin-left: 0;
+    }
+
+    .footer-main,
+    .site-footer.is-compact .footer-main {
+        gap: 26px 20px;
+        padding: 34px 16px 28px;
+    }
+
+    .footer-identity {
+        grid-column: span 2;
+    }
+
+    .footer-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 3px 20px;
+    }
+
+    .footer-base,
+    .site-footer.is-compact .footer-base {
+        flex-direction: column;
+        gap: 4px;
+        padding: 13px 16px;
+    }
+
+    .auth {
+        padding: 16px;
+    }
+
+    .auth-form {
+        padding: 34px 18px 48px;
+    }
+}
+
+@media (max-width: 560px) {
+    .filters-grid .filter-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+@media (max-width: 460px) {
+    .account-meta b {
+        max-width: 96px;
+    }
+
+    .stepper {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .step {
+        padding-top: 7px;
+    }
+
+    .page-actions .btn {
+        flex: 1 1 100%;
+    }
+
+    .stat-cards {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .footer-main,
+    .site-footer.is-compact .footer-main {
+        gap: 22px 18px;
+        padding: 28px 16px 24px;
+    }
+
+    .footer-identity {
+        grid-column: span 2;
+    }
+
+    .footer-note {
+        font-size: var(--fs-xs);
+    }
+
+    .footer-col p,
+    .footer-col a,
+    .hours-group p {
+        font-size: var(--fs-xs);
+    }
+
+    .footer-seal {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+    }
+
+    .footer-base,
+    .site-footer.is-compact .footer-base {
+        padding: 12px 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

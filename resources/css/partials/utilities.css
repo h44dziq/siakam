@@ -1,0 +1,199 @@
+/* ========================================================================== */
+/* Utilitas kecil proyek (Bootstrap utilities dimuat terpisah di API) */
+/* ========================================================================== */
+
+.muted {
+    color: var(--muted);
+}
+
+.small {
+    font-size: var(--fs-sm);
+}
+
+.mono {
+    font-family: var(--font);
+}
+
+.nowrap {
+    white-space: nowrap;
+}
+
+.list-count {
+    font-size: var(--fs-sm);
+}
+
+.meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.divider {
+    height: 1px;
+    margin: 18px 0;
+    background: var(--line);
+}
+
+.link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+}
+
+.link:hover {
+    text-decoration: none;
+}
+
+.stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+}
+
+.split,
+.split-wide {
+    display: grid;
+    align-items: start;
+    gap: var(--gap);
+}
+
+.split {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+}
+
+.split-wide {
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+}
+
+.split-side {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: var(--gap);
+}
+
+.split-side > .stack {
+    gap: var(--gap);
+}
+
+.meter-label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: var(--fs-xs);
+}
+
+.meter-label b {
+    color: var(--text);
+    font-size: var(--fs-xs);
+}
+
+.progress {
+    height: 6px;
+    overflow: hidden;
+    background: var(--track);
+    border-radius: 99px;
+}
+
+.progress i {
+    display: block;
+    height: 100%;
+    background: var(--text);
+    border-radius: inherit;
+}
+
+.progress.accent i {
+    background: var(--primary);
+}
+
+.progress.gold i {
+    background: var(--warning);
+}
+
+.data-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--muted);
+    font-size: var(--fs-xs);
+}
+
+.data-note i {
+    width: 6px;
+    height: 6px;
+    background: var(--success);
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 4px 2px 12px;
+}
+
+.toolbar-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.w-100 {
+    width: 100%;
+}
+
+.flex-fill {
+    flex: 1 1 auto;
+}
+
+.flex-shrink-0 {
+    flex-shrink: 0;
+}
+
+.list-loose {
+    padding-left: 1.25rem;
+    line-height: 1.9;
+    list-style: disc;
+}
+
+.progress-bar {
+    display: block;
+    height: 100%;
+    background: var(--primary);
+    border-radius: inherit;
+}
+
+.u-mt-20 {
+    margin-top: var(--gap);
+}
+
+.u-mt-8 {
+    margin-top: 8px;
+}
+
+.u-mt-4 {
+    margin-top: 4px;
+}
+
+.u-mb-2 {
+    margin-bottom: 2px;
+}
+
+/* Jarak antar kartu mengikuti token --gap (12px) */
+.page .row.g-4 {
+    --bs-gutter-x: var(--gap);
+    --bs-gutter-y: var(--gap);
+}
+
+.page .mt-4 {
+    margin-top: var(--gap) !important;
+}
+
+.page .mb-4 {
+    margin-bottom: var(--gap) !important;
+}

@@ -1,0 +1,136 @@
+/* ========================================================================== */
+/* Halaman autentikasi (login/register) */
+/* ========================================================================== */
+
+.auth {
+    --a-bg: var(--bg);
+    --a-card: var(--surface-2);
+    --a-ink: var(--text);
+    --a-muted: var(--muted);
+    --a-line: var(--line);
+    --a-input: var(--surface-3);
+    --a-accent: var(--primary); /* nama lama dipertahankan; kini warna primary */
+    --a-accent-soft: var(--primary-soft);
+    --a-shadow: var(--shadow-card);
+
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: var(--a-bg);
+    color: var(--a-ink);
+    font-family: var(--font);
+}
+
+.auth-form {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px;
+    background: var(--a-card);
+    border: 1px solid var(--a-line);
+    border-radius: var(--r-lg);
+    box-shadow: var(--a-shadow);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 424px;
+}
+
+.auth-card > .kicker {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--a-accent);
+    font-family: inherit;
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+}
+
+.auth-card h2 {
+    color: var(--a-ink);
+    font-family: inherit;
+    font-size: var(--fs-3xl);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.auth-card > p {
+    margin: 10px 0 26px;
+    color: var(--a-muted);
+    font-size: var(--fs-base);
+}
+
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.auth .field label {
+    color: var(--a-muted);
+    font-family: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+}
+
+.auth input[type="text"],
+.auth input[type="email"],
+.auth input[type="password"] {
+    min-height: var(--control-h);
+    padding: 0.625rem 1rem;
+    color: var(--a-ink);
+    font-size: var(--fs-base);
+    background: var(--a-input);
+    border: 1px solid var(--a-line);
+    border-radius: var(--r);
+}
+
+.auth input:focus {
+    border-color: var(--a-accent);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.auth .pw-field input {
+    padding-right: 48px;
+}
+
+.auth .check {
+    color: var(--a-muted);
+    font-size: var(--fs-sm);
+}
+
+.auth .check input {
+    accent-color: var(--a-accent);
+}
+
+.auth .btn-primary {
+    margin-top: 4px;
+}
+
+.auth-card > .auth-switch {
+    margin-top: 24px;
+    color: var(--a-muted);
+    font-size: var(--fs-sm);
+    text-align: center;
+}
+
+.auth-switch a {
+    color: var(--a-accent);
+    font-weight: 600;
+}
+
+.auth .field-hint {
+    color: var(--a-muted);
+    font-size: var(--fs-xs);
+}
+
+.auth .alert {
+    border-radius: var(--r);
+}

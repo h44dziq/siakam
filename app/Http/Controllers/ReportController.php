@@ -28,15 +28,40 @@ class ReportController extends Controller
     public function history(Request $request)
     {
         $status = in_array($request->status, array_keys(Report::LABELS), true) ? $request->status : null;
+        $q = trim((string) $request->query('q', ''));
 
-        $reports = Report::with(['room.building', 'category'])
-            ->where('user_id', $request->user()->id)
-            ->when($status, fn ($q, $v) => $q->where('status', $v))
+        // Jumlah tab dihitung dari seluruh laporan pengguna (tanpa filter status
+        // maupun pencarian) agar angkanya tetap saat pengguna berpindah tab/mengetik.
+        $mine = Report::where('user_id', $request->user()->id);
+        $stats = ReportStats::statuses($mine);
+
+        $reports = (clone $mine)
+            ->with(['room.building', 'category'])
+            ->when($status, fn ($query, $v) => $query->where('status', $v))
+            // Pencarian server-side: judul (kategori), deskripsi, ruang, gedung, dan nomor.
+            ->when($q !== '', function ($query) use ($q) {
+                $term = '%'.$q.'%';
+                $id = ltrim($q, '#');
+
+                $query->where(function ($w) use ($term, $id) {
+                    $w->where('description', 'like', $term)
+                        ->orWhereHas('category', fn ($c) => $c->where('name', 'like', $term))
+                        ->orWhereHas('room', fn ($r) => $r
+                            ->where('name', 'like', $term)
+                            ->orWhereHas('building', fn ($b) => $b->where('name', 'like', $term)));
+
+                    if (ctype_digit($id)) {
+                        $w->orWhere('id', (int) $id);
+                    }
+                });
+            })
             ->latest()->paginate(10)->withQueryString();
 
         return view('mahasiswa.riwayat', [
             'reports' => $reports,
             'status' => $status,
+            'stats' => $stats,
+            'q' => $q,
         ]);
     }
 

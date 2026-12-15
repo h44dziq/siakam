@@ -1,73 +1,74 @@
 @extends('layouts.app')
-@section('title', 'Data Gedung')
+@section('title', 'Gedung')
 
 @section('content')
 <div class="page-head">
     <div>
-        <h2 class="page-title">Data gedung</h2>
-        <p class="page-sub">Gedung yang tersedia pada form laporan mahasiswa. Gedung yang sudah dipakai tidak bisa dihapus.</p>
+        <h2 class="page-title">Gedung</h2>
     </div>
 </div>
 
-@include('partials.master-nav')
+<x-master-nav :counts="$navCounts">
+    <x-button type="button" data-bs-toggle="modal" data-bs-target="#dlg-tambah-gedung">
+        <x-icon name="plus" :size="17" /> Tambah gedung
+    </x-button>
+</x-master-nav>
 
-<form class="filters" method="POST" action="{{ route('admin.gedung.store') }}">
-    @csrf
-    <div class="filter-grid">
-        <div class="field grow">
-            <label for="new-building">Nama gedung baru</label>
-            <input id="new-building" type="text" name="name" required maxlength="100" placeholder="Contoh: Gedung D">
-        </div>
-        <div class="filter-actions">
-            <button class="btn btn-primary"><x-icon name="plus" :size="16" /> Tambah gedung</button>
-        </div>
-    </div>
-</form>
+<x-modal id="dlg-tambah-gedung" title="Tambah gedung" :data-auto-open="$errors->any() ? '' : null">
+    <form id="gedung-create-form" method="POST" action="{{ route('admin.gedung.store') }}">
+        @csrf
+        <x-form.input name="name" label="Nama gedung baru" required maxlength="100"
+            placeholder="Contoh: Gedung D" />
+    </form>
+    <x-slot:footer>
+        <x-button variant="ghost" type="button" data-bs-dismiss="modal">Batal</x-button>
+        <x-button type="submit" form="gedung-create-form">Simpan gedung</x-button>
+    </x-slot:footer>
+</x-modal>
+<button type="button" class="d-none" data-open-if-error data-bs-toggle="modal" data-bs-target="#dlg-tambah-gedung"></button>
 
-<div class="card">
-    <div class="card-head">
-        <div>
-            <h3 class="card-title">Daftar gedung</h3>
-            <p class="card-sub">{{ $buildings->count() }} gedung terdaftar.</p>
-        </div>
-    </div>
-    <div class="card-body">
+<x-card title="Daftar gedung" sub="{{ $buildings->count() }} gedung terdaftar." class="mt-4">
         @if ($buildings->isEmpty())
             <x-empty-state title="Belum ada gedung" text="Tambahkan gedung pertama, lalu isi ruangannya." icon="building" />
         @else
-            <div class="table-wrap">
-                <table class="table">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
                     <thead>
-                        <tr><th>Nama gedung</th><th>Ruangan</th><th>Laporan</th><th></th></tr>
+                        <tr>
+                            <th>Nama gedung</th>
+                            <th class="d-none d-md-table-cell">Ruangan</th>
+                            <th class="d-none d-md-table-cell">Laporan</th>
+                            <th class="text-end">Aksi</th>
+                        </tr>
                     </thead>
                     <tbody>
                         @foreach ($buildings as $building)
                             <tr>
                                 <td>
-                                    <form id="gedung-update-{{ $building->id }}" class="inline-form" method="POST" action="{{ route('admin.gedung.update', $building) }}">
+                                    <form id="gedung-update-{{ $building->id }}" method="POST" action="{{ route('admin.gedung.update', $building) }}">
                                         @csrf
                                         @method('PUT')
-                                        <input type="text" name="name" value="{{ $building->name }}" required maxlength="100" aria-label="Nama gedung">
+                                        <input type="text" name="name" value="{{ $building->name }}" required maxlength="100" class="form-control" aria-label="Nama gedung">
                                     </form>
                                 </td>
-                                <td class="nowrap">
-                                    <a class="link" href="{{ route('admin.ruangan.index', ['building_id' => $building->id]) }}">
+                                <td class="d-none d-md-table-cell">
+                                    <a href="{{ route('admin.ruangan.index', ['building_id' => $building->id]) }}">
                                         {{ $building->rooms_count }} ruangan
                                     </a>
                                 </td>
-                                <td class="nowrap">
-                                    <a class="link" href="{{ route('admin.laporan.index', ['building_id' => $building->id]) }}">
+                                <td class="d-none d-md-table-cell">
+                                    <a href="{{ route('admin.laporan.index', ['building_id' => $building->id]) }}">
                                         {{ $building->reports_count }} laporan
                                     </a>
                                 </td>
-                                <td class="num">
-                                    <div class="table-actions">
-                                        <button class="btn btn-sm" form="{{ 'gedung-update-' . $building->id }}">Simpan</button>
+                                <td class="text-end">
+                                    <div class="table-actions d-flex gap-2 justify-content-end">
+                                        <x-button variant="ghost" size="sm" type="submit" form="gedung-update-{{ $building->id }}">Simpan</x-button>
                                         <form method="POST" action="{{ route('admin.gedung.destroy', $building) }}"
-                                              data-confirm="Hapus {{ $building->name }}?">
+                                              data-confirm="Hapus {{ $building->name }}?{{ $building->rooms_count || $building->reports_count ? ' '.$building->rooms_count.' ruangan dan '.$building->reports_count.' laporan terkait, jadi gedung ini tidak bisa dihapus.' : ' Gedung akan dihapus permanen.' }}">
                                             @csrf
                                             @method('DELETE')
-                                            <button class="btn btn-sm btn-danger">Hapus</button>
+                                            <x-button variant="danger" size="sm" type="submit">Hapus</x-button>
                                         </form>
                                     </div>
                                 </td>
@@ -77,6 +78,5 @@
                 </table>
             </div>
         @endif
-    </div>
-</div>
+</x-card>
 @endsection

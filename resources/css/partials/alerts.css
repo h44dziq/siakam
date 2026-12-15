@@ -1,0 +1,53 @@
+/* ========================================================================== */
+/* Alert / notifikasi: tint transparan, bukan blok solid */
+/* ========================================================================== */
+
+.alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 12px 16px;
+    font-size: var(--fs-base);
+    border: 1px solid transparent;
+    border-radius: var(--r);
+}
+
+.alert ul {
+    margin: 0;
+    padding-left: 16px;
+    list-style: disc;
+}
+
+.alert a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.alert-ok,
+.alert-success {
+    color: var(--notice-success-fg);
+    background: var(--notice-success-bg);
+    border-color: var(--notice-success-line);
+}
+
+.alert-err,
+.alert-danger,
+.alert-warning {
+    color: var(--notice-danger-fg);
+    background: var(--notice-danger-bg);
+    border-color: var(--notice-danger-line);
+}
+
+.alert-info {
+    color: var(--notice-info-fg);
+    background: var(--notice-info-bg);
+    border-color: var(--notice-info-line);
+}
+
+.alert .btn-close {
+    opacity: 0.5;
+}
+
+.alert .btn-close:hover {
+    opacity: 0.8;
+}
