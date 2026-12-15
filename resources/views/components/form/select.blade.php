@@ -22,7 +22,7 @@
         id="{{ $id }}"
         name="{{ $name }}"
         @if ($error) aria-invalid="true" @endif
-        {{ $attributes->class(['form-select', 'is-invalid' => $error]) }}
+        {{ $attributes->except('id')->class(['form-select', 'is-invalid' => $error]) }}
     >
         @if ($placeholder)
             <option value="">{{ $placeholder }}</option>

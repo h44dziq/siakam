@@ -67,6 +67,14 @@ MySQL TiDB Cloud Serverless. Konfigurasi deploy ada di `vercel.json`.
    SESSION_LIFETIME=120
    CACHE_STORE=database
    QUEUE_CONNECTION=database
+
+   # Foto bukti disimpan permanen di Cloudflare R2 (bucket privat).
+   PHOTO_DISK=photos
+   R2_ACCESS_KEY_ID=...
+   R2_SECRET_ACCESS_KEY=...
+   R2_BUCKET=siakam-photos
+   R2_ENDPOINT=https://<account_id>.r2.cloudflarestorage.com
+   R2_REGION=auto
    ```
 
 3. Jalankan migrasi sekali dari lokal: arahkan `.env` ke TiDB, lalu
@@ -82,11 +90,30 @@ Catatan Vercel:
   (`/etc/pki/tls/certs/ca-bundle.crt`). Bila koneksi TiDB ditolak, coba
   `/etc/ssl/certs/ca-certificates.crt`.
 - Filesystem Vercel read-only. `api/index.php` mengarahkan storage Laravel ke
-  `/tmp`, sehingga **foto bukti tidak tersimpan permanen**; gunakan object storage
-  (S3/R2) untuk produksi.
+  `/tmp`, jadi file lokal tidak bertahan antar cold start. Karena itu **foto bukti
+  wajib memakai object storage** (`PHOTO_DISK=photos` → Cloudflare R2); disk
+  default tetap lokal untuk cache, log, dan view.
+- Batas body request Vercel ±4,5 MB. Validasi foto saat ini 4 MB; bila pengguna
+  sering gagal upload, turunkan `max` di `ReportController::store` (mis. 3072)
+  atau kompres foto di sisi browser.
 - Ganti atau hapus akun demo (password semuanya `password`) sebelum dipakai publik.
 - Jangan commit `.env`; seluruh konfigurasi produksi cukup lewat Environment
   Variables Vercel.
+
+### Cloudflare R2 (foto permanen)
+
+1. Di dashboard Cloudflare buka **R2** → **Create bucket** `siakam-photos`.
+   Biarkan **public access** nonaktif — foto tidak boleh punya URL publik.
+2. **Manage R2 API Tokens** → **Create API token**, izin **Object Read & Write**,
+   scope hanya bucket tersebut.
+3. Catat **Access Key ID**, **Secret Access Key**, dan endpoint
+   `https://<account_id>.r2.cloudflarestorage.com`.
+4. Isi Environment Variables `PHOTO_DISK=photos` dan `R2_*` di atas, lalu redeploy.
+
+Cara kerjanya: upload ditulis ke bucket, foto dibaca lewat `/foto/{id}` yang
+memeriksa peran pengguna lalu mengalirkan objek dari R2, dan menghapus laporan
+atau foto juga menghapus objek di bucket. Untuk pengembangan lokal cukup
+`PHOTO_DISK=local`; file tersimpan di `storage/app/private/reports`.
 
 ## Peran dan halaman
 
@@ -111,6 +138,8 @@ Dibuat oleh `database/seeders/DatabaseSeeder.php`, hanya untuk pengembangan loka
 ## Catatan teknis
 
 - Status laporan hanya maju: Dilaporkan → Diproses → Selesai. Setiap perubahan dicatat di `report_status_histories`.
-- Foto bukti disimpan di disk privat dan hanya dapat dibuka lewat `/foto/{id}` setelah login.
+- Foto bukti disimpan di disk privat (`PHOTO_DISK`: `local` saat dev, `photos`
+  atau Cloudflare R2 saat produksi) dan hanya dapat dibuka lewat `/foto/{id}`
+  setelah login.
 - Lokasi resmi: Gedung Dewi Sartika (Ruang 201–404) dan Gedung Ki Hajar Dewantara (FIKLAB 201–404).
 - Filter gedung, lantai, dan ruangan tersedia di halaman admin dan pemimpin.

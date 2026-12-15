@@ -35,7 +35,7 @@ sideToggle?.addEventListener('click', () => {
 });
 syncSideToggle();
 
-// Toggle klik untuk kolom password halaman registrasi. Nilai input tidak diubah.
+// Toggle klik untuk semua kolom password (login, daftar, profil, admin). Nilai input tidak diubah.
 document.querySelectorAll('[data-password-toggle]').forEach((btn) => {
     btn.addEventListener('click', () => {
         const input = document.getElementById(btn.dataset.passwordToggle);

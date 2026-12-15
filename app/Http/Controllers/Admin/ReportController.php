@@ -8,10 +8,10 @@ use App\Models\Category;
 use App\Models\Report;
 use App\Models\Room;
 use App\Models\User;
+use App\Support\PhotoDisk;
 use App\Support\ReportCsv;
 use App\Support\ReportStats;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 class ReportController extends Controller
@@ -130,10 +130,14 @@ class ReportController extends Controller
     /** Hapus foto bukti saja; laporan dan riwayat penanganannya tetap ada. */
     public function destroyPhoto(Report $report)
     {
-        abort_unless($report->photo_path, 404);
+        $path = $report->photo_path;
 
-        Storage::delete($report->photo_path);
+        abort_unless($path, 404);
+
+        // Kosongkan referensi lebih dulu, baru hapus objek: bila penghapusan
+        // objek gagal, data laporan tetap konsisten.
         $report->update(['photo_path' => null]);
+        PhotoDisk::disk()->delete($path);
 
         return back()->with('ok', "Foto bukti laporan #{$report->id} dihapus.");
     }

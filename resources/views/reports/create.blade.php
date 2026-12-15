@@ -43,7 +43,7 @@
                     <div class="col-12">
                         <x-form.input name="photo" type="file" label="Foto bukti (opsional)"
                             accept="image/*" data-photo-input />
-                        <span class="form-text">JPG atau PNG, maksimal 4 MB.</span>
+                        <span class="form-text">JPG atau PNG, maksimal 3 MB.</span>
                         <div class="photo-preview mt-2" data-photo-preview>
                             <span class="muted d-flex align-items-center gap-2"><x-icon name="camera" :size="17" /> Pratinjau foto akan muncul di sini.</span>
                         </div>

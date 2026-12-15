@@ -22,8 +22,7 @@
         </div>
         <div class="col-12">
             <x-form.input name="password" type="password" label="Password" required
-                autocomplete="current-password" placeholder="••••••••"
-                data-password-toggle />
+                autocomplete="current-password" placeholder="••••••••" />
         </div>
         <div class="col-12">
             <div class="form-check">

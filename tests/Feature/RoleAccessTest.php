@@ -21,7 +21,7 @@ class RoleAccessTest extends TestCase
     {
         $cases = [
             'mahasiswa' => 'mahasiswa.dashboard',
-            'admin' => 'admin.laporan.index',
+            'admin' => 'admin.dashboard',
             'pemimpin' => 'pemimpin.dashboard',
         ];
 
