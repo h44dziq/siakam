@@ -12,7 +12,7 @@ body {
     background: var(--bg);
     color: var(--text);
     font-family: var(--font);
-    font-size: 14px;
+    font-size: var(--fs-base);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
@@ -101,7 +101,7 @@ a:hover {
     padding: 10px 14px;
     background: var(--inv);
     color: var(--on-inv);
-    font-size: 12.5px;
+    font-size: var(--fs-xs);
     font-weight: 600;
     transform: translateY(-64px);
     transition: transform 0.15s ease;

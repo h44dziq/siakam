@@ -2,7 +2,7 @@
 @section('title', 'Styleguide')
 
 @section('content')
-<x-page-header title="Styleguide" sub="Satu tempat verifikasi visual semua component dan state-nya. Halaman ini hanya ada di environment local." />
+<x-page-header title="Styleguide" />
 
 <div class="row g-4">
     <div class="col-12 col-lg-6">

@@ -13,15 +13,6 @@
 <div class="page-head">
     <div>
         <h2 class="page-title">Halo, {{ $u->name }}.</h2>
-        <p class="page-sub">
-            @if ($active > 0)
-                Ada {{ $active }} laporanmu yang masih berjalan. Pantau perkembangannya di bawah.
-            @elseif ($stats['total'] > 0)
-                Semua laporanmu sudah selesai. Terima kasih sudah menjaga fasilitas kampus.
-            @else
-                Menemukan fasilitas yang bermasalah? Kirim laporan pertamamu dalam satu menit.
-            @endif
-        </p>
     </div>
     <div class="page-actions">
         <x-button variant="primary" tag="a" href="{{ route('mahasiswa.laporan.create') }}">

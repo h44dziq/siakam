@@ -20,14 +20,14 @@
 
 .field label {
     color: var(--text-2);
-    font-size: 13px;
+    font-size: var(--fs-sm);
     font-weight: 500;
 }
 
 .field-hint,
 .hint {
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
 }
 
 // Semua kontrol Bootstrap setinggi 44px
@@ -45,7 +45,7 @@ textarea:not(.form-control) {
     padding: 0.625rem 1rem;
     color: var(--text);
     font-family: inherit;
-    font-size: 14px;
+    font-size: var(--fs-sm);
     background-color: var(--surface-3);
     border: 1px solid var(--line);
     border-radius: var(--r);
@@ -87,7 +87,7 @@ select:not(.form-control):not(.form-select) {
 input[type="file"]:not(.form-control) {
     padding: 22px;
     color: var(--muted);
-    font-size: 13px;
+    font-size: var(--fs-sm);
     background: var(--surface-2);
     border: 1.5px dashed var(--line-strong);
     border-radius: var(--r-lg);
@@ -101,35 +101,40 @@ input[type="file"]:not(.form-control):hover {
 // File input berbasis .form-control tetap memakai bentuk kontrol 44px
 .form-control[type="file"] {
     min-height: var(--control-h);
-    padding: 8px;
+    padding: 6px;
     color: var(--muted);
-    font-size: 13px;
+    font-size: var(--fs-sm);
+    line-height: 30px;
     background: var(--surface-3);
     border: 1px solid var(--line);
     border-radius: var(--r);
     cursor: pointer;
 }
 
-.form-control[type="file"]::file-selector-button {
-    margin-right: 14px;
-    padding: 8px 16px;
-    border: 0;
+// Tombol bawaan file input: pil penuh di dalam bingkai kontrol, bukan menempel tepi.
+.form-control[type="file"]::file-selector-button,
+input[type="file"]:not(.form-control)::file-selector-button {
+    box-sizing: border-box;
+    height: 30px;
+    margin: 0 12px 0 0;
+    padding: 0 18px;
+    border: 1px solid var(--primary);
     border-radius: var(--r-pill);
     background: var(--primary);
     color: var(--on-primary);
-    font: 600 12px var(--font);
+    font: 600 12px/28px var(--font);
     cursor: pointer;
+    transition:
+        background 0.14s ease,
+        border-color 0.14s ease;
 }
 
-input[type="file"]:not(.form-control)::file-selector-button {
-    margin-right: 14px;
-    padding: 8px 16px;
-    border: 0;
-    border-radius: var(--r-pill);
-    background: var(--primary);
-    color: var(--on-primary);
-    font: 600 12px var(--font);
-    cursor: pointer;
+.form-control[type="file"]:hover::file-selector-button,
+.form-control[type="file"]:focus::file-selector-button,
+input[type="file"]:not(.form-control):hover::file-selector-button,
+input[type="file"]:not(.form-control):focus::file-selector-button {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
 }
 
 input.input-short {
@@ -270,7 +275,7 @@ input.input-short {
     align-items: center;
     gap: 8px;
     color: var(--text-2);
-    font-size: 12.5px;
+    font-size: var(--fs-sm);
 }
 
 .check input {
@@ -304,7 +309,7 @@ input.input-short {
     margin-top: 9px;
     padding: 10px;
     color: var(--muted);
-    font-size: 12.5px;
+    font-size: var(--fs-sm);
     background: var(--surface-2);
     border: 1.5px dashed var(--line-strong);
     border-radius: var(--r-lg);
@@ -342,12 +347,12 @@ input.input-short {
 .filters input[name="q"],
 .filters input[type="search"] {
     padding-left: 18px;
-    border-radius: var(--r-pill);
+    border-radius: var(--r);
 }
 
 .search-form .input-group,
 .search-form .form-control {
-    border-radius: var(--r-pill);
+    border-radius: var(--r);
 }
 
 .search-form .input-group-text {
@@ -355,7 +360,7 @@ input.input-short {
     padding-right: 4px;
     background: transparent;
     border-color: transparent;
-    border-radius: var(--r-pill) 0 0 var(--r-pill);
+    border-radius: var(--r) 0 0 var(--r);
 }
 
 .search-form .form-control {
@@ -368,5 +373,5 @@ input.input-short {
 }
 
 .invalid-feedback {
-    font-size: 12px;
+    font-size: var(--fs-xs);
 }

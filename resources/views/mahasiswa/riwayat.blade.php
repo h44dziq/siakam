@@ -21,7 +21,6 @@
 <div class="page-head">
     <div>
         <h2 class="page-title">Riwayat laporan</h2>
-        <p class="page-sub">Semua laporan yang pernah kamu kirim beserta status penanganannya.</p>
     </div>
     <div class="page-actions">
         <x-button variant="primary" tag="a" href="{{ route('mahasiswa.laporan.create') }}">

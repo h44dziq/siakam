@@ -4,17 +4,17 @@
 
 .app {
     display: flex;
-    gap: 12px;
+    gap: 0;
     height: 100vh;
     height: 100dvh;
     min-height: 0;
-    padding: 12px;
+    padding: 0;
     background: var(--bg);
     overflow: hidden;
 }
 
 .sidebar {
-    // Lapis 2: panel — #F7F7F8, border 1px, radius 22px, padding 12px.
+    // Lapis 2: panel — #F6F8F3, border 1px, radius 22px, padding 12px.
     position: relative;
     z-index: 50;
     flex: 0 0 var(--sidebar-w);
@@ -24,15 +24,14 @@
     display: flex;
     flex-direction: column;
     padding: var(--panel-padding);
-    background: var(--surface-2);
-    color: var(--muted);
-    border: 1px solid var(--line);
-    border-radius: var(--r-lg);
+    background: linear-gradient(180deg, var(--sidebar-bg-1) 0%, var(--sidebar-bg-2) 100%);
+    color: var(--sidebar-fg-2);
+    border: 0;
     box-shadow: none;
 }
 
 .sidebar :focus-visible {
-    outline-color: var(--primary);
+    outline-color: var(--sidebar-fg);
 }
 
 .sidebar-head {
@@ -55,15 +54,15 @@
     flex: 0 0 44px;
     place-items: center;
     background: var(--surface);
-    border: 1px solid var(--line);
+    border: 0;
     border-radius: var(--r);
-    color: var(--muted);
+    color: var(--primary);
     cursor: pointer;
 }
 
 .sidebar-close:hover {
-    color: var(--text);
-    border-color: var(--line-strong);
+    color: var(--primary-hover);
+    border-color: transparent;
 }
 
 .brand,
@@ -72,7 +71,7 @@
     align-items: center;
     gap: 12px;
     flex: 0 0 auto;
-    color: var(--text);
+    color: var(--sidebar-fg);
 }
 
 .brand-seal {
@@ -101,9 +100,9 @@
 }
 
 .brand-text b {
-    color: var(--text);
+    color: var(--sidebar-fg);
     font-family: var(--font);
-    font-size: 15px;
+    font-size: var(--fs-md);
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -111,9 +110,9 @@
 
 .brand-text small {
     margin-top: 4px;
-    color: var(--muted);
+    color: var(--sidebar-fg-2);
     font-family: var(--font);
-    font-size: 11px;
+    font-size: var(--fs-2xs);
     letter-spacing: 0;
     text-transform: none;
 }
@@ -134,26 +133,25 @@
     padding: 0 14px;
     border: 1px solid transparent;
     border-radius: var(--r);
-    color: var(--muted);
-    font-size: 14px;
+    color: var(--sidebar-fg-2);
+    font-size: var(--fs-base);
     font-weight: 500;
     transition:
         background 0.15s ease,
-        color 0.15s ease,
-        box-shadow 0.15s ease;
+        color 0.15s ease;
 }
 
 .side-link:hover {
-    background: var(--surface-3);
-    color: var(--text);
+    background: var(--sidebar-hover);
+    color: var(--sidebar-fg);
 }
 
 .side-link.on {
-    background: linear-gradient(180deg, #05855f 0%, #047857 100%);
-    border-color: #34d399;
-    color: var(--on-primary);
+    background: var(--surface);
+    border-color: var(--surface);
+    color: var(--primary);
     font-weight: 600;
-    box-shadow: 0 4px 10px rgba(4, 120, 87, 0.28);
+    box-shadow: none;
 }
 
 .side-icon {
@@ -161,7 +159,7 @@
     place-items: center;
     width: 17px;
     flex: 0 0 17px;
-    opacity: 0.9;
+    opacity: 1;
 }
 
 .side-link:hover .side-icon {
@@ -169,7 +167,7 @@
 }
 
 .side-link.on .side-icon {
-    color: var(--on-primary);
+    color: var(--primary);
     opacity: 1;
 }
 
@@ -180,16 +178,16 @@
     margin-left: auto;
     padding: 3px 8px;
     border-radius: var(--r-badge);
-    background: var(--neutral-solid);
-    color: #fff;
-    font-size: 12px;
+    background: var(--surface);
+    color: var(--primary);
+    font-size: var(--fs-xs);
     font-weight: 600;
     line-height: 1.4;
 }
 
 .side-link.on .side-badge {
-    background: #fff;
-    color: var(--primary);
+    background: var(--primary);
+    color: var(--on-primary);
 }
 
 .side-label {
@@ -214,20 +212,20 @@
     display: grid;
     place-items: center;
     padding: 0;
-    border: 1px solid var(--line);
+    border: 1px solid var(--sidebar-bg-2);
     border-radius: 50%;
     background: var(--surface);
-    color: var(--text-2);
+    color: var(--primary);
     cursor: pointer;
-    box-shadow: var(--shadow-card);
+    box-shadow: none;
     transition:
         color 0.14s ease,
         border-color 0.14s ease;
 }
 
 .side-collapse:hover {
-    color: var(--primary);
-    border-color: var(--primary-line);
+    color: var(--primary-hover);
+    border-color: var(--primary);
 }
 
 .side-collapse-arrow {
@@ -267,17 +265,12 @@ html.side-compact .brand-text {
 }
 
 html.side-compact .brand-text b {
-    font-size: 12px;
+    font-size: var(--fs-xs);
     letter-spacing: 0.16em;
 }
 
 html.side-compact .brand-text small {
-    max-width: 82px;
-    margin-top: 4px;
-    font-size: 8px;
-    letter-spacing: 0.04em;
-    line-height: 1.45;
-    white-space: normal;
+    display: none;
 }
 
 html.side-compact .side-label {
@@ -323,7 +316,7 @@ html.side-compact .sidebar .account-menu {
         border: 1px solid var(--inv-3);
         border-radius: var(--r);
         font-family: var(--font);
-        font-size: 12px;
+        font-size: var(--fs-xs);
         font-weight: 500;
         white-space: nowrap;
         opacity: 0;
@@ -355,8 +348,6 @@ html.side-compact .sidebar .account-menu {
     overflow-y: auto;
     padding: var(--panel-padding);
     background: var(--surface-2);
-    border: 1px solid var(--line);
-    border-radius: var(--r-lg);
     scrollbar-width: thin;
     scrollbar-color: var(--line-strong) transparent;
 }
@@ -368,7 +359,6 @@ html.side-compact .sidebar .account-menu {
     display: none;
     background: var(--surface-2);
     border-bottom: 1px solid var(--line);
-    border-radius: var(--r-lg) var(--r-lg) 0 0;
 }
 
 .topbar-inner {
@@ -404,7 +394,7 @@ html.side-compact .sidebar .account-menu {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    font-size: 12px;
+    font-size: var(--fs-xs);
     color: var(--muted);
 }
 
@@ -419,7 +409,7 @@ html.side-compact .sidebar .account-menu {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    font-size: 12px;
+    font-size: var(--fs-xs);
     color: var(--muted);
 }
 
@@ -455,7 +445,7 @@ html.side-compact .sidebar .account-menu {
     background: transparent;
     border: 1px solid transparent;
     border-radius: var(--r);
-    color: var(--text);
+    color: var(--sidebar-fg);
     text-align: left;
     cursor: pointer;
     transition:
@@ -465,7 +455,7 @@ html.side-compact .sidebar .account-menu {
 
 .account-btn:hover,
 .account-btn[aria-expanded="true"] {
-    background: var(--surface-3);
+    background: var(--sidebar-hover);
     border-color: transparent;
 }
 
@@ -483,22 +473,22 @@ html.side-compact .sidebar .account-menu {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    color: var(--text);
-    font-size: 13px;
+    color: var(--sidebar-fg);
+    font-size: var(--fs-sm);
     font-weight: 600;
 }
 
 .account-meta span {
     font-family: var(--font);
-    font-size: 12px;
+    font-size: var(--fs-xs);
     letter-spacing: 0;
     text-transform: none;
-    color: var(--muted);
+    color: var(--sidebar-fg-2);
 }
 
 .account-chevron {
     display: grid;
-    color: var(--muted);
+    color: var(--sidebar-fg-2);
     transform: rotate(180deg);
     transition: transform 0.16s ease;
 }
@@ -538,7 +528,7 @@ html.side-compact .sidebar .account-menu {
     border-radius: var(--r);
     color: var(--text-2);
     font-family: inherit;
-    font-size: 14px;
+    font-size: var(--fs-base);
     font-weight: 500;
     text-align: left;
     cursor: pointer;
@@ -560,25 +550,30 @@ html.side-compact .sidebar .account-menu {
     display: grid;
     place-items: center;
     border-radius: 50%;
-    background: linear-gradient(180deg, #05855f 0%, #047857 100%);
+    background: linear-gradient(180deg, var(--primary-start) 0%, var(--primary) 100%);
     color: var(--on-primary);
     font-family: var(--font);
-    font-size: 14px;
+    font-size: var(--fs-base);
     font-weight: 600;
+}
+
+.sidebar .avatar {
+    background: var(--surface);
+    color: var(--primary);
 }
 
 .avatar.lg {
     width: 58px;
     height: 58px;
     flex-basis: 58px;
-    background: linear-gradient(180deg, #05855f 0%, #047857 100%);
+    background: linear-gradient(180deg, var(--primary-start) 0%, var(--primary) 100%);
     color: var(--on-primary);
-    font-size: 23px;
+    font-size: var(--fs-xl);
     font-weight: 600;
 }
 
 .app-foot {
     padding: 4px 2px 8px;
-    font-size: 12px;
+    font-size: var(--fs-xs);
     color: var(--muted);
 }

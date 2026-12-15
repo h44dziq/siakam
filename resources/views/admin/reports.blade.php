@@ -23,7 +23,6 @@
 <div class="page-head">
     <div>
         <h2 class="page-title">Laporan</h2>
-        <p class="page-sub">Satu tempat untuk memantau kondisi, memverifikasi, dan menangani seluruh laporan mahasiswa.</p>
     </div>
     <div class="page-actions">
         <form method="GET" class="d-flex gap-2 align-items-end">
@@ -44,8 +43,7 @@
         <x-stat-card label="Total laporan" :value="$dashboardStats['total']" />
     </div>
     <div class="col-6 col-md-3">
-        <x-stat-card label="Belum ditangani" :value="$dashboardStats['reported']"
-            tone="warn" icon="alert" class="is-alert" />
+        <x-stat-card label="Belum ditangani" :value="$dashboardStats['reported']" />
     </div>
     <div class="col-6 col-md-3">
         <x-stat-card label="Sedang diproses" :value="$dashboardStats['in_progress']" tone="info" />
@@ -59,8 +57,8 @@
     <div class="col-12 col-lg-8">
         <x-card :title="'Tren laporan '.$year" class="h-100">
             <div class="chart-key">
-                <span><i style="background: var(--text-2)"></i>Masuk</span>
-                <span><i style="background: var(--success)"></i>Selesai</span>
+                <span><i style="background: var(--primary)"></i>Masuk</span>
+                <span><i style="background: var(--accent)"></i>Selesai</span>
             </div>
             @if ($dashboardStats['total'] === 0)
                 <x-empty-state title="Belum ada data grafik"
@@ -68,7 +66,7 @@
             @else
                 <x-chart-area :labels="$trend['labels']" :series="[
                     ['name' => 'Laporan masuk', 'color' => 'var(--primary)', 'data' => $trend['incoming']],
-                    ['name' => 'Laporan selesai', 'color' => 'var(--text-2)', 'data' => $trend['resolved']],
+                    ['name' => 'Laporan selesai', 'color' => 'var(--accent)', 'data' => $trend['resolved']],
                 ]" :height="235" :ticks="2" :area="false" :dots="false" :legend="false" />
             @endif
         </x-card>

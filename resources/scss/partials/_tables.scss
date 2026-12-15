@@ -1,9 +1,9 @@
 // ==========================================================================
-// Tabel: baris di dalam kartu menjadi item #F7F7F8 radius 14px
+// Tabel: baris di dalam kartu menjadi item #F6F8F3 radius 14px
 // ==========================================================================
 
 .table {
-    font-size: 14px;
+    font-size: var(--fs-sm);
     font-weight: 400;
     font-variant-numeric: tabular-nums;
     border-collapse: separate;
@@ -14,7 +14,7 @@
 .table > thead th {
     padding: 4px 12px 6px;
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
     font-weight: 500;
     letter-spacing: 0.02em;
     white-space: nowrap;
@@ -69,13 +69,13 @@
     display: block;
     margin-top: 2px;
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
 }
 
 .id-pill {
     display: inline-block;
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
     font-weight: 400;
 }
 

@@ -16,7 +16,7 @@
 .btn-sm {
     min-height: var(--control-h);
     padding: 0.5rem 0.875rem;
-    font-size: 13px;
+    font-size: var(--fs-sm);
 }
 
 .btn-ghost {
@@ -58,27 +58,27 @@
     margin-top: 0;
 }
 
-// Primary: gradasi emerald, border terang, shadow kehijauan.
+// Primary: gradasi hijau UPNVJ, border senada (tanpa lime), shadow hijau.
 .btn-primary {
     --bs-btn-color: var(--on-primary);
     --bs-btn-bg: var(--primary);
-    --bs-btn-border-color: #34d399;
+    --bs-btn-border-color: var(--primary);
     --bs-btn-hover-color: var(--on-primary);
     --bs-btn-hover-bg: var(--primary-hover);
-    --bs-btn-hover-border-color: #34d399;
+    --bs-btn-hover-border-color: var(--primary-hover);
     --bs-btn-active-color: var(--on-primary);
     --bs-btn-active-bg: var(--primary-hover);
-    --bs-btn-active-border-color: #34d399;
+    --bs-btn-active-border-color: var(--primary-hover);
     --bs-btn-disabled-color: var(--on-primary);
     --bs-btn-disabled-bg: var(--primary);
-    --bs-btn-disabled-border-color: #34d399;
-    background-image: linear-gradient(180deg, #05855f 0%, #047857 100%);
-    box-shadow: 0 4px 10px rgba(4, 120, 87, 0.28);
+    --bs-btn-disabled-border-color: var(--primary);
+    background-image: linear-gradient(180deg, var(--primary-start) 0%, var(--primary) 100%);
+    box-shadow: var(--shadow-accent);
 }
 
 .btn-primary:hover,
 .btn-primary:active {
-    background-image: linear-gradient(180deg, #047059 0%, #03684c 100%);
+    background-image: linear-gradient(180deg, var(--primary-hover) 0%, var(--primary-strong) 100%);
 }
 
 .btn-danger {
@@ -86,11 +86,11 @@
     --bs-btn-bg: var(--warning);
     --bs-btn-border-color: var(--warning);
     --bs-btn-hover-color: #fff;
-    --bs-btn-hover-bg: #9a4708;
-    --bs-btn-hover-border-color: #9a4708;
+    --bs-btn-hover-bg: var(--danger-hover);
+    --bs-btn-hover-border-color: var(--danger-hover);
     --bs-btn-active-color: #fff;
-    --bs-btn-active-bg: #8a3f07;
-    --bs-btn-active-border-color: #8a3f07;
+    --bs-btn-active-bg: var(--danger-active);
+    --bs-btn-active-border-color: var(--danger-active);
     --bs-btn-disabled-color: #fff;
     --bs-btn-disabled-bg: var(--warning);
     --bs-btn-disabled-border-color: var(--warning);

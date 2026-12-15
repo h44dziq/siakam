@@ -9,7 +9,6 @@
 <div class="page-head">
     <div>
         <h2 class="page-title">Pengguna</h2>
-        <p class="page-sub">Akun tidak dihapus, hanya dinonaktifkan, agar riwayat laporan tetap utuh.</p>
     </div>
     @if ($tab === 'admin')
         <div class="page-actions">

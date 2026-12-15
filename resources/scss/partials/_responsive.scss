@@ -46,7 +46,7 @@
         display: block;
         height: auto;
         min-height: 100vh;
-        padding: 8px;
+        padding: 0;
         overflow: visible;
     }
 
@@ -59,7 +59,7 @@
         width: min(84vw, 300px);
         height: auto;
         padding: var(--panel-padding);
-        border: 1px solid var(--line);
+        border: 0;
         box-shadow: var(--shadow-drawer);
         border-radius: var(--r-lg);
         visibility: hidden;
@@ -99,14 +99,15 @@
     }
 
     html.side-compact .brand-text b {
-        font-size: 16px;
+        font-size: var(--fs-md);
         letter-spacing: 0.14em;
     }
 
     html.side-compact .brand-text small {
+        display: block;
         max-width: none;
         margin-top: 5px;
-        font-size: 12px;
+        font-size: var(--fs-xs);
         letter-spacing: 0;
         line-height: inherit;
     }
@@ -346,13 +347,13 @@
     }
 
     .footer-note {
-        font-size: 12px;
+        font-size: var(--fs-xs);
     }
 
     .footer-col p,
     .footer-col a,
     .hours-group p {
-        font-size: 12px;
+        font-size: var(--fs-xs);
     }
 
     .footer-seal {

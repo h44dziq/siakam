@@ -27,16 +27,16 @@
 
 .stat-label {
     color: var(--muted);
-    font-size: 13px;
+    font-size: var(--fs-sm);
     font-weight: 500;
 }
 
 .stat-value {
     margin-top: 9px;
     font-family: var(--heading);
-    font-size: 26px;
+    font-size: var(--fs-2xl);
     font-weight: 600;
-    line-height: 1.15;
+    line-height: 1.1;
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
 }
@@ -52,14 +52,14 @@
 
 .stat-hint {
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
 }
 
 .delta {
     display: inline-flex;
     align-items: center;
     gap: 3px;
-    font-size: 12px;
+    font-size: var(--fs-xs);
     font-weight: 500;
 }
 
@@ -97,22 +97,22 @@
 
 .stat-card span {
     color: var(--muted);
-    font-size: 13px;
+    font-size: var(--fs-sm);
     font-weight: 500;
 }
 
 .stat-card b {
     font-family: var(--heading);
-    font-size: 26px;
+    font-size: var(--fs-2xl);
     font-weight: 600;
-    line-height: 1.15;
+    line-height: 1.1;
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
 }
 
 .stat-card small {
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
 }
 
 .stat-card span {
@@ -158,9 +158,9 @@
 
 .account-total {
     font-family: var(--heading);
-    font-size: 26px;
+    font-size: var(--fs-2xl);
     font-weight: 600;
-    line-height: 1.15;
+    line-height: 1.1;
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
 }
@@ -183,7 +183,7 @@
     padding: 8px 12px;
     background: var(--surface-2);
     border-radius: var(--r);
-    font-size: 14px;
+    font-size: var(--fs-base);
 }
 
 .account-list li:last-child {
@@ -278,7 +278,7 @@
     display: grid;
     place-items: center;
     border-radius: 50%;
-    font-size: 12px;
+    font-size: var(--fs-xs);
     font-weight: 700;
 }
 
@@ -300,14 +300,14 @@
 
 .flow-step b {
     display: block;
-    font-size: 14px;
+    font-size: var(--fs-base);
     font-weight: 600;
 }
 
 .flow-step p {
     margin-top: 2px;
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
     line-height: 1.5;
 }
 

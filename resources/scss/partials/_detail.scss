@@ -26,13 +26,13 @@
 
 .facts dt {
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
     font-weight: 500;
 }
 
 .facts dd {
     margin: 4px 0 0;
-    font-size: 14px;
+    font-size: var(--fs-base);
     font-weight: 600;
 }
 
@@ -40,7 +40,7 @@
     margin-top: 20px;
     padding-top: 4px;
     color: var(--text-2);
-    font-size: 14px;
+    font-size: var(--fs-base);
     white-space: pre-line;
 }
 
@@ -98,7 +98,7 @@
     background: transparent;
     color: var(--muted);
     font-family: var(--font);
-    font-size: 12px;
+    font-size: var(--fs-xs);
     font-weight: 500;
     letter-spacing: 0;
     text-align: left;

@@ -28,7 +28,6 @@
 <div class="page-head">
     <div>
         <h2 class="page-title">Prediksi beban laporan</h2>
-        <p class="page-sub">Perkiraan laporan masuk 3 bulan ke depan berdasarkan pola {{ $year }}.</p>
     </div>
     <div class="page-actions">
         <form method="GET" class="d-flex gap-2 align-items-end">
@@ -81,7 +80,7 @@
         </x-slot:header>
         <x-chart-area :labels="$d['labels']" :series="[
             ['name' => 'Aktual', 'color' => 'var(--primary)', 'data' => $d['actual']],
-            ['name' => 'Prediksi', 'color' => 'var(--text-2)', 'data' => $d['predicted']],
+            ['name' => 'Prediksi', 'color' => 'var(--accent)', 'data' => $d['predicted']],
         ]" :height="200" />
     </x-card>
 

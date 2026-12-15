@@ -6,7 +6,6 @@
 <div class="page-head">
     <div>
         <h2 class="page-title">Rekapitulasi laporan</h2>
-        <p class="page-sub">Rincian laporan per periode, lokasi, kategori, dan status.</p>
     </div>
     <div class="page-actions">
         <x-button variant="ghost" type="button" data-bs-toggle="modal" data-bs-target="#dlg-filter-rekap">

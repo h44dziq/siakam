@@ -5,7 +5,6 @@
 <div class="page-head">
     <div>
         <h2 class="page-title">Kategori fasilitas</h2>
-        <p class="page-sub">Jenis masalah yang bisa dipilih mahasiswa saat membuat laporan.</p>
     </div>
 </div>
 

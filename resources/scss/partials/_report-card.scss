@@ -39,14 +39,14 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    font-size: 15px;
+    font-size: var(--fs-md);
     font-weight: 600;
 }
 
 .report-card-meta {
     margin-top: 3px;
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
 }
 
 .meta-ink {
@@ -63,6 +63,6 @@
 .report-card-side .when {
     color: var(--muted);
     font-family: var(--font);
-    font-size: 12px;
+    font-size: var(--fs-xs);
     white-space: nowrap;
 }

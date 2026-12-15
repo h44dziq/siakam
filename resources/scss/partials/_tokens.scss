@@ -1,6 +1,6 @@
 // ==========================================================================
 // Design tokens SIAKAM — Modern SaaS clean UI
-// Lapisan: halaman #FFFFFF → panel #F7F7F8 → kartu #FFFFFF → baris #F7F7F8
+// Lapisan: halaman #FFFFFF → panel #F6F8F3 → kartu #FFFFFF → baris #F6F8F3
 // ==========================================================================
 
 :root {
@@ -9,36 +9,42 @@
     // Permukaan & teks
     --bg: #ffffff;          // lapis 1: latar halaman
     --surface: #ffffff;     // lapis 3: kartu di dalam panel
-    --surface-2: #f7f7f8;   // lapis 2: panel & lapis 4: baris di dalam kartu
-    --surface-3: #ececee;   // input, track, elemen netral
-    --line: #e6e7e9;
-    --line-strong: #d9dbde;
+    --surface-2: #f6f8f3;   // lapis 2: panel & lapis 4: baris di dalam kartu
+    --surface-3: #e9eee4;   // input, track, elemen netral
+    --line: #e1e7da;
+    --line-strong: #cfd8c6;
     --text: #24282c;
     --text-2: #3d4349;
     --muted: #555b61;
-    --track: #ececee;
+    --track: #e9eee4;
 
-    // Satu aksen: hijau emerald
-    --primary: #047857;
-    --primary-start: #05855f;
-    --primary-hover: #036b4e;
-    --primary-strong: #03684c;
-    --primary-soft: #ecfdf5;
-    --primary-line: #34d399;
+    // Aksen utama: hijau UPNVJ
+    --primary: #1b6b3a;
+    --primary-start: #22803f;
+    --primary-hover: #145a2e;
+    --primary-strong: #17602f;
+    --primary-soft: #eaf5e4;
+    --primary-line: #8dbf3f;
     --on-primary: #ffffff;
-    --accent: #047857;
-    --accent-soft: #ececee;
+
+    // Aksen kedua: lime
+    --accent: #b7d334;
+    --accent-soft: #f0f6d2;
+    --accent-gold: #f2b705;
+    --on-accent: #24282c;
 
     // Status — solid, tanpa pastel
-    --success: #047857;
-    --success-soft: #047857;
-    --success-line: #047857;
-    --warning: #b45309;
-    --warning-soft: #b45309;
-    --warning-line: #b45309;
-    --danger: #b45309;
-    --danger-soft: #b45309;
-    --danger-line: #b45309;
+    --success: #1b6b3a;
+    --success-soft: #1b6b3a;
+    --success-line: #1b6b3a;
+    --warning: #a63d2f;
+    --warning-soft: #a63d2f;
+    --warning-line: #a63d2f;
+    --danger: #a63d2f;
+    --danger-soft: #a63d2f;
+    --danger-line: #a63d2f;
+    --danger-hover: #8f3327;
+    --danger-active: #7a2b20;
     --info: #3d4349;
     --info-soft: #3d4349;
     --info-line: #3d4349;
@@ -58,24 +64,53 @@
     --r-card: 18px;     // kartu di dalam panel
     --r-lg: 22px;       // panel, modal
     --r-badge: 7px;
-    --r-pill: 999px;    // search, tab, segmented control
+    --r-pill: 999px;    // tab, segmented control, tombol pil
 
     // Kedalaman
     --card-border: var(--line);
     --shadow-card: 0 1px 4px rgba(20, 24, 28, 0.06);
-    --shadow-accent: 0 4px 10px rgba(4, 120, 87, 0.28);
+    --shadow-accent: 0 4px 10px rgba(27, 107, 58, 0.28);
     --shadow-pop: 0 8px 24px rgba(20, 24, 28, 0.12);
     --shadow-drawer: 0 16px 40px rgba(20, 24, 28, 0.18);
     --scrim: rgba(20, 24, 28, 0.4);
-    --focus-ring: rgba(4, 120, 87, 0.22);
-    --nav-on-bg: #047857;
+    --focus-ring: rgba(27, 107, 58, 0.25);
+    --nav-on-bg: #1b6b3a;
     --nav-on-fg: #ffffff;
-    --glow-1: rgba(4, 120, 87, 0.12);
-    --glow-2: rgba(52, 211, 153, 0.16);
+
+    // Sidebar kontras (hijau UPNVJ)
+    --sidebar-bg-1: #1f7a3f;
+    --sidebar-bg-2: #145a2e;
+    --sidebar-fg: #ffffff;
+    --sidebar-fg-2: #eaf5e4;
+    --sidebar-hover: #104a26;
+    --glow-1: rgba(27, 107, 58, 0.12);
+    --glow-2: rgba(183, 211, 52, 0.16);
+
+    // Notifikasi: tint transparan di atas permukaan, bukan solid seperti sidebar
+    --notice-success-bg: rgba(27, 107, 58, 0.1);
+    --notice-success-line: rgba(27, 107, 58, 0.22);
+    --notice-success-fg: var(--primary-strong);
+    --notice-danger-bg: rgba(166, 61, 47, 0.09);
+    --notice-danger-line: rgba(166, 61, 47, 0.22);
+    --notice-danger-fg: var(--danger-active);
+    --notice-info-bg: rgba(61, 67, 73, 0.06);
+    --notice-info-line: rgba(61, 67, 73, 0.16);
+    --notice-info-fg: var(--text-2);
 
     // Font
     --font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
     --heading: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+    // Skala tipografi (8 token + 1 cadangan)
+    --fs-2xs: 11px;     // axis chart, sub-wordmark
+    --fs-xs: 12px;      // badge, meta, thead, caption, kicker
+    --fs-sm: 13px;      // tombol, label form, isi input, isi tabel
+    --fs-base: 14px;    // body, isi kartu
+    --fs-md: 16px;      // judul kartu, wordmark sidebar
+    --fs-lg: 18px;      // judul dialog/modal
+    --fs-xl: 22px;      // inisial avatar besar
+    --fs-2xl: 26px;     // angka statistik, angka tengah donut
+    --fs-3xl: 30px;     // judul kartu auth
 
     // Layout
     --sidebar-w: 248px;

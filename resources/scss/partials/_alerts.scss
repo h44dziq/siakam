@@ -1,5 +1,5 @@
 // ==========================================================================
-// Alert: solid, mengikuti palet
+// Alert / notifikasi: tint transparan, bukan blok solid
 // ==========================================================================
 
 .alert {
@@ -7,7 +7,7 @@
     align-items: flex-start;
     gap: 0.75rem;
     padding: 12px 16px;
-    font-size: 14px;
+    font-size: var(--fs-base);
     border: 1px solid transparent;
     border-radius: var(--r);
 }
@@ -25,25 +25,29 @@
 
 .alert-ok,
 .alert-success {
-    color: #fff;
-    background: var(--primary);
-    border-color: #34d399;
+    color: var(--notice-success-fg);
+    background: var(--notice-success-bg);
+    border-color: var(--notice-success-line);
 }
 
 .alert-err,
 .alert-danger,
 .alert-warning {
-    color: #fff;
-    background: var(--warning);
-    border-color: var(--warning);
+    color: var(--notice-danger-fg);
+    background: var(--notice-danger-bg);
+    border-color: var(--notice-danger-line);
 }
 
 .alert-info {
-    color: #fff;
-    background: var(--neutral-solid);
-    border-color: var(--neutral-solid);
+    color: var(--notice-info-fg);
+    background: var(--notice-info-bg);
+    border-color: var(--notice-info-line);
 }
 
 .alert .btn-close {
-    filter: invert(1) grayscale(1) brightness(2);
+    opacity: 0.5;
+}
+
+.alert .btn-close:hover {
+    opacity: 0.8;
 }

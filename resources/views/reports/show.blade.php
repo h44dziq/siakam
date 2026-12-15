@@ -22,9 +22,6 @@
             <h2 class="page-title">{{ $report->category->name }}</h2>
             <x-status-badge :status="$report->status" />
         </div>
-        <p class="page-sub">
-            Laporan <span class="badge badge-neutral">#{{ $report->id }}</span> · dikirim {{ $report->created_at->translatedFormat('d F Y, H:i') }}
-        </p>
     </div>
     <div class="page-actions">
         <div class="action-group">

@@ -29,12 +29,12 @@
 .empty b {
     display: block;
     color: var(--text);
-    font-size: 14px;
+    font-size: var(--fs-base);
 }
 
 .empty p {
     margin-top: 4px;
-    font-size: 12.5px;
+    font-size: var(--fs-xs);
 }
 
 .empty .btn {

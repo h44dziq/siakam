@@ -6,8 +6,8 @@
 
 @php
     $items = [
-        ['label' => 'Mahasiswa', 'value' => (int) ($counts['mahasiswa'] ?? 0), 'color' => '#047857'],
-        ['label' => 'Admin', 'value' => (int) ($counts['admin'] ?? 0), 'color' => '#3d4349'],
+        ['label' => 'Mahasiswa', 'value' => (int) ($counts['mahasiswa'] ?? 0), 'color' => '#1b6b3a'],
+        ['label' => 'Admin', 'value' => (int) ($counts['admin'] ?? 0), 'color' => '#8dbf3f'],
         ['label' => 'Pemimpin', 'value' => (int) ($counts['pemimpin'] ?? 0), 'color' => '#555b61'],
     ];
     $total = array_sum(array_column($items, 'value'));

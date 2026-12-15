@@ -28,17 +28,17 @@ $body-color: #24282c; // nilai dasar; tema aktual dari --bs-body-* di _tokens.sc
 $body-bg: #ffffff;
 
 // Warna tema (WCAG AA terhadap body-bg/white)
-$primary: #047857;
+$primary: #1b6b3a;
 $secondary: #555b61;
-$success: #047857;
+$success: #1b6b3a;
 $info: #3d4349;
-$warning: #b45309;
-$danger: #b45309;
-$light: #f7f7f8;
+$warning: #a63d2f;
+$danger: #a63d2f;
+$light: #f6f8f3;
 $dark: #24282c;
 
-$link-color: #03684c;
-$link-hover-color: #047857;
+$link-color: #17602f;
+$link-hover-color: #1b6b3a;
 $link-decoration: none;
 $link-hover-decoration: none;
 
@@ -47,9 +47,9 @@ $link-hover-decoration: none;
 $radius-control: 0.875rem; // 14px — tombol, input, select, menu item
 $radius-card: 1.125rem; // 18px — kartu di dalam panel
 $radius-panel: 1.375rem; // 22px — panel & modal
-$radius-pill: 999px; // search, tab, segmented control
+$radius-pill: 999px; // tab, segmented control, tombol pil
 
-$border-color: #e6e7e9;
+$border-color: #e1e7da;
 
 // Spacing: 1 nilai padding kartu untuk header/body/footer
 $card-padding: 1rem;
@@ -63,13 +63,16 @@ $control-padding-x: 1rem;
 $shadow-sm: 0 8px 24px rgba(20, 24, 28, 0.06);
 $shadow-md: 0 16px 40px rgba(20, 24, 28, 0.12);
 
-// Tipografi scale
-$fs-xs: 0.75rem; // 12px - caption (minimum, tidak ada teks di bawah ini)
-$fs-sm: 0.8125rem; // 13px - label, small
+// Tipografi scale — 1 sumber nilai, dipakai juga sebagai --fs-* di _tokens.scss
+$fs-2xs: 0.6875rem; // 11px - axis chart, sub-wordmark
+$fs-xs: 0.75rem; // 12px - caption, badge, thead (minimum teks)
+$fs-sm: 0.8125rem; // 13px - tombol, label, isi input, isi tabel
 $fs-base: 0.875rem; // 14px - body
-$fs-lg: 1rem; // 16px - card title
-$fs-xl: 1.125rem; // 18px - page title
-$fs-2xl: 1.5rem; // 24px - heading
+$fs-md: 1rem; // 16px - judul kartu, wordmark
+$fs-lg: 1.125rem; // 18px - judul dialog
+$fs-xl: 1.375rem; // 22px - judul halaman
+$fs-2xl: 1.625rem; // 26px - angka statistik
+$fs-3xl: 1.875rem; // 30px - judul auth
 
 // ===== BOOTSTRAP VARIABLE OVERRIDES (derived from tokens) =====
 
@@ -83,7 +86,7 @@ $border-radius-xxl: $radius-panel;
 // Tombol — height sama dengan input, radius 14px
 $btn-padding-y: 0.625rem;
 $btn-padding-x: 1rem;
-$btn-font-size: $fs-base;
+$btn-font-size: $fs-sm;
 $btn-font-weight: 600;
 $btn-border-radius: $radius-control;
 $btn-border-radius-sm: $radius-control;
@@ -94,7 +97,7 @@ $btn-disabled-opacity: 0.5;
 // Form — height sama dengan button
 $input-padding-y: 0.625rem;
 $input-padding-x: 1rem;
-$input-font-size: $fs-base;
+$input-font-size: $fs-sm;
 $input-bg: var(--surface-3);
 $input-color: var(--text);
 $input-border-color: var(--line);
@@ -135,7 +138,7 @@ $card-cap-padding-x: $card-padding;
 $card-cap-bg: transparent;
 
 // Badge & alert — badge solid, radius 7px
-$badge-font-size: 0.75rem;
+$badge-font-size: $fs-xs;
 $badge-font-weight: 600;
 $badge-padding-y: 0.1875rem;
 $badge-padding-x: 0.5rem;

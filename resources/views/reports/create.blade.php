@@ -5,7 +5,6 @@
 <div class="page-head">
     <div>
         <h2 class="page-title">Buat laporan fasilitas</h2>
-        <p class="page-sub">Semakin jelas lokasi dan deskripsinya, semakin cepat petugas menemukan masalahnya.</p>
     </div>
     <div class="page-actions">
         <x-button variant="primary" tag="a" href="{{ route('mahasiswa.riwayat') }}">Riwayat laporan</x-button>

@@ -5,7 +5,6 @@
 <div class="page-head">
     <div>
         <h2 class="page-title">Ruangan</h2>
-        <p class="page-sub">Ruangan terhubung ke gedung dan dipakai pada form laporan. Ruangan yang sudah dipakai tidak bisa dihapus.</p>
     </div>
 </div>
 

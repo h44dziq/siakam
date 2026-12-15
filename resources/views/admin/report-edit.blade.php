@@ -10,7 +10,6 @@
             <h2 class="page-title">Ubah laporan</h2>
             <x-status-badge :status="$report->status" />
         </div>
-        <p class="page-sub">Perbaiki lokasi, jenis masalah, atau deskripsi tanpa mengubah status penanganan.</p>
     </div>
 </div>
 

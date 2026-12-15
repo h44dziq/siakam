@@ -7,7 +7,7 @@
 }
 
 .small {
-    font-size: 12.5px;
+    font-size: var(--fs-sm);
 }
 
 .mono {
@@ -19,7 +19,7 @@
 }
 
 .list-count {
-    font-size: 13px;
+    font-size: var(--fs-sm);
 }
 
 .meta-row {
@@ -39,7 +39,7 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    font-size: 12px;
+    font-size: var(--fs-xs);
     font-weight: 600;
 }
 
@@ -83,12 +83,12 @@
     justify-content: space-between;
     margin-bottom: 8px;
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
 }
 
 .meter-label b {
     color: var(--text);
-    font-size: 12px;
+    font-size: var(--fs-xs);
 }
 
 .progress {
@@ -118,7 +118,7 @@
     align-items: center;
     gap: 7px;
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
 }
 
 .data-note i {

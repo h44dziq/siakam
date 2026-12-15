@@ -46,7 +46,7 @@
     margin-bottom: 8px;
     color: var(--a-accent);
     font-family: inherit;
-    font-size: 12px;
+    font-size: var(--fs-xs);
     font-weight: 500;
     letter-spacing: 0.08em;
 }
@@ -54,16 +54,16 @@
 .auth-card h2 {
     color: var(--a-ink);
     font-family: inherit;
-    font-size: 30px;
+    font-size: var(--fs-3xl);
     font-weight: 600;
     line-height: 1.15;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
 }
 
 .auth-card > p {
     margin: 10px 0 26px;
     color: var(--a-muted);
-    font-size: 14px;
+    font-size: var(--fs-base);
 }
 
 .auth-card form {
@@ -75,7 +75,7 @@
 .auth .field label {
     color: var(--a-muted);
     font-family: inherit;
-    font-size: 13px;
+    font-size: var(--fs-sm);
     font-weight: 500;
     letter-spacing: 0.06em;
 }
@@ -86,7 +86,7 @@
     min-height: var(--control-h);
     padding: 0.625rem 1rem;
     color: var(--a-ink);
-    font-size: 14px;
+    font-size: var(--fs-base);
     background: var(--a-input);
     border: 1px solid var(--a-line);
     border-radius: var(--r);
@@ -103,7 +103,7 @@
 
 .auth .check {
     color: var(--a-muted);
-    font-size: 13px;
+    font-size: var(--fs-sm);
 }
 
 .auth .check input {
@@ -117,7 +117,7 @@
 .auth-card > .auth-switch {
     margin-top: 24px;
     color: var(--a-muted);
-    font-size: 13px;
+    font-size: var(--fs-sm);
     text-align: center;
 }
 
@@ -128,7 +128,7 @@
 
 .auth .field-hint {
     color: var(--a-muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
 }
 
 .auth .alert {
