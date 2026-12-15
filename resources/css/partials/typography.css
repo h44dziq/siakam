@@ -1,6 +1,6 @@
-// ==========================================================================
-// Tipografi halaman
-// ==========================================================================
+/* ========================================================================== */
+/* Tipografi halaman */
+/* ========================================================================== */
 
 .kicker {
     display: inline-block;
@@ -81,7 +81,7 @@
     font-size: var(--fs-md);
 }
 
-// Angka: tabular agar kolom angka tidak bergeser saat nilai berubah.
+/* Angka: tabular agar kolom angka tidak bergeser saat nilai berubah. */
 .stat-value,
 .stat-card b,
 .account-total,

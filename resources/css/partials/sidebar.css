@@ -1,6 +1,6 @@
-// ==========================================================================
-// Shell, sidebar, topbar, dan akun
-// ==========================================================================
+/* ========================================================================== */
+/* Shell, sidebar, topbar, dan akun */
+/* ========================================================================== */
 
 .app {
     display: flex;
@@ -14,7 +14,7 @@
 }
 
 .sidebar {
-    // Lapis 2: panel — #F6F8F3, border 1px, radius 22px, padding 12px.
+    /* Lapis 2: panel — #F6F8F3, border 1px, radius 22px, padding 12px. */
     position: relative;
     z-index: 50;
     flex: 0 0 var(--sidebar-w);
@@ -302,7 +302,7 @@ html.side-compact .sidebar .account-menu {
     min-width: 200px;
 }
 
-// Tooltip ikon navigasi saat sidebar diciutkan.
+/* Tooltip ikon navigasi saat sidebar diciutkan. */
 @media (min-width: 861px) {
     html.side-compact .side-link::after {
         content: attr(title);
@@ -338,7 +338,7 @@ html.side-compact .sidebar .account-menu {
 }
 
 .shell {
-    // Lapis 2: panel area konten — kartu-kartu putih berada di dalamnya.
+    /* Lapis 2: panel area konten — kartu-kartu putih berada di dalamnya. */
     display: flex;
     flex-direction: column;
     flex: 1 1 0;

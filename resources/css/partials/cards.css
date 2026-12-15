@@ -1,7 +1,7 @@
-// ==========================================================================
-// Kartu & tata letak panel
-// Satu nilai padding (--card-padding) untuk head, body, foot, dan tabel.
-// ==========================================================================
+/* ========================================================================== */
+/* Kartu & tata letak panel */
+/* Satu nilai padding (--card-padding) untuk head, body, foot, dan tabel. */
+/* ========================================================================== */
 
 .card {
     --bs-card-border-width: 1px;
@@ -71,19 +71,19 @@
     justify-content: center;
 }
 
-// Baris dashboard: kartu mengisi tinggi baris agar sejajar
+/* Baris dashboard: kartu mengisi tinggi baris agar sejajar */
 .dash-row > [class*="col-"] > .card {
     height: 100%;
 }
 
-// Pagination: item aktif memakai primary (teks gelap di tema gelap)
+/* Pagination: item aktif memakai primary (teks gelap di tema gelap) */
 .pagination {
     --bs-pagination-active-bg: var(--primary);
     --bs-pagination-active-color: var(--on-primary);
     --bs-pagination-active-border-color: var(--primary);
 }
 
-// Ringkasan profil & laporan: pasangan label–nilai tanpa kolom sempit
+/* Ringkasan profil & laporan: pasangan label–nilai tanpa kolom sempit */
 .card dl.row {
     display: grid;
     grid-template-columns: max-content minmax(0, 1fr);

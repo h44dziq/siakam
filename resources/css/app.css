@@ -1,0 +1,31 @@
+/* ==========================================================================
+   SIAKAM — Entry point CSS
+   Urutan: token, reset, lalu komponen proyek per area, terakhir responsive.
+   Bootstrap sudah berupa CSS biasa di vendor/bootstrap.css; tidak ada SCSS
+   dan tidak perlu compiler Sass untuk build.
+   ========================================================================== */
+
+@import "./vendor/bootstrap.css";
+
+@import "./partials/tokens.css";
+@import "./partials/reset.css";
+@import "./partials/sidebar.css";
+@import "./partials/typography.css";
+@import "./partials/buttons.css";
+@import "./partials/forms.css";
+@import "./partials/cards.css";
+@import "./partials/tables.css";
+@import "./partials/badges.css";
+@import "./partials/alerts.css";
+@import "./partials/empty.css";
+@import "./partials/tabs.css";
+@import "./partials/stat.css";
+@import "./partials/charts.css";
+@import "./partials/timeline.css";
+@import "./partials/detail.css";
+@import "./partials/report-card.css";
+@import "./partials/dialogs.css";
+@import "./partials/footer.css";
+@import "./partials/auth.css";
+@import "./partials/utilities.css";
+@import "./partials/responsive.css";

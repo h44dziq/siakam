@@ -1,7 +1,7 @@
-// ==========================================================================
-// Reset & dasar halaman
-// Reset berat sudah ditangani Bootstrap Reboot; di sini hanya penyesuaian tema.
-// ==========================================================================
+/* ========================================================================== */
+/* Reset & dasar halaman */
+/* Reset berat sudah ditangani Bootstrap Reboot; di sini hanya penyesuaian tema. */
+/* ========================================================================== */
 
 html {
     -webkit-text-size-adjust: 100%;
@@ -112,7 +112,7 @@ a:hover {
     color: var(--on-inv);
 }
 
-// Hormati preferensi gerak minimal
+/* Hormati preferensi gerak minimal */
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

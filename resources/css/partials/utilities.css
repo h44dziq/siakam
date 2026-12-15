@@ -1,6 +1,6 @@
-// ==========================================================================
-// Utilitas kecil proyek (Bootstrap utilities dimuat terpisah di API)
-// ==========================================================================
+/* ========================================================================== */
+/* Utilitas kecil proyek (Bootstrap utilities dimuat terpisah di API) */
+/* ========================================================================== */
 
 .muted {
     color: var(--muted);
@@ -184,7 +184,7 @@
     margin-bottom: 2px;
 }
 
-// Jarak antar kartu mengikuti token --gap (12px)
+/* Jarak antar kartu mengikuti token --gap (12px) */
 .page .row.g-4 {
     --bs-gutter-x: var(--gap);
     --bs-gutter-y: var(--gap);

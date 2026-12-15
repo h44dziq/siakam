@@ -1,6 +1,6 @@
-// ==========================================================================
-// Tabel: baris di dalam kartu menjadi item #F6F8F3 radius 14px
-// ==========================================================================
+/* ========================================================================== */
+/* Tabel: baris di dalam kartu menjadi item #F6F8F3 radius 14px */
+/* ========================================================================== */
 
 .table {
     font-size: var(--fs-sm);
@@ -90,7 +90,7 @@
     display: inline-flex;
 }
 
-// Header tabel ringan: tanpa latar, hanya teks redup
+/* Header tabel ringan: tanpa latar, hanya teks redup */
 .table > thead > tr > * {
     background: transparent;
 }

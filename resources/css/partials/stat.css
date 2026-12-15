@@ -1,6 +1,6 @@
-// ==========================================================================
-// Statistik & panel pengguna
-// ==========================================================================
+/* ========================================================================== */
+/* Statistik & panel pengguna */
+/* ========================================================================== */
 
 .stat {
     padding: 0;
@@ -75,7 +75,7 @@
     color: var(--muted);
 }
 
-// Kartu ringkasan empat kolom
+/* Kartu ringkasan empat kolom */
 .stat-cards {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -121,12 +121,12 @@
     gap: 6px;
 }
 
-// Kartu yang perlu perhatian (belum ditangani)
-// .stat-card.is-alert {
-//     box-shadow:
-//         inset 0 0 0 1.5px var(--warning-line),
-//         var(--shadow-card);
-// }
+/* Kartu yang perlu perhatian (belum ditangani) */
+/* .stat-card.is-alert { */
+/* box-shadow: */
+/* inset 0 0 0 1.5px var(--warning-line), */
+/* var(--shadow-card); */
+/* } */
 
 .stat-card.is-alert > span {
     color: var(--warning);
@@ -144,7 +144,7 @@
     --tone: var(--success);
 }
 
-// Panel akun aktif versi ringkas (dashboard)
+/* Panel akun aktif versi ringkas (dashboard) */
 .account-panel .card-title {
     display: flex;
     align-items: center;
@@ -199,7 +199,7 @@
     font-variant-numeric: tabular-nums;
 }
 
-// Komposisi akun aktif per peran
+/* Komposisi akun aktif per peran */
 .role-bar {
     display: flex;
     gap: 2px;
@@ -257,7 +257,7 @@
     font-variant-numeric: tabular-nums;
 }
 
-// Alur langkah (dashboard)
+/* Alur langkah (dashboard) */
 .flow-steps {
     display: flex;
     flex-direction: column;
@@ -311,10 +311,10 @@
     line-height: 1.5;
 }
 
-// Kartu ringkasan utama: aksen gradien lembut di pojok
-// .stat-card:not([class*="tone-"]) {
-//     background:
-//         radial-gradient(circle at 92% 8%, var(--glow-2), transparent 42%),
-//         radial-gradient(circle at 78% 0%, var(--glow-1), transparent 50%),
-//         var(--surface);
-// }
+/* Kartu ringkasan utama: aksen gradien lembut di pojok */
+/* .stat-card:not([class*="tone-"]) { */
+/* background: */
+/* radial-gradient(circle at 92% 8%, var(--glow-2), transparent 42%), */
+/* radial-gradient(circle at 78% 0%, var(--glow-1), transparent 50%), */
+/* var(--surface); */
+/* } */

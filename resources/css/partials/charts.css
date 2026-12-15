@@ -1,6 +1,6 @@
-// ==========================================================================
-// Grafik SVG (tanpa library chart)
-// ==========================================================================
+/* ========================================================================== */
+/* Grafik SVG (tanpa library chart) */
+/* ========================================================================== */
 
 .chart {
     width: 100%;
@@ -52,7 +52,7 @@
     border-radius: 999px;
 }
 
-// Legenda ringkas di kepala kartu tren
+/* Legenda ringkas di kepala kartu tren */
 .chart-key {
     display: flex;
     flex-wrap: wrap;

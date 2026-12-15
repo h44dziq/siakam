@@ -1,7 +1,7 @@
-// ==========================================================================
-// Form: kontrol legacy (tanpa .form-control) dan tata letak filter
-// Komponen baru memakai .form-control/.form-select dari Bootstrap.
-// ==========================================================================
+/* ========================================================================== */
+/* Form: kontrol legacy (tanpa .form-control) dan tata letak filter */
+/* Komponen baru memakai .form-control/.form-select dari Bootstrap. */
+/* ========================================================================== */
 
 .field {
     display: flex;
@@ -30,13 +30,13 @@
     font-size: var(--fs-xs);
 }
 
-// Semua kontrol Bootstrap setinggi 44px
+/* Semua kontrol Bootstrap setinggi 44px */
 .form-control,
 .form-select {
     min-height: var(--control-h);
 }
 
-// Kontrol legacy: semua input yang bukan .form-control milik Bootstrap.
+/* Kontrol legacy: semua input yang bukan .form-control milik Bootstrap. */
 input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not(.form-control):not(.form-select),
 select:not(.form-control):not(.form-select),
 textarea:not(.form-control) {
@@ -98,7 +98,7 @@ input[type="file"]:not(.form-control):hover {
     border-color: var(--primary);
 }
 
-// File input berbasis .form-control tetap memakai bentuk kontrol 44px
+/* File input berbasis .form-control tetap memakai bentuk kontrol 44px */
 .form-control[type="file"] {
     min-height: var(--control-h);
     padding: 6px;
@@ -111,7 +111,7 @@ input[type="file"]:not(.form-control):hover {
     cursor: pointer;
 }
 
-// Tombol bawaan file input: pil penuh di dalam bingkai kontrol, bukan menempel tepi.
+/* Tombol bawaan file input: pil penuh di dalam bingkai kontrol, bukan menempel tepi. */
 .form-control[type="file"]::file-selector-button,
 input[type="file"]:not(.form-control)::file-selector-button {
     box-sizing: border-box;
@@ -195,7 +195,7 @@ input.input-short {
     display: inline-flex;
 }
 
-// Filtr & toolbar — kartu putih di dalam panel
+/* Filtr & toolbar — kartu putih di dalam panel */
 .filters {
     padding: var(--card-padding);
     margin-bottom: var(--gap);
@@ -223,7 +223,7 @@ input.input-short {
     min-height: var(--control-h);
 }
 
-// Pembungkus field (.mb-3) tidak boleh menambah jarak di baris filter/aksi.
+/* Pembungkus field (.mb-3) tidak boleh menambah jarak di baris filter/aksi. */
 .filters .mb-3,
 .page-actions .mb-3 {
     margin-bottom: 0 !important;
@@ -326,7 +326,7 @@ input.input-short {
     max-height: 240px;
 }
 
-// Input group (pencarian dengan ikon) — pill dengan latar input
+/* Input group (pencarian dengan ikon) — pill dengan latar input */
 .input-group > .input-group-text {
     color: var(--muted);
     background: var(--surface-3);
@@ -343,7 +343,7 @@ input.input-short {
     border-color: var(--primary);
 }
 
-// Pencarian berbentuk pill
+/* Pencarian berbentuk pill */
 .filters input[name="q"],
 .filters input[type="search"] {
     padding-left: 18px;

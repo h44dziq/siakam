@@ -1,6 +1,6 @@
-// ==========================================================================
-// Responsif
-// ==========================================================================
+/* ========================================================================== */
+/* Responsif */
+/* ========================================================================== */
 
 @media (max-width: 1180px) {
     .split,
@@ -74,8 +74,8 @@
         transform: none;
     }
 
-    // Di layar sempit sidebar selalu tampil sebagai drawer penuh, apa pun
-    // preferensi compact dari desktop. Tanpa ini logo dan label ikut terpotong.
+    /* Di layar sempit sidebar selalu tampil sebagai drawer penuh, apa pun */
+    /* preferensi compact dari desktop. Tanpa ini logo dan label ikut terpotong. */
     html.side-compact .sidebar {
         flex-basis: min(84vw, 300px);
         width: min(84vw, 300px);

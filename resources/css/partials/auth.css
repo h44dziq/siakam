@@ -1,6 +1,6 @@
-// ==========================================================================
-// Halaman autentikasi (login/register)
-// ==========================================================================
+/* ========================================================================== */
+/* Halaman autentikasi (login/register) */
+/* ========================================================================== */
 
 .auth {
     --a-bg: var(--bg);
@@ -9,7 +9,7 @@
     --a-muted: var(--muted);
     --a-line: var(--line);
     --a-input: var(--surface-3);
-    --a-accent: var(--primary); // nama lama dipertahankan; kini warna primary
+    --a-accent: var(--primary); /* nama lama dipertahankan; kini warna primary */
     --a-accent-soft: var(--primary-soft);
     --a-shadow: var(--shadow-card);
 

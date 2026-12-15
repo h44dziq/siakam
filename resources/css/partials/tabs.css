@@ -1,6 +1,6 @@
-// ==========================================================================
-// Tab & filter status — segmented control
-// ==========================================================================
+/* ========================================================================== */
+/* Tab & filter status — segmented control */
+/* ========================================================================== */
 
 .tabs,
 .status-tabs {
@@ -74,7 +74,7 @@
     color: var(--primary);
 }
 
-// Filter riwayat: tab status + pencarian
+/* Filter riwayat: tab status + pencarian */
 .report-filter-bar {
     display: flex;
     flex-wrap: wrap;

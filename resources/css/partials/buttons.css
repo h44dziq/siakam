@@ -1,6 +1,6 @@
-// ==========================================================================
-// Tombol: varian tambahan di atas komponen Bootstrap
-// ==========================================================================
+/* ========================================================================== */
+/* Tombol: varian tambahan di atas komponen Bootstrap */
+/* ========================================================================== */
 
 .btn {
     display: inline-flex;
@@ -58,7 +58,7 @@
     margin-top: 0;
 }
 
-// Primary: gradasi hijau UPNVJ, border senada (tanpa lime), shadow hijau.
+/* Primary: gradasi hijau UPNVJ, border senada (tanpa lime), shadow hijau. */
 .btn-primary {
     --bs-btn-color: var(--on-primary);
     --bs-btn-bg: var(--primary);
