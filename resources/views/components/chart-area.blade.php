@@ -25,6 +25,8 @@
     $yAt = fn ($v) => $padT + $innerH - ((float) $v / $max * $innerH);
     $ticks = max(1, (int) $ticks);
     $partial = is_numeric($partial) ? max(0, min((int) $partial, count($labels) - 1)) : null;
+    // Grafik 24 bulan (dua tahun) diberi label tiap kuartal agar tidak bertumpuk.
+    $labelStep = count($labels) > 12 ? (int) ceil(count($labels) / 8) : 1;
 @endphp
 
 <div class="chart">
@@ -39,39 +41,58 @@
             @foreach ($series as $s)
                 @php
                     $points = collect($s['data'] ?? [])->map(fn ($v, $i) => [$xAt($i), $yAt($v)]);
-                    $line = $points->map(fn ($p, $i) => ($i === 0 ? 'M' : 'L').round($p[0], 1).' '.round($p[1], 1))->implode(' ');
-                    $areaPath = $line.' L'.round($xAt(count($labels) - 1), 1).' '.($padT + $innerH)
-                        .' L'.round($xAt(0), 1).' '.($padT + $innerH).' Z';
                     $color = $s['color'] ?? 'var(--primary)';
-                    $solidEnd = $partial !== null && $partial > 0 ? $partial - 1 : count($labels) - 1;
-                    $solidLine = $points->take($solidEnd + 1)
-                        ->map(fn ($p, $i) => ($i === 0 ? 'M' : 'L').round($p[0], 1).' '.round($p[1], 1))
+                    $dashed = (bool) ($s['dashed'] ?? false);
+                    $dashedFrom = isset($s['dashed_from']) ? max(1, (int) $s['dashed_from']) : null;
+
+                    $solidPoints = $points;
+                    $dashedPoints = collect();
+                    if ($partial !== null && $partial > 0) {
+                        $solidPoints = $points->take($partial);
+                        $dashedPoints = $points->slice($partial - 1, 2);
+                    } elseif ($dashedFrom !== null && $dashedFrom < $points->count()) {
+                        $solidPoints = $points->take($dashedFrom);
+                        $dashedPoints = $points->slice($dashedFrom - 1);
+                    }
+
+                    $pathOf = fn ($collection) => collect($collection)->values()
+                        ->map(fn ($point, $i) => ($i === 0 ? 'M' : 'L').round($point[0], 1).' '.round($point[1], 1))
                         ->implode(' ');
-                    $last = $points->last();
-                    $dashFrom = $partial !== null && $partial > 0 ? $points[$partial - 1] : null;
-                    $dashTo = $partial !== null && $partial > 0 ? $points[$partial] : null;
+
+                    $areaPath = null;
+                    if ($points->isNotEmpty()) {
+                        $areaPath = $pathOf($points)
+                            .' L'.round($points->last()[0], 1).' '.($padT + $innerH)
+                            .' L'.round($points->first()[0], 1).' '.($padT + $innerH).' Z';
+                    }
                 @endphp
-                @if ($area)
+                @if ($area && $areaPath)
                     <path d="{{ $areaPath }}" fill="{{ $color }}" class="chart-area" />
                 @endif
-                <path d="{{ $solidLine }}" fill="none" stroke="{{ $color }}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-                @if ($dashFrom && $dashTo)
-                    <line x1="{{ round($dashFrom[0], 1) }}" y1="{{ round($dashFrom[1], 1) }}"
-                          x2="{{ round($dashTo[0], 1) }}" y2="{{ round($dashTo[1], 1) }}"
-                          stroke="{{ $color }}" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 5" />
+                <path d="{{ $pathOf($solidPoints) }}" fill="none" stroke="{{ $color }}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" @if ($dashed) stroke-dasharray="6 5" @endif />
+                @if ($dashedPoints->isNotEmpty())
+                    <path d="{{ $pathOf($dashedPoints) }}" fill="none" stroke="{{ $color }}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" />
                 @endif
                 @if ($dots)
-                    @foreach ($points->take($solidEnd + 1) as $p)
+                    @foreach ($solidPoints as $p)
                         <circle cx="{{ $p[0] }}" cy="{{ $p[1] }}" r="3" fill="var(--surface)" stroke="{{ $color }}" stroke-width="2" />
                     @endforeach
-                    @if ($dashTo)
-                        <circle cx="{{ $last[0] }}" cy="{{ $last[1] }}" r="3" fill="var(--surface)" stroke="{{ $color }}" stroke-width="2" stroke-dasharray="2 2" />
+                    @if ($dashedFrom !== null)
+                        @foreach ($dashedPoints->slice(1) as $p)
+                            <circle cx="{{ $p[0] }}" cy="{{ $p[1] }}" r="3" fill="var(--surface)" stroke="{{ $color }}" stroke-width="2" stroke-dasharray="2 2" />
+                        @endforeach
                     @endif
                 @endif
             @endforeach
 
+            @php
+                $lastLabelIndex = count($labels) - 1;
+                $lastStepIndex = intdiv($lastLabelIndex, $labelStep) * $labelStep;
+            @endphp
             @foreach ($labels as $i => $label)
-                <text x="{{ $xAt($i) }}" y="{{ $h - 8 }}" class="chart-axis" text-anchor="middle">{{ $label }}</text>
+                @if ($i % $labelStep === 0 || ($i === $lastLabelIndex && $lastLabelIndex - $lastStepIndex >= 2))
+                    <text x="{{ $xAt($i) }}" y="{{ $h - 8 }}" class="chart-axis" text-anchor="middle">{{ $label }}</text>
+                @endif
             @endforeach
         @endif
     </svg>
