@@ -8,6 +8,7 @@ use App\Models\Room;
 use App\Models\User;
 use App\Support\FacilityLayout;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
@@ -31,6 +32,15 @@ class DatabaseSeeder extends Seeder
         '2310512001@mahasiswa.upnvj.ac.id',
         '2310512002@mahasiswa.upnvj.ac.id',
         '2310512003@mahasiswa.upnvj.ac.id',
+    ];
+
+    /**
+     * Sebaran laporan demo tahun lalu (total 74). Polanya sengaja berbeda dari
+     * tahun berjalan supaya grafik prediksi punya tren yang jelas.
+     */
+    private const HISTORY_MONTHLY_PLAN = [
+        1 => 4, 2 => 5, 3 => 6, 4 => 6, 5 => 7, 6 => 6,
+        7 => 5, 8 => 6, 9 => 7, 10 => 8, 11 => 8, 12 => 6,
     ];
 
     public function run(): void
@@ -100,6 +110,7 @@ class DatabaseSeeder extends Seeder
         // memblokir seeding dan data demo tidak pernah digandakan.
         // shortcut: demo tidak diisi ulang jika sebagian dihapus; reset database untuk demo lengkap.
         if (Report::where('is_demo', true)->exists()) {
+            $this->ensureHistoryReports($students, $admin, $categories, $descriptions);
             $this->distributeDemoReports($students);
 
             return;
@@ -111,27 +122,102 @@ class DatabaseSeeder extends Seeder
             return;
         }
 
-        // Dua laporan per ruangan, lalu 34 tambahan agar totalnya 120.
-        $queue = [];
-        foreach ($rooms as $room) {
-            $queue[] = $room;
-            $queue[] = $room;
-        }
-        for ($i = 0; count($queue) < 120; $i++) {
-            $queue[] = $rooms[$i % $rooms->count()];
-        }
-        shuffle($queue);
-
-        $chain = ['reported', 'in_progress', 'resolved'];
-        $statuses = ['reported', 'in_progress', 'resolved', 'reported', 'resolved', 'in_progress', 'resolved'];
         $reporterIds = $students->pluck('id')->all();
 
-        DB::transaction(function () use ($queue, $categories, $descriptions, $statuses, $chain, $reporterIds, $admin) {
-            foreach ($queue as $i => $room) {
+        // Laporan tahun berjalan: 120 laporan tersebar pada ~11 bulan terakhir.
+        $currentDates = [];
+        for ($i = 0; $i < 120; $i++) {
+            $currentDates[] = now()->subDays(($i * 37) % 330 + 3)->setTime(8 + ($i % 12), ($i * 7) % 60);
+        }
+        $this->createDemoReports($currentDates, $rooms, $categories, $descriptions, $reporterIds, $admin);
+
+        // Laporan tahun lalu: 74 laporan dengan pola musiman, supaya model
+        // prediksi punya dua tahun data dan trennya tidak datar.
+        $this->createDemoReports(
+            $this->historyDates(now()->year - 1),
+            $rooms,
+            $categories,
+            $descriptions,
+            $reporterIds,
+            $admin
+        );
+
+        $this->distributeDemoReports($students);
+    }
+
+    /** Tanggal laporan demo tahun lalu sesuai pola musiman. */
+    private function historyDates(int $year): array
+    {
+        $dates = [];
+        $index = 0;
+
+        foreach (self::HISTORY_MONTHLY_PLAN as $month => $count) {
+            for ($i = 0; $i < $count; $i++) {
+                $dates[] = Carbon::create(
+                    $year,
+                    $month,
+                    3 + (($index * 7) % 24),
+                    8 + ($index % 12),
+                    ($index * 13) % 60,
+                    0,
+                    config('app.timezone')
+                );
+                $index++;
+            }
+        }
+
+        return $dates;
+    }
+
+    /** Isi laporan demo tahun lalu bila database lama belum memilikinya. */
+    private function ensureHistoryReports(Collection $students, User $admin, Collection $categories, array $descriptions): void
+    {
+        $year = now()->year - 1;
+
+        if (Report::where('is_demo', true)->whereYear('created_at', $year)->exists()) {
+            return;
+        }
+
+        $rooms = Room::inOfficialBuildings()->orderBy('id')->get();
+
+        if ($rooms->isEmpty()) {
+            return;
+        }
+
+        $this->createDemoReports(
+            $this->historyDates($year),
+            $rooms,
+            $categories,
+            $descriptions,
+            $students->pluck('id')->all(),
+            $admin
+        );
+    }
+
+    /**
+     * @param  array<int, Carbon>  $dates
+     * @param  Collection<int, Room>  $rooms
+     * @param  Collection<int, Category>  $categories
+     * @param  array<string, array<int, string>>  $descriptions
+     * @param  array<int, int>  $reporterIds
+     */
+    private function createDemoReports(
+        array $dates,
+        Collection $rooms,
+        Collection $categories,
+        array $descriptions,
+        array $reporterIds,
+        User $admin
+    ): void {
+        $chain = ['reported', 'in_progress', 'resolved'];
+        $statuses = ['reported', 'in_progress', 'resolved', 'reported', 'resolved', 'in_progress', 'resolved'];
+
+        DB::transaction(function () use ($dates, $rooms, $categories, $descriptions, $reporterIds, $admin, $chain, $statuses) {
+            foreach ($dates as $i => $created) {
+                $room = $rooms[$i % $rooms->count()];
                 $category = $categories[$i % $categories->count()];
                 $options = $descriptions[$category->name];
                 $status = $statuses[$i % count($statuses)];
-                $created = now()->subDays(($i * 37) % 330 + 3)->setTime(8 + ($i % 12), ($i * 7) % 60);
                 $reporter = $reporterIds[$i % count($reporterIds)];
 
                 $report = Report::create([
@@ -164,8 +250,6 @@ class DatabaseSeeder extends Seeder
                 }
             }
         });
-
-        $this->distributeDemoReports($students);
     }
 
     /** Buat/perbarui tiga akun mahasiswa demo tanpa menyisakan akun demo lama. */

@@ -23,6 +23,11 @@
     };
     $nextMonth = $d['forecast'][0] ?? null;
     $peak = $d['peak'] ?? null;
+    $historyYear = $d['history_year'] ?? null;
+    $historyLabel = $historyYear ? $historyYear.'–'.$year : (string) $year;
+    $chartLabels = array_merge($d['labels'], array_column($d['forecast'], 'label_short'));
+    $chartPredicted = array_merge($d['predicted'], array_column($d['forecast'], 'value'));
+    $forecastFrom = count($d['predicted']);
 @endphp
 
 <div class="page-head">
@@ -74,19 +79,19 @@
         </div>
     </div>
 
-    <x-card title="Tren aktual vs prediksi {{ $year }}" sub="Garis putus-putus = perkiraan model; garis penuh = data nyata." class="mt-4">
+    <x-card title="Tren aktual vs prediksi {{ $year }}" sub="Garis penuh = data nyata {{ $historyLabel }}; garis aksen = prediksi model; garis putus-putus = perkiraan 3 bulan ke depan." class="mt-4">
         <x-slot:header>
-            <x-badge variant="neutral">12 bulan · perkirakan 3 bulan ke depan</x-badge>
+            <x-badge variant="neutral">{{ count($d['actual']) }} bulan data + 3 bulan perkiraan · MAPE {{ $d['mape'] === null ? '—' : $num($d['mape']).'%' }}</x-badge>
         </x-slot:header>
-        <x-chart-area :labels="$d['labels']" :series="[
+        <x-chart-area :labels="$chartLabels" :series="[
             ['name' => 'Aktual', 'color' => 'var(--primary)', 'data' => $d['actual']],
-            ['name' => 'Prediksi', 'color' => 'var(--accent)', 'data' => $d['predicted']],
+            ['name' => 'Prediksi', 'color' => 'var(--accent)', 'data' => $chartPredicted, 'dashed_from' => $forecastFrom],
         ]" :height="200" />
     </x-card>
 
     <div class="row g-4 mt-4">
         <div class="col-12">
-            <x-card title="Perkiraan 3 bulan ke depan" sub="Basis perencanaan sumber daya dan jadwal petugas.">
+            <x-card title="Perkiraan 3 bulan ke depan" sub="Basis perencanaan sumber daya dan jadwal petugas (regresi {{ $historyLabel }}).">
                     <div class="timeline">
                         @foreach ($d['forecast'] as $row)
                             <div class="timeline-item">

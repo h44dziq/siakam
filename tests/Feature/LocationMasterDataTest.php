@@ -81,8 +81,8 @@ class LocationMasterDataTest extends TestCase
 
         $this->assertSame(2, Building::count());
         $this->assertSame(43, Room::count());
-        $this->assertSame(121, Report::count());
-        $this->assertSame(120, Report::where('is_demo', true)->count());
+        $this->assertSame(195, Report::count());
+        $this->assertSame(194, Report::where('is_demo', true)->count());
         $this->assertModelExists($real);
         $this->assertFalse($real->fresh()->is_demo);
     }
@@ -101,8 +101,8 @@ class LocationMasterDataTest extends TestCase
 
         $this->seed();
 
-        $this->assertSame(121, Report::count());
-        $this->assertSame(120, Report::where('is_demo', true)->count());
+        $this->assertSame(195, Report::count());
+        $this->assertSame(194, Report::where('is_demo', true)->count());
         $this->assertModelExists($real);
         $this->assertFalse($real->fresh()->is_demo);
     }
@@ -206,8 +206,8 @@ class LocationMasterDataTest extends TestCase
     {
         $this->seed();
 
-        $this->assertSame(120, Report::count());
-        $this->assertSame(120, Report::where('is_demo', true)->count());
+        $this->assertSame(194, Report::count());
+        $this->assertSame(194, Report::where('is_demo', true)->count());
         $this->assertSame(0, Report::where('is_demo', false)->count());
 
         $dewi = Building::where('name', 'Gedung Dewi Sartika')->firstOrFail();

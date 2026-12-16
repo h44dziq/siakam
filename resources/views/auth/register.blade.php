@@ -22,7 +22,7 @@
         <div class="col-12">
             <x-form.input name="username" label="Username" required autofocus
                 :value="old('username')" autocomplete="username" maxlength="50"
-                placeholder="Nama tampilan" />
+                placeholder="Username" />
         </div>
         <div class="col-12">
             <x-form.input name="email" type="email" label="Email kampus" required

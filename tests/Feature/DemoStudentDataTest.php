@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\Report;
 use App\Models\Room;
 use App\Models\User;
+use App\Support\ReportForecast;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -58,7 +59,7 @@ class DemoStudentDataTest extends TestCase
             fn (User $student) => Report::where('user_id', $student->id)->where('is_demo', true)->count()
         );
 
-        $this->assertSame(120, $counts->sum());
+        $this->assertSame(194, $counts->sum());
         $this->assertLessThanOrEqual(1, $counts->max() - $counts->min());
         $this->assertSame(0, Report::where('is_demo', true)->whereNotIn('user_id', $students->pluck('id'))->count());
 
@@ -70,6 +71,20 @@ class DemoStudentDataTest extends TestCase
             ->count();
 
         $this->assertSame(0, $mismatch);
+    }
+
+    public function test_demo_data_includes_previous_year_for_two_year_forecast(): void
+    {
+        $this->seed();
+
+        $historyYear = now()->year - 1;
+        $this->assertSame(74, Report::where('is_demo', true)->whereYear('created_at', $historyYear)->count());
+
+        $forecast = ReportForecast::monthly(now()->year);
+
+        $this->assertSame($historyYear, $forecast['history_year']);
+        $this->assertCount(24, $forecast['actual']);
+        $this->assertGreaterThan(0, $forecast['slope']);
     }
 
     public function test_reseeding_does_not_duplicate_students_or_reports_and_keeps_real_reports(): void
@@ -88,7 +103,7 @@ class DemoStudentDataTest extends TestCase
         $this->seed();
 
         $this->assertSame(4, User::where('role', 'mahasiswa')->count());
-        $this->assertSame(120, Report::where('is_demo', true)->count());
+        $this->assertSame(194, Report::where('is_demo', true)->count());
         $this->assertSame($owner->id, $real->fresh()->user_id);
         $this->assertFalse($real->fresh()->is_demo);
     }
